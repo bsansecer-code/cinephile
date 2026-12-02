@@ -172,29 +172,6 @@
     .textKnopf { display: block; margin: 12px auto 0; background: none; color: var(--grau); font-size: 15px; padding: 8px; }
     .hinweis { text-align: center; color: #777; font-size: 13px; margin-top: 12px; line-height: 1.5; }
 
-    /* ================= Meine Dienste ================= */
-    .dienstLogos { display: flex; gap: 4px; }
-    .dienstLogos img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
-    .swipeKarte .dienstLogos { position: absolute; top: 14px; left: 14px; }
-    .swipeKarte .dienstLogos img { width: 34px; height: 34px; border-radius: 9px; }
-    .infos .dienstLogos { margin-top: 6px; align-items: center; color: #7CDB9C; font-size: 13px; gap: 6px; }
-    .anbieter.meins { outline: 2px solid #34D399; }
-    .anbieter.meins::after { content: '✓ Dein Abo'; color: #34D399; font-size: 12px; font-weight: 600; }
-    #einstellungen {
-      position: fixed; inset: 0; z-index: 15; background: var(--hintergrund); overflow-y: auto;
-      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 30px);
-    }
-    #einstellungen h2 { margin: 0 0 4px; }
-    #einstellungen h3 { margin: 26px 0 6px; font-size: 18px; }
-    .dienstRaster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-    .dienst { background: var(--flaeche); border: 2px solid transparent; border-radius: 14px; padding: 8px 4px;
-              color: #D4D4D8; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .dienst img { width: 48px; height: 48px; border-radius: 11px; }
-    .dienst.an { border-color: #34D399; background: rgba(52,211,153,0.12); color: white; }
-    .dienst span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-    .schalter { display: flex; align-items: center; gap: 8px; }
-    .chip.dienstFilter.aktiv { background: #34D399; color: #062A1C; }
-
     /* ================= Meldung unten (Toast) ================= */
     #toast {
       position: fixed; left: 16px; right: 16px; z-index: 20;
@@ -222,6 +199,7 @@
     .unterzeile { color: var(--grau); margin-bottom: 12px; }
     .bewertungen { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
     .badge { background: var(--flaeche2); padding: 8px 12px; border-radius: 10px; font-size: 15px; }
+    .badge.imdb { background: #F5C518; color: black; font-weight: bold; }
     .abschnitt { font-size: 20px; font-weight: bold; margin: 24px 0 10px; }
     .beschreibung { line-height: 1.5; color: #DDD; }
     .trailer { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
@@ -247,25 +225,22 @@
    <path d="M130 50 A57 57 0 1 0 130 130" fill="none" stroke="url(#lh)" stroke-width="30" stroke-linecap="round"/>
    <path d="M130 50 A57 57 0 1 0 130 130" fill="none" stroke="#0B0B0F" stroke-width="7" stroke-dasharray="7 11" stroke-linecap="round"/>
    <path d="M84 72 L112 90 L84 108 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span class="logo">Cinephile</span></h1>
-    <button id="kontoKnopf" class="versteckt" aria-label="Einstellungen" style="background:var(--flaeche2);color:white;border-radius:50%;width:38px;height:38px;padding:0;border:1px solid var(--rand);font-size:18px">⚙️</button>
+    <select id="land" aria-label="Land für Streaming-Angebote">
+      <option value="CH">🇨🇭 CH</option>
+      <option value="DE">🇩🇪 DE</option>
+      <option value="AT">🇦🇹 AT</option>
+      <option value="IT">🇮🇹 IT</option>
+      <option value="FR">🇫🇷 FR</option>
+      <option value="GB">🇬🇧 GB</option>
+      <option value="US">🇺🇸 US</option>
+    </select>
   </div>
 
   <!-- Anmelden (nur beim ersten Mal) -->
   <div id="anmelden" class="versteckt">
-    <h2 style="margin:30px 0 6px">Willkommen 🍿</h2>
-    <p class="klein" style="margin:0 0 18px">Logge Filme &amp; Serien, entdecke Neues und finde heraus, wo es läuft.</p>
-    <input id="emailFeld" type="email" placeholder="E-Mail" autocomplete="email" autocapitalize="off">
-    <input id="passwortFeld" type="password" placeholder="Passwort (mind. 8 Zeichen)" autocomplete="current-password">
+    <p>Gib dein App-Passwort ein. Es wird nur auf diesem Gerät gespeichert.</p>
+    <input id="passwortFeld" type="password" placeholder="App-Passwort">
     <button id="anmeldenKnopf" class="grosserKnopf">Anmelden</button>
-    <button id="registrierenKnopf" class="nebenKnopf" style="width:100%;margin-top:10px">Neues Konto erstellen</button>
-    <button id="vergessenKnopf" class="textKnopf">Passwort vergessen?</button>
-    <div id="meldungAnmelden" class="meldung"></div>
-  </div>
-  <div id="neuesPasswort" class="versteckt">
-    <h2 style="margin:30px 0 12px">Neues Passwort</h2>
-    <input id="neuesPasswortFeld" type="password" placeholder="Neues Passwort (mind. 8 Zeichen)" autocomplete="new-password">
-    <button id="neuesPasswortKnopf" class="grosserKnopf">Speichern</button>
-    <div id="meldungNeuesPasswort" class="meldung"></div>
   </div>
 
   <!-- Die eigentliche App -->
@@ -289,9 +264,6 @@
         <button class="chip" data-kategorie="animation">🧸 Animation</button>
         <button class="chip" data-kategorie="romantik">💕 Romantik</button>
         <button class="chip" data-kategorie="doku">🌍 Doku</button>
-      </div>
-      <div class="schalter versteckt" id="dienstSchalter" style="margin:-4px 0 8px">
-        <button class="chip dienstFilter" id="dienstFilterKnopf">📺 Nur meine Dienste</button>
       </div>
       <div class="stapel" id="stapel"></div>
       <div class="swipeKnoepfe">
@@ -339,7 +311,7 @@
       <div id="listeFuerDich"></div>
     </div>
 
-    <p class="quelle">Film- und Seriendaten: TMDB · Streaming-Daten: JustWatch</p>
+    <p class="quelle">Film- und Seriendaten: TMDB · Streaming-Daten: JustWatch · Bewertungen: IMDb via OMDb</p>
   </div>
 
   <!-- Tab-Leiste unten -->
@@ -351,34 +323,6 @@
     <button class="tab" data-tab="FuerDich"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>Für dich</button>
   </nav>
 
-  <!-- ⚙️ Einstellungen -->
-  <div id="einstellungen" class="versteckt">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h2>Einstellungen</h2>
-      <button id="einstellungenFertig" class="nebenKnopf" style="margin:0">Fertig</button>
-    </div>
-    <div class="klein" id="kontoEmail"></div>
-
-    <h3>🌍 Land</h3>
-    <div class="klein">Für Streaming-Angebote und deine Dienste.</div>
-    <select id="land" aria-label="Land für Streaming-Angebote" style="margin-top:8px">
-      <option value="CH">🇨🇭 Schweiz</option>
-      <option value="DE">🇩🇪 Deutschland</option>
-      <option value="AT">🇦🇹 Österreich</option>
-      <option value="IT">🇮🇹 Italien</option>
-      <option value="FR">🇫🇷 Frankreich</option>
-      <option value="GB">🇬🇧 Grossbritannien</option>
-      <option value="US">🇺🇸 USA</option>
-    </select>
-
-    <h3>📺 Meine Dienste</h3>
-    <div class="klein">Tippe deine Streaming-Abos an. Cinephile zeigt dir dann zuerst, was du ohne Zusatzkosten schauen kannst.</div>
-    <div id="dienstRaster" class="dienstRaster"></div>
-
-    <h3>👤 Konto</h3>
-    <button id="abmeldenKnopf" class="nebenKnopf">Abmelden</button>
-  </div>
-
   <!-- Kurze Meldung unten -->
   <div id="toast" class="weg"><span id="toastText"></span><button id="toastKnopf">Rückgängig</button></div>
 
@@ -389,7 +333,6 @@
   </div>
 
   <!-- Deine Einstellungen (Server-URL) stehen in einer eigenen Datei -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="config.js"></script>
 
   <script>
@@ -397,7 +340,7 @@
     const TABS = ['Entdecken', 'Suche', 'Merkliste', 'Gesehen', 'FuerDich'];
 
     // ================= Gedächtnis der App =================
-    let gesehen = [];         // deine bewerteten Titel (aus deiner Datenbank)
+    let gesehen = [];         // deine bewerteten Titel (aus der Google-Tabelle)
     let merkliste = [];       // was du noch sehen willst
     let suchErgebnisse = [];  // die letzten Suchergebnisse
     let filter = 'alle';      // Filter im Gesehen-Tab
@@ -406,279 +349,48 @@
 
     // ================= Start =================
     document.documentElement.dataset.design = localStorage.getItem('design') || 'kino';
-    // Profil: Land + Meine Dienste (wird in deiner Datenbank gespeichert)
-    let profil = { land: localStorage.getItem('land') || 'CH', dienste: [] };
-    let nurMeine = localStorage.getItem('nurMeine') !== 'nein';
-    $('land').value = profil.land;
-
-    // ================= Konto (Supabase) =================
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    let gestartet = false;
-
-    sb.auth.onAuthStateChange((ereignis, sitzung) => {
-      if (ereignis === 'PASSWORD_RECOVERY') return bildschirm('neuesPasswort');
-      if (sitzung && !gestartet) { gestartet = true; setTimeout(appStarten, 0); }
-      if (!sitzung && ereignis !== 'INITIAL_SESSION') location.reload();
-      if (!sitzung && ereignis === 'INITIAL_SESSION') bildschirm('anmelden');
+    $('land').value = localStorage.getItem('land') || 'CH';
+    $('land').addEventListener('change', () => {
+      localStorage.setItem('land', $('land').value);
+      if (offenerFilm) detailsOeffnen(offenerFilm);
     });
 
-    function bildschirm(name) {
-      ['anmelden', 'neuesPasswort'].forEach((n) => $(n).classList.toggle('versteckt', n !== name));
+    if (localStorage.getItem('passwort')) {
+      appStarten();
+    } else {
+      $('anmelden').classList.remove('versteckt');
     }
 
-    function zugangsdaten() {
-      const email = $('emailFeld').value.trim();
-      const passwort = $('passwortFeld').value;
-      if (!email.includes('@') || passwort.length < 8) {
-        meldung('meldungAnmelden', 'Bitte E-Mail und ein Passwort mit mind. 8 Zeichen eingeben.', true);
-        return null;
-      }
-      return { email, password: passwort };
-    }
-
-    $('anmeldenKnopf').addEventListener('click', async () => {
-      const d = zugangsdaten(); if (!d) return;
-      meldung('meldungAnmelden', '⏳ Melde an …');
-      const { error } = await sb.auth.signInWithPassword(d);
-      if (error) meldung('meldungAnmelden', error.message === 'Email not confirmed'
-        ? 'Bitte bestätige zuerst deine E-Mail (Link im Posteingang, evtl. Spam).'
-        : 'Anmelden fehlgeschlagen: E-Mail oder Passwort falsch.', true);
+    $('anmeldenKnopf').addEventListener('click', () => {
+      localStorage.setItem('passwort', $('passwortFeld').value);
+      $('anmelden').classList.add('versteckt');
+      appStarten();
     });
-
-    $('registrierenKnopf').addEventListener('click', async () => {
-      const d = zugangsdaten(); if (!d) return;
-      meldung('meldungAnmelden', '⏳ Erstelle Konto …');
-      const { data, error } = await sb.auth.signUp({ ...d, options: { emailRedirectTo: location.origin + location.pathname } });
-      if (error) return meldung('meldungAnmelden', '❌ ' + error.message, true);
-      if (!data.session) meldung('meldungAnmelden', '📧 Fast geschafft! Öffne den Bestätigungs-Link in deiner E-Mail (evtl. im Spam). Danach hier anmelden.');
-    });
-
-    $('vergessenKnopf').addEventListener('click', async () => {
-      const email = $('emailFeld').value.trim();
-      if (!email.includes('@')) return meldung('meldungAnmelden', 'Gib oben zuerst deine E-Mail ein.', true);
-      await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-      meldung('meldungAnmelden', '📧 Falls ein Konto existiert, kommt gleich eine E-Mail zum Zurücksetzen.');
-    });
-
-    $('neuesPasswortKnopf').addEventListener('click', async () => {
-      const passwort = $('neuesPasswortFeld').value;
-      if (passwort.length < 8) return meldung('meldungNeuesPasswort', 'Mindestens 8 Zeichen.', true);
-      const { error } = await sb.auth.updateUser({ password: passwort });
-      if (error) return meldung('meldungNeuesPasswort', '❌ ' + error.message, true);
-      $('neuesPasswort').classList.add('versteckt');
-      if (!gestartet) { gestartet = true; appStarten(); }
-      toast('✅ Passwort geändert');
-    });
-
-    // ================= ⚙️ Einstellungen =================
-    let anbieterCache = {};          // Anbieter-Liste pro Land
-    let profilGeaendert = false;
-
-    $('kontoKnopf').addEventListener('click', () => einstellungenOeffnen());
-    $('abmeldenKnopf').addEventListener('click', () => { if (confirm('Wirklich abmelden?')) sb.auth.signOut(); });
-    $('einstellungenFertig').addEventListener('click', einstellungenSchliessen);
-    $('land').addEventListener('change', async () => {
-      profil.land = $('land').value;
-      profil.dienste = [];                      // Dienste sind pro Land verschieden
-      profilGeaendert = true;
-      await dienstRasterZeichnen();
-    });
-
-    async function einstellungenOeffnen(hinweis) {
-      $('einstellungen').classList.remove('versteckt');
-      document.body.style.overflow = 'hidden';
-      const { data } = await sb.auth.getUser();
-      $('kontoEmail').textContent = (hinweis ? hinweis + ' · ' : '') + 'Angemeldet als ' + (data.user ? data.user.email : '?');
-      $('land').value = profil.land;
-      await dienstRasterZeichnen();
-    }
-
-    async function dienstRasterZeichnen() {
-      const raster = $('dienstRaster');
-      raster.innerHTML = '';
-      raster.append(element('div', 'klein', '⏳ Lade Anbieter …'));
-      try {
-        const land = profil.land;
-        if (!anbieterCache[land]) anbieterCache[land] = (await server({ aktion: 'anbieter', land })).anbieter;
-        if (land !== profil.land) return;
-        raster.innerHTML = '';
-        anbieterCache[land].forEach((a) => {
-          const knopf = element('button', profil.dienste.includes(a.id) ? 'dienst an' : 'dienst');
-          if (a.logo) { const logo = element('img', ''); logo.src = 'https://image.tmdb.org/t/p/w92' + a.logo; logo.alt = ''; knopf.append(logo); }
-          knopf.append(element('span', '', a.name));
-          knopf.addEventListener('click', () => {
-            profil.dienste = profil.dienste.includes(a.id) ? profil.dienste.filter((x) => x !== a.id) : [...profil.dienste, a.id];
-            knopf.classList.toggle('an');
-            profilGeaendert = true;
-          });
-          raster.append(knopf);
-        });
-      } catch (fehler) {
-        raster.innerHTML = '';
-        raster.append(element('div', 'meldung fehler', '❌ ' + fehler.message));
-      }
-    }
-
-    async function einstellungenSchliessen() {
-      $('einstellungen').classList.add('versteckt');
-      document.body.style.overflow = '';
-      localStorage.setItem('dienstGefragt', '1');
-      if (!profilGeaendert) return;
-      profilGeaendert = false;
-      localStorage.setItem('land', profil.land);
-      try {
-        await pruefen(sb.from('profil').upsert({ land: profil.land, dienste: profil.dienste, geaendert: new Date().toISOString() }));
-        toast(profil.dienste.length ? '✅ ' + profil.dienste.length + ' Dienst(e) gespeichert' : '✅ Gespeichert');
-      } catch (fehler) { toast('❌ Nicht gespeichert: ' + fehler.message); }
-      nachProfilAenderung();
-    }
-
-    // Alles neu laden, was von Land/Diensten abhängt
-    function nachProfilAenderung() {
-      $('dienstSchalter').classList.toggle('versteckt', profil.dienste.length === 0);
-      $('dienstFilterKnopf').classList.toggle('aktiv', nurMeine);
-      stapel = []; seiten = {}; fertig = {}; letzteAktion = null;
-      stapelZeichnen(); stapelAuffuellen();
-      empfehlungen = null;
-      verfuegbar = {};
-      allesNeuZeichnen();
-      if (!$('bereichFuerDich').classList.contains('versteckt')) empfehlungenLaden();
-      verfuegbarkeitLaden();
-    }
-
-    $('dienstFilterKnopf').addEventListener('click', () => {
-      nurMeine = !nurMeine;
-      localStorage.setItem('nurMeine', nurMeine ? 'ja' : 'nein');
-      $('dienstFilterKnopf').classList.toggle('aktiv', nurMeine);
-      stapel = []; seiten = {}; fertig = {}; letzteAktion = null;
-      stapelZeichnen(); stapelAuffuellen();
-    });
-
-    async function profilLaden() {
-      const zeilen = await pruefen(sb.from('profil').select('land, dienste'));
-      if (zeilen.length) profil = { land: zeilen[0].land, dienste: zeilen[0].dienste || [] };
-      localStorage.setItem('land', profil.land);
-      $('land').value = profil.land;
-      $('dienstSchalter').classList.toggle('versteckt', profil.dienste.length === 0);
-      $('dienstFilterKnopf').classList.toggle('aktiv', nurMeine);
-    }
-
-    // Welche Titel der Merkliste laufen in meinen Abos?  { "film:123": [{id,name,logo}] }
-    let verfuegbar = {};
-    async function verfuegbarkeitLaden() {
-      if (!profil.dienste.length || !merkliste.length) return;
-      const offen = merkliste.filter((f) => !(schluessel(f) in verfuegbar));
-      if (!offen.length) return;
-      try {
-        const antwort = await server({ aktion: 'verfuegbarkeit', titel: offen.map((f) => ({ id: f.id, typ: f.typ })) });
-        Object.assign(verfuegbar, antwort.verfuegbar);
-        if (!$('bereichMerkliste').classList.contains('versteckt')) merklisteAnzeigen();
-      } catch (e) { /* nur ein Extra */ }
-    }
-
-    function dienstLogos(liste) {
-      const box = element('div', 'dienstLogos');
-      (liste || []).slice(0, 3).forEach((a) => {
-        const logo = element('img', '');
-        logo.src = 'https://image.tmdb.org/t/p/w92' + a.logo;
-        logo.alt = a.name; logo.title = a.name;
-        box.append(logo);
-      });
-      return box;
-    }
 
     async function appStarten() {
-      bildschirm('');
       $('app').classList.remove('versteckt');
       $('tabLeiste').classList.remove('versteckt');
-      $('kontoKnopf').classList.remove('versteckt');
       tabZeigen(localStorage.getItem('tab') || 'Entdecken');
       try {
-        await profilLaden();
         listenUebernehmen(await server({ aktion: 'liste' }));
         allesNeuZeichnen();
         stapelAuffuellen();
-        await alteDatenUebernehmen();
-        verfuegbarkeitLaden();
-        if (!profil.dienste.length && !localStorage.getItem('dienstGefragt')) einstellungenOeffnen('👋 Wähle deine Abos');
       } catch (fehler) {
         toast('❌ ' + fehler.message);
       }
     }
 
-    // Einmalig: Filme aus der alten Google-Tabelle in das neue Konto übertragen
-    async function alteDatenUebernehmen() {
-      if (typeof ALTER_SERVER_URL === 'undefined' || localStorage.getItem('umgezogen')) return;
-      let altesPasswort = localStorage.getItem('passwort');
-      if (!altesPasswort && gesehen.length === 0 && merkliste.length === 0) {
-        // Passwort nicht mehr auf dem Gerät → einmal nachfragen
-        altesPasswort = prompt('Filme aus der alten Cinephile-Version übernehmen?\n\nGib dein ALTES App-Passwort ein (oder „Abbrechen“).');
-        if (!altesPasswort) { localStorage.setItem('umgezogen', 'nein'); return; }
-      }
-      if (!altesPasswort) return;
-      toast('⏳ Übertrage deine Filme aus der alten Version …');
-      const antwort = await fetch(ALTER_SERVER_URL, { method: 'POST', body: JSON.stringify({ aktion: 'liste', passwort: altesPasswort }) });
-      const alt = await antwort.json();
-      if (alt.fehler) { localStorage.removeItem('passwort'); throw new Error('Alte Daten: ' + alt.fehler + ' – App neu öffnen und nochmals versuchen'); }
-      const zeile = (f) => ({ tmdb_id: Number(f.id), typ: f.typ === 'serie' ? 'serie' : 'film', titel: String(f.titel).slice(0, 300),
-        jahr: String(f.jahr || '').slice(0, 10), poster: String(f.poster || '').slice(0, 200), datum: f.datum ? new Date(f.datum).toISOString() : new Date().toISOString() });
-      const g = (alt.filme || []).filter((f) => f.id && f.titel).map((f) => ({ ...zeile(f), sterne: Math.min(5, Math.max(1, Number(f.sterne) || 3)) }));
-      const m = (alt.merkliste || []).filter((f) => f.id && f.titel).map(zeile);
-      if (g.length) { const { error } = await sb.from('gesehen').upsert(g, { ignoreDuplicates: true }); if (error) throw error; }
-      if (m.length) { const { error } = await sb.from('merkliste').upsert(m, { ignoreDuplicates: true }); if (error) throw error; }
-      localStorage.setItem('umgezogen', '1');
-      localStorage.removeItem('passwort');
-      listenUebernehmen(await server({ aktion: 'liste' }));
-      allesNeuZeichnen();
-      stapel = []; stapelZeichnen(); stapelAuffuellen();
-      toast('✅ ' + g.length + ' gesehene Titel und ' + m.length + ' auf der Merkliste übernommen');
-    }
-
     // ================= Server =================
-    // Filmdaten (Suche, Details, Entdecken, Empfehlungen) kommen von der Server-Funktion "tmdb".
-    // Deine Listen liegen in deiner eigenen Datenbank – jeder Nutzer sieht nur seine eigenen Daten.
-    const ausDb = (z) => ({ id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster,
-                            sterne: z.sterne, notiz: z.notiz, datum: z.datum });
-    async function pruefen(auftrag) { const { data, error } = await auftrag; if (error) throw new Error(error.message); return data; }
-
-    async function listen() {
-      const [g, m] = await Promise.all([
-        pruefen(sb.from('gesehen').select('*').order('datum', { ascending: false })),
-        pruefen(sb.from('merkliste').select('*').order('datum', { ascending: false })),
-      ]);
-      return { filme: g.map(ausDb), merkliste: m.map(ausDb) };
-    }
-
     async function server(daten) {
-      const f = daten.film || {};
-      const zeile = { tmdb_id: f.id, typ: f.typ, titel: f.titel, jahr: f.jahr || '', poster: f.poster || '' };
-      switch (daten.aktion) {
-        case 'liste': return listen();
-        case 'bewerten':
-          await pruefen(sb.from('gesehen').upsert({ ...zeile, sterne: daten.sterne, datum: new Date().toISOString() }));
-          await pruefen(sb.from('merkliste').delete().match({ tmdb_id: f.id, typ: f.typ }));
-          return listen();
-        case 'entfernen':
-          await pruefen(sb.from('gesehen').delete().match({ tmdb_id: daten.id, typ: daten.typ }));
-          return listen();
-        case 'merken':
-          await pruefen(sb.from('merkliste').upsert(zeile, { ignoreDuplicates: true }));
-          return listen();
-        case 'vergessen':
-          await pruefen(sb.from('merkliste').delete().match({ tmdb_id: daten.id, typ: daten.typ }));
-          return listen();
-        default: {
-          const body = { land: profil.land, dienste: profil.dienste, ...daten };
-          const { data, error } = await sb.functions.invoke('tmdb', { body });
-          if (error) {
-            let text = error.message;
-            try { text = (await error.context.json()).fehler || text; } catch (e) { /* egal */ }
-            throw new Error(text);
-          }
-          if (data.fehler) throw new Error(data.fehler);
-          return data;
-        }
+      daten.passwort = localStorage.getItem('passwort');
+      const antwort = await fetch(SERVER_URL, { method: 'POST', body: JSON.stringify(daten) });
+      const ergebnis = await antwort.json();
+      if (ergebnis.fehler === 'Falsches Passwort') {
+        localStorage.removeItem('passwort');
+        setTimeout(() => location.reload(), 1500);   // zurück zur Anmeldung
       }
+      if (ergebnis.fehler) throw new Error(ergebnis.fehler);
+      return ergebnis;
     }
 
     // Änderungen werden der Reihe nach im Hintergrund gespeichert (Warteschlange).
@@ -699,7 +411,6 @@
       gesehen = daten.filme;
       merkliste = daten.merkliste || [];
       tabBeschriftung();
-      verfuegbarkeitLaden();
     }
 
     // ================= Tabs =================
@@ -785,12 +496,10 @@
           if (fuer === 'fuerdich') {
             await warteschlange;                         // erst alle Bewertungen fertig speichern
             neue = (await server({ aktion: 'empfehlungen' })).empfehlungen;
-            if (nurMeine && profil.dienste.length) neue = neue.filter((f) => f.meineDienste && f.meineDienste.length);
             fertig[fuer] = true;                         // Empfehlungen kommen in einem Stück
           } else {
             seiten[fuer] = (seiten[fuer] || 0) + 1;
-            neue = (await server({ aktion: 'entdecken', kategorie: fuer, seite: seiten[fuer],
-                                   dienste: nurMeine ? profil.dienste : [] })).titel;
+            neue = (await server({ aktion: 'entdecken', kategorie: fuer, seite: seiten[fuer] })).titel;
             if (neue.length === 0 || seiten[fuer] >= 50) fertig[fuer] = true;
           }
           if (fuer !== kategorie) return;              // inzwischen andere Kategorie gewählt
@@ -850,7 +559,6 @@
         w.append(element('b', '', '★ '), document.createTextNode(film.tmdb.toFixed(1)));
         karte.append(w);
       }
-      if (film.meineDienste && film.meineDienste.length) karte.append(dienstLogos(film.meineDienste));
       if (film.grund) info.append(element('div', 'grund', '💡 ' + film.grund));
       else if (film.beschreibung) info.append(element('div', 'kartenText', film.beschreibung));
       karte.append(info);
@@ -995,7 +703,20 @@
       try {
         const daten = await server({ aktion: 'suche', text: text });
         if (text !== $('suchfeld').value.trim()) return;   // inzwischen weitergetippt
-        suchErgebnisse = daten.titel;
+        suchErgebnisse = daten.results
+          .filter((f) => f.media_type === 'movie' || f.media_type === 'tv')
+          .sort((a, b) => b.popularity - a.popularity)
+          .map((f) => {
+            const datum = f.release_date || f.first_air_date || '';
+            return {
+              id: f.id,
+              typ: f.media_type === 'tv' ? 'serie' : 'film',
+              titel: f.title || f.name,
+              jahr: datum ? datum.slice(0, 4) : '–',
+              poster: f.poster_path || '',
+              tmdb: f.vote_average || 0,
+            };
+          });
         meldung('meldungSuche', suchErgebnisse.length === 0 ? 'Nichts gefunden 🤷' : '');
         sucheAnzeigen();
       } catch (fehler) {
@@ -1015,14 +736,9 @@
       meldung('meldungMerkliste', merkliste.length === 0
         ? 'Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.'
         : 'Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.');
-      const imAbo = (f) => (verfuegbar[schluessel(f)] || []).length > 0;
-      const sortiert = [...merkliste].sort((a, b) => (imAbo(b) - imAbo(a)) || (new Date(b.datum) - new Date(a.datum)));
-      const anzahl = sortiert.filter(imAbo).length;
-      if (anzahl) $('listeMerkliste').append(element('div', 'abschnitt', '▶ Jetzt in deinen Abos (' + anzahl + ')'));
-      sortiert.forEach((film, i) => {
-        if (anzahl && i === anzahl) $('listeMerkliste').append(element('div', 'abschnitt', 'Weitere'));
-        $('listeMerkliste').append(filmKarte(film, false));
-      });
+      [...merkliste]
+        .sort((a, b) => new Date(b.datum) - new Date(a.datum))
+        .forEach((film) => $('listeMerkliste').append(filmKarte(film, false)));
     }
 
     // ================= ✅ Gesehen =================
@@ -1150,12 +866,6 @@
         element('div', 'jahr', film.jahr)
       );
       if (film.tmdb) infos.append(element('div', 'tmdb', 'TMDB ' + film.tmdb.toFixed(1) + ' / 10'));
-      const meine = film.meineDienste || verfuegbar[schluessel(film)];
-      if (meine && meine.length) {
-        const zeile = dienstLogos(meine);
-        zeile.prepend(element('span', '', '▶ Im Abo:'));
-        infos.append(zeile);
-      }
       infos.append(sterneElement(film));
       if (!mitEntfernen && meineSterne(film) === 0) infos.append(merkKnopf(film));
       if (mitEntfernen) {
@@ -1196,7 +906,7 @@
       document.body.style.overflow = '';
     }
 
-    async function detailsOeffnen(film, landAnzeige) {
+    async function detailsOeffnen(film) {
       offenerFilm = film;
       $('detail').classList.remove('versteckt');
       $('detail').scrollTop = 0;
@@ -1205,7 +915,7 @@
       $('detailInhalt').append(element('div', 'meldung', '⏳ Lade Details …'));
       $('detailInhalt').style.paddingTop = '70px';
       try {
-        const d = await server({ aktion: 'details', id: film.id, typ: film.typ, land: landAnzeige || profil.land });
+        const d = await server({ aktion: 'details', id: film.id, typ: film.typ, land: $('land').value });
         if (offenerFilm !== film) return;
         $('detailInhalt').style.paddingTop = '';
         $('detailInhalt').innerHTML = '';
@@ -1240,6 +950,13 @@
 
       const bewertungen = element('div', 'bewertungen');
       bewertungen.style.marginTop = '12px';
+      if (d.imdb) {
+        const imdb = element('a', 'badge imdb', 'IMDb ' + d.imdb.bewertung + ' / 10');
+        imdb.href = 'https://www.imdb.com/title/' + d.imdb.id + '/';
+        imdb.target = '_blank';
+        imdb.style.textDecoration = 'none';
+        bewertungen.append(imdb);
+      }
       bewertungen.append(element('div', 'badge', 'TMDB ' + d.tmdb.toFixed(1) + ' / 10'));
       inhalt.append(bewertungen);
 
@@ -1266,8 +983,9 @@
       landWahl.value = s.land;
       landWahl.style.marginBottom = '12px';
       landWahl.addEventListener('change', () => {
-        // Nur für diese Ansicht – dein Land änderst du in ⚙️ Einstellungen
-        detailsOeffnen(offenerFilm, landWahl.value);
+        $('land').value = landWahl.value;
+        localStorage.setItem('land', landWahl.value);
+        detailsOeffnen(offenerFilm);
       });
       inhalt.append(landWahl);
       let gefunden = false;
@@ -1277,7 +995,7 @@
         inhalt.append(element('div', 'klein', name));
         const zeile = element('div', 'anbieterZeile');
         liste.forEach((a) => {
-          const kasten = element('div', name === 'Im Abo' && profil.dienste.includes(a.id) && s.land === profil.land ? 'anbieter meins' : 'anbieter');
+          const kasten = element('div', 'anbieter');
           if (a.logo) {
             const logo = element('img', '');
             logo.src = 'https://image.tmdb.org/t/p/w92' + a.logo;
@@ -1315,7 +1033,7 @@
         });
         inhalt.append(reihe);
       }
-      inhalt.append(element('p', 'quelle', 'Daten: TMDB · Streaming: JustWatch'));
+      inhalt.append(element('p', 'quelle', 'Daten: TMDB · Streaming: JustWatch · IMDb via OMDb'));
     }
 
     // 169 → "2 Std. 49 Min."
