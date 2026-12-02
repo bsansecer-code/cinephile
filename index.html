@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cinephile">
+  <title>Cinephile</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      padding-top: calc(env(safe-area-inset-top) + 20px);
+      background: #141414;
+      color: white;
+      font-family: -apple-system, system-ui, sans-serif;
+    }
+    h1 { font-size: 32px; margin: 0 0 16px; }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      margin-bottom: 12px;
+    }
+    input { background: #2A2A2A; color: white; }
+    button { background: #E50914; color: white; font-weight: bold; }
+    .karte {
+      display: flex;
+      background: #1F1F1F;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .poster { width: 90px; height: 135px; object-fit: cover; background: #333; flex-shrink: 0; }
+    .infos { padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+    .titel { font-size: 18px; font-weight: bold; }
+    .jahr { color: #AAA; margin-top: 4px; }
+    .bewertung { color: #FFD700; margin-top: 8px; }
+    .meldung { color: #AAA; text-align: center; margin: 20px 0; }
+    .fehler { color: #FF6B6B; }
+    .versteckt { display: none; }
+  </style>
+</head>
+<body>
+  <h1>🎬 Cinephile</h1>
+
+  <!-- Bildschirm 1: Anmelden (nur beim ersten Mal) -->
+  <div id="anmelden" class="versteckt">
+    <p>Gib dein App-Passwort ein. Es wird nur auf diesem Gerät gespeichert.</p>
+    <input id="passwortFeld" type="password" placeholder="App-Passwort">
+    <button id="anmeldenKnopf">Anmelden</button>
+  </div>
+
+  <!-- Bildschirm 2: Suche -->
+  <div id="app" class="versteckt">
+    <input id="suchfeld" type="search" placeholder="Film suchen …" enterkeyhint="search">
+    <div id="meldung" class="meldung"></div>
+    <div id="liste"></div>
+  </div>
+
+  <script>
+    // 🔗 Hier die Web-App-URL aus Etappe 1 einfügen
+    const SERVER_URL = 'https://script.google.com/macros/s/AKfycby37Ds5e0jDWQyJOOsDyn4B0Z0UYeCT3sIFR57MVNi3FyVWrPjAkEAZ0_RtDSRiPbuJ/exec';
+
+    // Kurze Namen für die Teile der Seite
+    const anmelden = document.getElementById('anmelden');
+    const app = document.getElementById('app');
+    const suchfeld = document.getElementById('suchfeld');
+    const meldung = document.getElementById('meldung');
+    const liste = document.getElementById('liste');
+
+    // Beim Start: Passwort schon gespeichert? Dann direkt zur Suche.
+    if (localStorage.getItem('passwort')) {
+      app.classList.remove('versteckt');
+    } else {
+      anmelden.classList.remove('versteckt');
+    }
+
+    document.getElementById('anmeldenKnopf').addEventListener('click', () => {
+      localStorage.setItem('passwort', document.getElementById('passwortFeld').value);
+      anmelden.classList.add('versteckt');
+      app.classList.remove('versteckt');
+    });
+
+    // Fragt deinen Server (Etappe 1) und gibt die Antwort zurück
+    async function server(daten) {
+      daten.passwort = localStorage.getItem('passwort');
+      const antwort = await fetch(SERVER_URL, {
+        method: 'POST',
+        body: JSON.stringify(daten),
+      });
+      const ergebnis = await antwort.json();
+      if (ergebnis.fehler === 'Falsches Passwort') {
+        localStorage.removeItem('passwort');   // nächstes Mal neu fragen
+      }
+      if (ergebnis.fehler) throw new Error(ergebnis.fehler);
+      return ergebnis;
+    }
+
+    // Wenn du im Suchfeld "Suchen" / Enter drückst
+    suchfeld.addEventListener('keydown', async (e) => {
+      if (e.key !== 'Enter' || suchfeld.value.trim() === '') return;
+      suchfeld.blur();                    // Tastatur einklappen
+      meldung.className = 'meldung';
+      meldung.textContent = '⏳ Suche …';
+      liste.innerHTML = '';
+      try {
+        const daten = await server({ aktion: 'suche', text: suchfeld.value });
+        const filme = daten.results.sort((a, b) => b.popularity - a.popularity);
+        meldung.textContent = filme.length === 0 ? 'Keine Filme gefunden 🤷' : '';
+        filme.forEach(filmAnzeigen);
+      } catch (fehler) {
+        meldung.className = 'meldung fehler';
+        meldung.textContent = '❌ ' + fehler.message;
+      }
+    });
+
+    // Baut eine Filmkarte und hängt sie an die Liste
+    function filmAnzeigen(film) {
+      const karte = document.createElement('div');
+      karte.className = 'karte';
+
+      const poster = document.createElement('img');
+      poster.className = 'poster';
+      if (film.poster_path) {
+        poster.src = 'https://image.tmdb.org/t/p/w342' + film.poster_path;
+      }
+      poster.alt = '';
+
+      const infos = document.createElement('div');
+      infos.className = 'infos';
+      infos.append(
+        textElement('titel', film.title),
+        textElement('jahr', film.release_date ? film.release_date.slice(0, 4) : '–'),
+        textElement('bewertung', '⭐ ' + film.vote_average.toFixed(1))
+      );
+
+      karte.append(poster, infos);
+      liste.append(karte);
+    }
+
+    function textElement(klasse, text) {
+      const el = document.createElement('div');
+      el.className = klasse;
+      el.textContent = text;   // textContent = sicher, kein HTML aus fremden Daten
+      return el;
+    }
+  </script>
+</body>
+</html>
