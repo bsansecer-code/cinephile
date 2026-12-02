@@ -12,12 +12,28 @@
   <style>
     /* ================= Grundlagen ================= */
     :root {
+      /* 🎨 Design "Kino" (Standard) */
       --rot: #E50914;
-      --hintergrund: #141414;
-      --flaeche: #1F1F1F;
-      --flaeche2: #2A2A2A;
-      --grau: #AAA;
+      --akzent2: #FF7A45;
+      --hintergrund: #0B0B0F;
+      --flaeche: rgba(255,255,255,0.07);
+      --flaeche2: rgba(255,255,255,0.11);
+      --rand: rgba(255,255,255,0.08);
+      --grau: #A1A1AA;
     }
+    [data-design="nacht"] {
+      --rot: #8B5CF6; --akzent2: #EC4899; --hintergrund: #0A0A1A;
+    }
+    [data-design="gold"] {
+      --rot: #D4A017; --akzent2: #F5D77A; --hintergrund: #0D0C0A;
+    }
+    /* Unscharfes Poster als Stimmungs-Hintergrund */
+    #ambiente {
+      position: fixed; inset: -60px; z-index: -1; background-size: cover; background-position: center;
+      filter: blur(50px) saturate(1.4); opacity: 0.35; transition: background-image 0.4s;
+    }
+    #ambiente::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.2), var(--hintergrund) 85%); }
     * { -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
@@ -29,14 +45,20 @@
       font-family: -apple-system, system-ui, sans-serif;
       overscroll-behavior-y: none;
     }
-    h1 { font-size: 28px; margin: 0; }
+    h1 { font-size: 26px; margin: 0; font-weight: 800; letter-spacing: -0.5px; }
+    h1 { display: flex; align-items: center; gap: 10px; }
+    .markenzeichen { width: 34px; height: 34px; border-radius: 9px; }
+    h1 .logo { background: linear-gradient(90deg, var(--rot), var(--akzent2));
+               -webkit-background-clip: text; background-clip: text; color: transparent; }
+    svg.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2;
+             stroke-linecap: round; stroke-linejoin: round; display: block; }
     input, button, select { font-family: inherit; border: none; border-radius: 12px; }
     button { cursor: pointer; }
     input {
       width: 100%; box-sizing: border-box; padding: 14px; margin-bottom: 12px;
       font-size: 18px; background: var(--flaeche2); color: white;
     }
-    .grosserKnopf { width: 100%; padding: 14px; font-size: 18px; background: var(--rot); color: white; font-weight: bold; }
+    .grosserKnopf { width: 100%; padding: 14px; font-size: 18px; background: linear-gradient(90deg, var(--rot), var(--akzent2)); color: white; font-weight: bold; }
     .versteckt { display: none !important; }
     .meldung { color: var(--grau); text-align: center; margin: 20px 0; line-height: 1.4; }
     .fehler { color: #FF6B6B; }
@@ -44,38 +66,39 @@
 
     /* ================= Kopfzeile ================= */
     .kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    select { font-size: 16px; padding: 8px; background: var(--flaeche2); color: white; }
+    select { font-size: 15px; padding: 7px 10px; background: var(--flaeche2); color: white; border-radius: 20px;
+             -webkit-appearance: none; appearance: none; border: 1px solid var(--rand); }
 
     /* ================= Tab-Leiste unten ================= */
     .tabLeiste {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
       display: flex; justify-content: space-around;
       padding: 6px 4px calc(env(safe-area-inset-bottom) + 6px);
-      background: rgba(20, 20, 20, 0.92);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid #2A2A2A;
+      background: rgba(12, 12, 16, 0.72);
+      backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      border-top: 1px solid var(--rand);
     }
     .tab {
       flex: 1; background: none; color: #888; font-size: 11px;
       display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0;
     }
-    .tab .symbol { font-size: 22px; filter: grayscale(1); opacity: 0.7; }
-    .tab.aktiv { color: white; font-weight: 600; }
-    .tab.aktiv .symbol { filter: none; opacity: 1; }
+    .tab { color: #71717A; font-size: 10.5px; font-weight: 500; }
+    .tab.aktiv { color: var(--rot); font-weight: 600; }
+    .tab.aktiv svg.ic { stroke-width: 2.4; }
 
     /* ================= Filmkarten (Listen) ================= */
     .karte {
-      display: flex; background: var(--flaeche); border-radius: 12px;
+      display: flex; background: var(--flaeche); border-radius: 16px; border: 1px solid var(--rand);
       margin-bottom: 12px; overflow: hidden; cursor: pointer;
     }
-    .poster { width: 90px; height: 135px; object-fit: cover; background: #333; flex-shrink: 0; }
+    .poster { width: 92px; min-height: 138px; align-self: stretch; object-fit: cover; background: #333; flex-shrink: 0; }
     .infos { padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
     .titel { font-size: 18px; font-weight: bold; }
     .jahr { color: var(--grau); margin-top: 2px; }
     .tmdb { color: #888; font-size: 14px; margin-top: 2px; }
     .sterne { margin-top: 6px; }
-    .stern { background: none; padding: 2px; font-size: 28px; color: #555; }
-    .stern.voll { color: #FFD700; }
+    .stern { background: none; padding: 2px 3px; font-size: 24px; color: #4A4A55; }
+    .stern.voll { color: #FFC83D; }
     .entfernen { background: none; color: #888; font-size: 14px; padding: 6px 0 0; text-align: left; }
     .typ { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 8px;
            margin-bottom: 4px; align-self: flex-start; }
@@ -91,9 +114,10 @@
     .chips { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px;
              scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-    .chip { padding: 8px 14px; font-size: 15px; background: var(--flaeche2); color: var(--grau);
-            white-space: nowrap; flex-shrink: 0; }
-    .chip.aktiv { background: white; color: black; font-weight: 600; }
+    .chip { padding: 7px 13px; font-size: 14px; background: var(--flaeche); color: #D4D4D8;
+            white-space: nowrap; flex-shrink: 0; border-radius: 20px; border: 1px solid var(--rand); }
+    .chip.aktiv { background: linear-gradient(90deg, var(--rot), var(--akzent2)); color: white;
+                  font-weight: 600; border-color: transparent; }
 
     /* ================= Entdecken / Swipen ================= */
     .stapel {
@@ -103,8 +127,8 @@
       margin: 4px 0 14px;
     }
     .swipeKarte {
-      position: absolute; inset: 0; border-radius: 18px; overflow: hidden;
-      background: #2A2A2A; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      position: absolute; inset: 0; border-radius: 24px; overflow: hidden;
+      background: #1C1C22; box-shadow: 0 20px 50px rgba(0,0,0,0.6); border: 1px solid var(--rand);
       touch-action: none; user-select: none; -webkit-user-select: none;
       transition: transform 0.3s ease;
     }
@@ -114,7 +138,11 @@
       position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px;
       background: linear-gradient(transparent, rgba(0,0,0,0.92));
     }
-    .swipeKarte .kartenTitel { font-size: 26px; font-weight: bold; }
+    .swipeKarte .kartenTitel { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+    .wertung { position: absolute; top: 14px; right: 14px; padding: 5px 10px; border-radius: 20px;
+               background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+               font-weight: 700; font-size: 14px; }
+    .wertung b { color: #FFC83D; }
     .swipeKarte .kartenZeile { color: #CCC; margin-top: 4px; }
     .swipeKarte .kartenText {
       color: #BBB; font-size: 14px; margin-top: 6px; line-height: 1.35;
@@ -129,14 +157,19 @@
     .stempel.merken {
       left: 50%; top: 40%; transform: translateX(-50%); color: #64B5F6; border-color: #64B5F6;
     }
-    .swipeKnoepfe { display: flex; justify-content: center; align-items: center; gap: 14px; }
+    .swipeKnoepfe { display: flex; justify-content: center; align-items: center; gap: 16px; }
     .rund {
-      width: 54px; height: 54px; border-radius: 50%; font-size: 24px;
-      background: var(--flaeche); box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      display: flex; align-items: center; justify-content: center;
+      width: 50px; height: 50px; border-radius: 50%; padding: 0;
+      background: rgba(255,255,255,0.06); border: 1.5px solid currentColor;
+      display: flex; align-items: center; justify-content: center; transition: transform 0.1s;
     }
-    .rund.gross { width: 66px; height: 66px; font-size: 30px; }
-    .rund:active { transform: scale(0.9); }
+    .rund.gross { width: 64px; height: 64px; }
+    .rund.gross svg.ic { width: 30px; height: 30px; }
+    .rund:active { transform: scale(0.88); }
+    #knopfZurueck { color: #A1A1AA; } #knopfSchlecht { color: #FF4D5E; } #knopfMerken { color: #4DA3FF; }
+    #knopfGut { color: #34D399; } #knopfLiebe { color: #FF5FA2; }
+    #knopfLiebe svg.ic { fill: currentColor; }
+    .textKnopf { display: block; margin: 12px auto 0; background: none; color: var(--grau); font-size: 15px; padding: 8px; }
     .hinweis { text-align: center; color: #777; font-size: 13px; margin-top: 12px; line-height: 1.5; }
 
     /* ================= Meldung unten (Toast) ================= */
@@ -185,8 +218,13 @@
   </style>
 </head>
 <body>
+  <div id="ambiente"></div>
   <div class="kopf">
-    <h1>🎬 Cinephile</h1>
+    <h1><svg class="markenzeichen" viewBox="0 0 180 180" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A45"/><stop offset=".55" stop-color="#E50914"/><stop offset="1" stop-color="#8A0410"/></linearGradient>
+<linearGradient id="lh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A45"/><stop offset="1" stop-color="#E50914"/></linearGradient></defs><rect width="180" height="180" fill="#0B0B0F"/>
+   <path d="M130 50 A57 57 0 1 0 130 130" fill="none" stroke="url(#lh)" stroke-width="30" stroke-linecap="round"/>
+   <path d="M130 50 A57 57 0 1 0 130 130" fill="none" stroke="#0B0B0F" stroke-width="7" stroke-dasharray="7 11" stroke-linecap="round"/>
+   <path d="M84 72 L112 90 L84 108 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span class="logo">Cinephile</span></h1>
     <select id="land" aria-label="Land für Streaming-Angebote">
       <option value="CH">🇨🇭 CH</option>
       <option value="DE">🇩🇪 DE</option>
@@ -229,16 +267,16 @@
       </div>
       <div class="stapel" id="stapel"></div>
       <div class="swipeKnoepfe">
-        <button class="rund" id="knopfZurueck" aria-label="Rückgängig">↩️</button>
-        <button class="rund gross" id="knopfSchlecht" aria-label="Gesehen, nicht gut">👎</button>
-        <button class="rund" id="knopfMerken" aria-label="Merken">📌</button>
-        <button class="rund gross" id="knopfGut" aria-label="Gesehen, gut">👍</button>
-        <button class="rund" id="knopfLiebe" aria-label="Lieblingsfilm">❤️</button>
+        <button class="rund" id="knopfZurueck" aria-label="Rückgängig"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button class="rund gross" id="knopfSchlecht" aria-label="Gesehen, nicht gut"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button class="rund" id="knopfMerken" aria-label="Merken"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        <button class="rund gross" id="knopfGut" aria-label="Gesehen, gut"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></button>
+        <button class="rund" id="knopfLiebe" aria-label="Lieblingsfilm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
       </div>
-      <button class="nebenKnopf" id="knopfSkip" style="display:block;margin:12px auto 0;">⏭ Kenne ich nicht</button>
-      <div class="hinweis">
-        Gesehen? <b>→ rechts</b> 👍 · <b>← links</b> 👎 · ❤️ Lieblingsfilm<br>
-        Will ich sehen? <b>↑ hoch</b> 📌 · Karte antippen = Details
+      <button class="textKnopf" id="knopfSkip">Kenne ich nicht · überspringen ›</button>
+      <div class="hinweis" id="hinweis">
+        <b>→</b> gesehen &amp; gut · <b>←</b> nicht gut · <b>↑</b> merken<br>
+        Karte antippen = Trailer &amp; Streaming
       </div>
     </div>
 
@@ -278,11 +316,11 @@
 
   <!-- Tab-Leiste unten -->
   <nav class="tabLeiste versteckt" id="tabLeiste">
-    <button class="tab" data-tab="Entdecken"><span class="symbol">🃏</span>Entdecken</button>
-    <button class="tab" data-tab="Suche"><span class="symbol">🔍</span>Suche</button>
-    <button class="tab" data-tab="Merkliste"><span class="symbol">📌</span><span id="textMerkliste">Merkliste</span></button>
-    <button class="tab" data-tab="Gesehen"><span class="symbol">✅</span><span id="textGesehen">Gesehen</span></button>
-    <button class="tab" data-tab="FuerDich"><span class="symbol">✨</span>Für dich</button>
+    <button class="tab" data-tab="Entdecken"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M3 6v12M21 6v12"/></svg>Entdecken</button>
+    <button class="tab" data-tab="Suche"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Suche</button>
+    <button class="tab" data-tab="Merkliste"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span id="textMerkliste">Merkliste</span></button>
+    <button class="tab" data-tab="Gesehen"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span id="textGesehen">Gesehen</span></button>
+    <button class="tab" data-tab="FuerDich"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>Für dich</button>
   </nav>
 
   <!-- Kurze Meldung unten -->
@@ -310,6 +348,7 @@
     let empfehlungen = null;  // "Für dich"-Liste (null = noch nicht geladen)
 
     // ================= Start =================
+    document.documentElement.dataset.design = localStorage.getItem('design') || 'kino';
     $('land').value = localStorage.getItem('land') || 'CH';
     $('land').addEventListener('change', () => {
       localStorage.setItem('land', $('land').value);
@@ -392,8 +431,8 @@
     }
 
     function tabBeschriftung() {
-      $('textGesehen').textContent = 'Gesehen ' + gesehen.length;
-      $('textMerkliste').textContent = 'Merkliste ' + merkliste.length;
+      $('textGesehen').textContent = 'Gesehen · ' + gesehen.length;
+      $('textMerkliste').textContent = 'Merkliste · ' + merkliste.length;
     }
 
     // ================= Toast (kurze Meldung unten) =================
@@ -490,6 +529,8 @@
         return;
       }
       // Die zweite Karte liegt dahinter, die erste obendrauf
+      $('ambiente').style.backgroundImage = stapel[0].poster
+        ? 'url(https://image.tmdb.org/t/p/w342' + stapel[0].poster + ')' : '';
       if (stapel[1]) ziel.append(swipeKarte(stapel[1], true));
       ziel.append(swipeKarte(stapel[0], false));
     }
@@ -503,16 +544,21 @@
         karte.append(bild);
       }
       karte.append(
-        element('div', 'stempel gut', '👍 GUT'),
-        element('div', 'stempel schlecht', '👎 NAJA'),
-        element('div', 'stempel merken', '📌 MERKEN')
+        element('div', 'stempel gut', 'GESEHEN ✓'),
+        element('div', 'stempel schlecht', 'NAJA ✕'),
+        element('div', 'stempel merken', 'MERKEN')
       );
       const info = element('div', 'kartenInfo');
       info.append(
         element('div', 'typ ' + film.typ, film.typ === 'serie' ? '📺 Serie' : '🎬 Film'),
         element('div', 'kartenTitel', film.titel),
-        element('div', 'kartenZeile', film.jahr + (film.tmdb ? ' · TMDB ' + film.tmdb.toFixed(1) : ''))
+        element('div', 'kartenZeile', film.jahr)
       );
+      if (film.tmdb) {
+        const w = element('div', 'wertung');
+        w.append(element('b', '', '★ '), document.createTextNode(film.tmdb.toFixed(1)));
+        karte.append(w);
+      }
       if (film.grund) info.append(element('div', 'grund', '💡 ' + film.grund));
       else if (film.beschreibung) info.append(element('div', 'kartenText', film.beschreibung));
       karte.append(info);
