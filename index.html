@@ -451,12 +451,18 @@
 
     // Einmalig: Filme aus der alten Google-Tabelle in das neue Konto übertragen
     async function alteDatenUebernehmen() {
-      const altesPasswort = localStorage.getItem('passwort');
-      if (!altesPasswort || typeof ALTER_SERVER_URL === 'undefined' || localStorage.getItem('umgezogen')) return;
+      if (typeof ALTER_SERVER_URL === 'undefined' || localStorage.getItem('umgezogen')) return;
+      let altesPasswort = localStorage.getItem('passwort');
+      if (!altesPasswort && gesehen.length === 0 && merkliste.length === 0) {
+        // Passwort nicht mehr auf dem Gerät → einmal nachfragen
+        altesPasswort = prompt('Filme aus der alten Cinephile-Version übernehmen?\n\nGib dein ALTES App-Passwort ein (oder „Abbrechen“).');
+        if (!altesPasswort) { localStorage.setItem('umgezogen', 'nein'); return; }
+      }
+      if (!altesPasswort) return;
       toast('⏳ Übertrage deine Filme aus der alten Version …');
       const antwort = await fetch(ALTER_SERVER_URL, { method: 'POST', body: JSON.stringify({ aktion: 'liste', passwort: altesPasswort }) });
       const alt = await antwort.json();
-      if (alt.fehler) throw new Error('Alte Daten: ' + alt.fehler);
+      if (alt.fehler) { localStorage.removeItem('passwort'); throw new Error('Alte Daten: ' + alt.fehler + ' – App neu öffnen und nochmals versuchen'); }
       const zeile = (f) => ({ tmdb_id: Number(f.id), typ: f.typ === 'serie' ? 'serie' : 'film', titel: String(f.titel).slice(0, 300),
         jahr: String(f.jahr || '').slice(0, 10), poster: String(f.poster || '').slice(0, 200), datum: f.datum ? new Date(f.datum).toISOString() : new Date().toISOString() });
       const g = (alt.filme || []).filter((f) => f.id && f.titel).map((f) => ({ ...zeile(f), sterne: Math.min(5, Math.max(1, Number(f.sterne) || 3)) }));
