@@ -1,4 +1,4 @@
-// 🎭 Cinephile – Besetzung, Personen-Seiten (Schauspiel, Regie) und ähnliche Titel
+// 🎭 Sofaclub – Besetzung, Personen-Seiten (Schauspiel, Regie) und ähnliche Titel
 
 // Auf der Detailseite: Regie + Besetzung, antippbar
 function besetzungZeigen(inhalt, d) {

@@ -1,8 +1,8 @@
-// 📴 Cinephile – Service Worker: schneller Start & offline nutzbar
+// 📴 Sofaclub – Service Worker: schneller Start & offline nutzbar
 // App-Dateien: zuerst Internet (immer neuste Version), ohne Internet aus dem Speicher.
 // Bilder & Bibliotheken: zuerst aus dem Speicher (ändern sich nie).
-const APP = 'cinephile-app-v1';
-const BILDER = 'cinephile-bilder-v1';
+const APP = 'sofaclub-app-v1';
+const BILDER = 'sofaclub-bilder-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => {

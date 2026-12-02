@@ -1,7 +1,7 @@
 {
-  "name": "cinephile",
+  "name": "sofaclub",
   "private": true,
-  "description": "Cinephile – Filme & Serien entdecken, bewerten und mit Freunden teilen",
+  "description": "Sofaclub – Filme & Serien entdecken, bewerten und mit Freunden teilen",
   "scripts": { "test": "bash tests/alle.sh" },
   "devDependencies": { "@supabase/supabase-js": "2.45.4", "playwright": "^1.40.0" }
 }

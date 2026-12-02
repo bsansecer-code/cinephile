@@ -1,4 +1,4 @@
-// 🃏 Cinephile – Entdecken (Wischen)
+// 🃏 Sofaclub – Entdecken (Wischen)
 // ================= 🃏 Entdecken (Swipen) =================
 let kategorie = localStorage.getItem('kategorie') || 'beliebt';
 let stapel = [];               // Karten, die noch kommen
@@ -73,7 +73,7 @@ function stapelZeichnen() {
     let text = '';
     if (!laedt && fertig[kategorie]) {
       text = kategorie === 'fuerdich'
-        ? 'Keine Empfehlungen mehr. Wische mehr Titel nach rechts und bewerte sie – dann findet Cinephile mehr für dich.'
+        ? 'Keine Empfehlungen mehr. Wische mehr Titel nach rechts und bewerte sie – dann findet Sofaclub mehr für dich.'
         : 'Du hast alles in dieser Kategorie durch! 🎉 Wähl oben eine andere.';
     }
     ziel.append(element('div', 'meldung', text));

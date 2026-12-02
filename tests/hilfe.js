@@ -1,4 +1,4 @@
-// 🧪 Hilfsfunktionen für die Cinephile-Tests (Playwright, iPhone-Ansicht, echte Datenbank)
+// 🧪 Hilfsfunktionen für die Sofaclub-Tests (Playwright, iPhone-Ansicht, echte Datenbank)
 const { chromium, devices } = require('playwright');
 const fs = require('fs');
 const path = require('path');

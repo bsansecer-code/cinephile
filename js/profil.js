@@ -1,4 +1,4 @@
-// 👤 Cinephile – Helfer, Listen-Tab, Profil (Tagebuch, Raster, Statistik, Serien), Benutzername
+// 👤 Sofaclub – Helfer, Listen-Tab, Profil (Tagebuch, Raster, Statistik, Serien), Benutzername
 const BILD = 'https://image.tmdb.org/t/p/';
 let ich = null;              // mein Eintrag in "nutzer" (Benutzername) – null = noch keiner
 let ichId = null;            // meine user_id
@@ -309,7 +309,7 @@ function statistikZeichnen(ziel) {
     ziel.append(raster);
   }
   const teilen = knopf('📤 Jahresrückblick ' + st.jahr + ' teilen', 'grosserKnopf', () => {
-    const text = '🎬 Mein Cinephile-Jahr ' + st.jahr + ': ' + st.diesesJahr.length + ' Titel, ' +
+    const text = '🎬 Mein Sofaclub-Jahr ' + st.jahr + ': ' + st.diesesJahr.length + ' Titel, ' +
       Math.round(st.minuten / 60) + ' Stunden insgesamt' +
       (st.topGenres.length ? ', Lieblingsgenre: ' + st.topGenres[0][0] : '') +
       (st.top.length ? '. Top-Titel: ' + st.top.slice(0, 3).map((f) => f.titel).join(', ') : '') + ' 🍿';

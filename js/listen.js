@@ -1,4 +1,4 @@
-// 📋 Cinephile – Suche, Merkliste, Gesehen, Bausteine (Karten, Sterne)
+// 📋 Sofaclub – Suche, Merkliste, Gesehen, Bausteine (Karten, Sterne)
 // ================= 🔍 Suche (Ergebnisse beim Tippen) =================
 let suchTimer = null;
 let letzteSuche = '';

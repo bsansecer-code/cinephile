@@ -1,4 +1,4 @@
-// ⚙️ Cinephile – Einstellungen
+// ⚙️ Sofaclub – Einstellungen
 // Diese Werte sind öffentlich und dürfen auf GitHub stehen.
 // Geheime Schlüssel (z.B. TMDB) liegen NUR in den Supabase-Secrets, nie hier.
 const SUPABASE_URL = 'https://duhljpuvpaocqpwwtwyf.supabase.co';

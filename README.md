@@ -1,4 +1,7 @@
-# cinephile
+# 🛋️ Sofaclub
+
+Filme & Serien entdecken, bewerten und mit Freunden teilen.
+
 ## Aufbau
 
 | Datei | Inhalt |

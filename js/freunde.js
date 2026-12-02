@@ -1,4 +1,4 @@
-// 👥 Cinephile – Freunde, Feed, Geschmacks-Match, Gemeinsam wischen
+// 👥 Sofaclub – Freunde, Feed, Geschmacks-Match, Gemeinsam wischen
 // ================= 👥 Freunde-Tab =================
 async function freundeAnzeigen() {
   const ziel = $('bereichFreunde');
@@ -201,7 +201,7 @@ async function rundeOeffnen(r) {
   inhalt.append(element('div', 'klein', 'Teile diesen Code mit deinen Freunden:'));
   inhalt.append(element('div', 'code', r.code));
   const teilen = knopf('📤 Code teilen', 'nebenKnopf', () => {
-    const text = '🎬 Gemeinsam Film aussuchen in Cinephile! Code: ' + r.code + '\n' + location.origin + location.pathname;
+    const text = '🎬 Gemeinsam Film aussuchen in Sofaclub! Code: ' + r.code + '\n' + location.origin + location.pathname;
     if (navigator.share) navigator.share({ text }).catch(() => {}); else navigator.clipboard.writeText(text).then(() => toast('📋 Kopiert'));
   });
   teilen.style.width = '100%';

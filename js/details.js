@@ -1,4 +1,4 @@
-// 🎬 Cinephile – Detailseite
+// 🎬 Sofaclub – Detailseite
 // ================= Detailseite =================
 $('zurueckKnopf').addEventListener('click', detailsSchliessen);
 

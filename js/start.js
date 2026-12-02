@@ -1,4 +1,4 @@
-// 🍿 Cinephile – Start-Assistent für neue Nutzer + Lade-Platzhalter
+// 🍿 Sofaclub – Start-Assistent für neue Nutzer + Lade-Platzhalter
 
 const START_ZIEL = 5;   // ab so vielen Bewertungen gibt es gute Empfehlungen
 
@@ -10,7 +10,7 @@ async function startZeigen() {
 
   inhalt.append(element('h2', '', '🍿 Was hast du schon gesehen?'));
   inhalt.append(element('div', 'klein', 'Tippe auf Titel, die du kennst, und gib Sterne. Ab ' + START_ZIEL +
-    ' Bewertungen weiss Cinephile, was dir gefällt.'));
+    ' Bewertungen weiss Sofaclub, was dir gefällt.'));
   const leiste = element('div', 'startLeiste');
   const spur = element('div', 'spur'); const balken = element('div', 'balken'); spur.append(balken);
   const zaehler = element('div', 'klein', '0 von ' + START_ZIEL);

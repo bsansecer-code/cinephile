@@ -1,6 +1,6 @@
 {
-  "name": "Cinephile",
-  "short_name": "Cinephile",
+  "name": "Sofaclub",
+  "short_name": "Sofaclub",
   "description": "Filme & Serien entdecken, bewerten und mit Freunden teilen.",
   "start_url": "./",
   "scope": "./",
@@ -8,5 +8,8 @@
   "background_color": "#0B0B0F",
   "theme_color": "#0B0B0F",
   "lang": "de",
-  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }]
+  "icons": [
+    { "src": "icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
 }

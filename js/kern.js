@@ -1,4 +1,4 @@
-// 🎬 Cinephile – Kern: Speicher, Anmeldung, Einstellungen, Start, Datenbank, Tabs, Toast
+// 🎬 Sofaclub – Kern: Speicher, Anmeldung, Einstellungen, Start, Datenbank, Tabs, Toast
 const $ = (id) => document.getElementById(id);   // Abkürzung
 const TABS = ['Entdecken', 'Suche', 'Listen', 'Freunde', 'Profil'];
 
@@ -235,7 +235,7 @@ async function alteDatenUebernehmen() {
   let altesPasswort = localStorage.getItem('passwort');
   if (!altesPasswort && gesehen.length === 0 && merkliste.length === 0) {
     // Passwort nicht mehr auf dem Gerät → einmal nachfragen
-    altesPasswort = prompt('Filme aus der alten Cinephile-Version übernehmen?\n\nGib dein ALTES App-Passwort ein (oder „Abbrechen“).');
+    altesPasswort = prompt('Filme aus der alten Version übernehmen?\n\nGib dein ALTES App-Passwort ein (oder „Abbrechen“).');
     if (!altesPasswort) { localStorage.setItem('umgezogen', 'nein'); return; }
   }
   if (!altesPasswort) return;

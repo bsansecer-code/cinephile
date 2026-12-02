@@ -1,4 +1,4 @@
-// 🎬 Cinephile – Server-Funktion "tmdb" (Supabase Edge Function)
+// 🎬 Sofaclub – Server-Funktion "tmdb" (Supabase Edge Function)
 // Holt Filmdaten von TMDB. Der TMDB-Schlüssel liegt geheim in den Supabase-Secrets (TMDB_TOKEN).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 

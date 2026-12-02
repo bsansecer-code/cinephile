@@ -1,4 +1,4 @@
-// ✨ Cinephile – Ebene, Trailer, Erweiterungen der Detailseite, Datenschutz
+// ✨ Sofaclub – Ebene, Trailer, Erweiterungen der Detailseite, Datenschutz
 // ================= Ebene (Overlay) =================
 let ebeneBeimSchliessen = null;
 let ebeneNr = 0;             // zählt hoch bei jedem Öffnen/Schliessen (gegen verspätete Antworten)
@@ -91,7 +91,7 @@ function detailsErweitern(inhalt, d, kurz, stelle, extra) {
     server({ aktion: 'soundtrack', titel: d.titel, originaltitel: d.originaltitel }).then(({ album }) => {
       if (!album || offenerFilm === null) return;
       const player = element('iframe', 'spotifyPlayer');
-      player.src = 'https://open.spotify.com/embed/album/' + encodeURIComponent(album.id) + '?utm_source=cinephile';
+      player.src = 'https://open.spotify.com/embed/album/' + encodeURIComponent(album.id) + '?utm_source=sofaclub';
       player.allow = 'encrypted-media';
       player.loading = 'lazy';
       extra.replaceWith(player);
@@ -173,7 +173,7 @@ $('exportKnopf').addEventListener('click', async () => {
     const datei = new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' });
     const link = element('a', '');
     link.href = URL.createObjectURL(datei);
-    link.download = 'cinephile-daten-' + new Date().toISOString().slice(0, 10) + '.json';
+    link.download = 'sofaclub-daten-' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.append(link); link.click(); link.remove();
     toast('⬇️ Deine Daten wurden heruntergeladen');
   } catch (f) { toast('❌ ' + f.message); }
