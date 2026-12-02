@@ -1,5 +1,8 @@
 // ⚙️ Cinephile – Einstellungen
-// Diese Datei änderst du nur EINMAL. Bei App-Updates bleibt sie, wie sie ist.
+// Diese Werte sind öffentlich und dürfen auf GitHub stehen.
+// Geheime Schlüssel (z.B. TMDB) liegen NUR in den Supabase-Secrets, nie hier.
+const SUPABASE_URL = 'https://duhljpuvpaocqpwwtwyf.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_xRYur6xiYzzQUWZAscIqwQ_uAF2I7yW';
 
-// 🔗 Hier die Web-App-URL deines Google-Servers einfügen
-const SERVER_URL = 'https://script.google.com/macros/s/AKfycby37Ds5e0jDWQyJOOsDyn4B0Z0UYeCT3sIFR57MVNi3FyVWrPjAkEAZ0_RtDSRiPbuJ/exec';
+// Alte Google-Version – nur noch für die einmalige Übernahme deiner Filme
+const ALTER_SERVER_URL = 'https://script.google.com/macros/s/AKfycby37Ds5e0jDWQyJOOsDyn4B0Z0UYeCT3sIFR57MVNi3FyVWrPjAkEAZ0_RtDSRiPbuJ/exec';
