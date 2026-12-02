@@ -196,12 +196,17 @@ async function verfuegbarkeit(titel: any, land: string, dienste: number[]) {
 // ---------- Empfehlungen ("Für dich") – ohne KI ----------
 // Deine neusten 20 Bewertungen → ähnliche Titel von TMDB → Punkte: 5★ +2, 4★ +1, 2★ -1, 1★ -2
 async function empfehlungen(db: any, land: string, dienste: number[]) {
-  const { data: gesehen, error } = await db.from('gesehen').select('tmdb_id, typ, titel, sterne, datum');
+  const [{ data: roh, error }, { data: weg }] = await Promise.all([
+    db.from('gesehen').select('tmdb_id, typ, titel, sterne, datum'),
+    db.from('ausgeblendet').select('tmdb_id, typ'),
+  ]);
   if (error) throw error;
-  const schon = new Set(gesehen.map((f: any) => f.typ + ':' + f.tmdb_id));
-  const punkteProStern: Record<number, number> = { 1: -2, 2: -1, 3: 0, 4: 1, 5: 2 };
+  const gesehen = roh.map((f: any) => ({ ...f, sterne: f.sterne == null ? null : Number(f.sterne) }));
+  const schon = new Set([...gesehen, ...(weg || [])].map((f: any) => f.typ + ':' + f.tmdb_id));
+  // 5★ +2, 4★ +1, 3★ 0, 2★ -1, 1★ -2 (halbe Sterne dazwischen)
+  const punkteProStern = (s: number) => s - 3;
   const quellen = gesehen
-    .filter((f: any) => f.sterne && punkteProStern[f.sterne] !== 0)
+    .filter((f: any) => f.sterne && f.sterne !== 3)
     .sort((a: any, b: any) => +new Date(b.datum) - +new Date(a.datum))
     .slice(0, 20);
   if (!quellen.some((f: any) => f.sterne >= 4)) return [];
@@ -212,7 +217,7 @@ async function empfehlungen(db: any, land: string, dienste: number[]) {
   const kandidaten: Record<string, any> = {};
   antworten.forEach((daten: any, i: number) => {
     const quelle = quellen[i];
-    const punkte = punkteProStern[quelle.sterne];
+    const punkte = punkteProStern(quelle.sterne);
     (daten.results || []).forEach((r: any) => {
       const typ = (r.media_type || (quelle.typ === 'serie' ? 'tv' : 'movie')) === 'tv' ? 'serie' : 'film';
       const key = typ + ':' + r.id;
@@ -229,7 +234,7 @@ async function empfehlungen(db: any, land: string, dienste: number[]) {
     .filter((k: any) => k.punkte > 0 && k.beste)
     .map((k: any) => {
       k.wertung = k.punkte * (1 + k.tmdb / 10);
-      k.grund = 'Weil du „' + k.beste.titel + '“ ' + '★'.repeat(k.beste.sterne) + ' gegeben hast';
+      k.grund = 'Weil du „' + k.beste.titel + '“ ' + '★'.repeat(Math.floor(k.beste.sterne)) + (k.beste.sterne % 1 ? '½' : '') + ' gegeben hast';
       delete k.beste;
       return k;
     })

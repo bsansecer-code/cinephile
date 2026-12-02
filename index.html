@@ -101,6 +101,7 @@
     .sterne { margin-top: 6px; }
     .stern { background: none; padding: 2px 3px; font-size: 24px; color: #4A4A55; }
     .stern.voll { color: #FFC83D; }
+    .stern.halb { background: linear-gradient(90deg, #FFC83D 50%, #4A4A55 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .entfernen { background: none; color: #888; font-size: 14px; padding: 6px 0 0; text-align: left; }
     .typ { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 8px;
            margin-bottom: 4px; align-self: flex-start; }
@@ -155,7 +156,19 @@
       font-size: 28px; font-weight: 900; opacity: 0; pointer-events: none;
     }
     .stempel.gut { left: 20px; color: #4CD964; border-color: #4CD964; transform: rotate(-15deg); }
-    .stempel.schlecht { right: 20px; color: #FF3B30; border-color: #FF3B30; transform: rotate(15deg); }
+    .stempel.schlecht { right: 20px; color: #A1A1AA; border-color: #A1A1AA; transform: rotate(15deg); font-size: 22px; }
+    /* ⭐ Bewertungs-Blatt nach "Gesehen" */
+    #bewertungBlatt { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: #18181F;
+      border-top: 1px solid var(--rand); border-radius: 22px 22px 0 0; text-align: center;
+      padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px); box-shadow: 0 -10px 40px rgba(0,0,0,0.6);
+      transform: translateY(110%); transition: transform 0.25s ease-out; }
+    #bewertungBlatt.offen { transform: none; }
+    #bewertungBlatt .frage { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    #bewertungBlatt .sterne { margin: 6px 0 4px; touch-action: none; }
+    #bewertungBlatt .stern { font-size: 46px; padding: 0 3px; }
+    #bewertungWert { color: #FFC83D; font-weight: 700; min-height: 22px; }
+    #bewertungBlatt .knopfZeile { display: flex; gap: 10px; margin-top: 12px; }
+    #bewertungBlatt .knopfZeile button { flex: 1; margin: 0; }
     .stempel.merken {
       left: 50%; top: 40%; transform: translateX(-50%); color: #64B5F6; border-color: #64B5F6;
     }
@@ -168,9 +181,8 @@
     .rund.gross { width: 64px; height: 64px; }
     .rund.gross svg.ic { width: 30px; height: 30px; }
     .rund:active { transform: scale(0.88); }
-    #knopfZurueck { color: #A1A1AA; } #knopfSchlecht { color: #FF4D5E; } #knopfMerken { color: #4DA3FF; }
-    #knopfGut { color: #34D399; } #knopfLiebe { color: #FF5FA2; }
-    #knopfLiebe svg.ic { fill: currentColor; }
+    #knopfZurueck { color: #A1A1AA; } #knopfMerken { color: #4DA3FF; }
+    #knopfSchlecht { color: #A1A1AA; } #knopfGut { color: #34D399; }
     .textKnopf { display: block; margin: 12px auto 0; background: none; color: var(--grau); font-size: 15px; padding: 8px; }
     .hinweis { text-align: center; color: #777; font-size: 13px; margin-top: 12px; line-height: 1.5; }
 
@@ -298,14 +310,13 @@
       <div class="stapel" id="stapel"></div>
       <div class="swipeKnoepfe">
         <button class="rund" id="knopfZurueck" aria-label="Rückgängig"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
-        <button class="rund gross" id="knopfSchlecht" aria-label="Gesehen, nicht gut"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-        <button class="rund" id="knopfMerken" aria-label="Merken"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
-        <button class="rund gross" id="knopfGut" aria-label="Gesehen, gut"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></button>
-        <button class="rund" id="knopfLiebe" aria-label="Lieblingsfilm"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+        <button class="rund gross" id="knopfSchlecht" aria-label="Nicht für mich"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button class="rund gross" id="knopfMerken" aria-label="Will ich sehen"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+        <button class="rund gross" id="knopfGut" aria-label="Gesehen"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
       </div>
-      <button class="textKnopf" id="knopfSkip">Kenne ich nicht · überspringen ›</button>
+      <button class="textKnopf" id="knopfSkip">Später entscheiden ›</button>
       <div class="hinweis" id="hinweis">
-        <b>→</b> gesehen &amp; gut · <b>←</b> nicht gut · <b>↑</b> merken<br>
+        <b>←</b> nicht für mich · <b>↑</b> will ich sehen · <b>→</b> gesehen &amp; bewerten<br>
         Antippen = Details · gedrückt halten = Trailer
       </div>
     </div>
@@ -417,6 +428,16 @@
   <div id="trailerEbene" class="versteckt"><div id="trailerInhalt"></div></div>
 
   <!-- Kurze Meldung unten -->
+  <div id="bewertungBlatt" aria-hidden="true">
+    <div class="frage" id="bewertungFrage">Wie fandest du ihn?</div>
+    <div class="klein">Tippe auf die linke Hälfte eines Sterns für halbe Sterne</div>
+    <div class="sterne" id="bewertungSterne"></div>
+    <div id="bewertungWert"></div>
+    <div class="knopfZeile">
+      <button class="nebenKnopf" id="bewertungAbbrechen">Abbrechen</button>
+      <button class="nebenKnopf" id="bewertungOhne">Ohne Bewertung</button>
+    </div>
+  </div>
   <div id="toast" class="weg"><span id="toastText"></span><button id="toastKnopf">Rückgängig</button></div>
 
   <!-- Detailseite (liegt über allem, solange sie offen ist) -->
@@ -677,16 +698,17 @@
     // Filmdaten (Suche, Details, Entdecken, Empfehlungen) kommen von der Server-Funktion "tmdb".
     // Deine Listen liegen in deiner eigenen Datenbank – jeder Nutzer sieht nur seine eigenen Daten.
     const ausDb = (z) => ({ id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster,
-                            sterne: z.sterne, notiz: z.notiz, datum: z.datum, gesehenAm: z.gesehen_am,
+                            sterne: z.sterne == null ? null : Number(z.sterne), notiz: z.notiz, datum: z.datum, gesehenAm: z.gesehen_am,
                             spoiler: z.spoiler, laufzeit: z.laufzeit, genres: z.genres });
     async function pruefen(auftrag) { const { data, error } = await auftrag; if (error) throw new Error(error.message); return data; }
 
     async function listen() {
-      const [g, m] = await Promise.all([
+      const [g, m, w] = await Promise.all([
         pruefen(sb.from('gesehen').select('*').order('datum', { ascending: false })),
         pruefen(sb.from('merkliste').select('*').order('datum', { ascending: false })),
+        pruefen(sb.from('ausgeblendet').select('tmdb_id, typ')),
       ]);
-      return { filme: g.map(ausDb), merkliste: m.map(ausDb) };
+      return { filme: g.map(ausDb), merkliste: m.map(ausDb), weg: w.map((z) => z.typ + ':' + z.tmdb_id) };
     }
 
     async function server(daten) {
@@ -707,6 +729,12 @@
         case 'tagebuch':
           await pruefen(sb.from('gesehen').update({ notiz: daten.notiz || null, gesehen_am: daten.gesehenAm || null, spoiler: !!daten.spoiler })
             .match({ tmdb_id: daten.id, typ: daten.typ }));
+          return listen();
+        case 'ausblenden':
+          await pruefen(sb.from('ausgeblendet').upsert({ tmdb_id: f.id, typ: f.typ }, { ignoreDuplicates: true }));
+          return listen();
+        case 'einblenden':
+          await pruefen(sb.from('ausgeblendet').delete().match({ tmdb_id: daten.id, typ: daten.typ }));
           return listen();
         case 'vergessen':
           await pruefen(sb.from('merkliste').delete().match({ tmdb_id: daten.id, typ: daten.typ }));
@@ -742,6 +770,7 @@
     function listenUebernehmen(daten) {
       gesehen = daten.filme;
       merkliste = daten.merkliste || [];
+      if (daten.weg) ausgeblendet = new Set(daten.weg);
       tabBeschriftung();
       verfuegbarkeitLaden();
     }
@@ -790,17 +819,17 @@
     let fertig = {};               // Kategorie hat keine weiteren Titel mehr
     let laedt = false;
     let letzteAktion = null;       // für "Rückgängig"
-    let uebersprungen = new Set(JSON.parse(localStorage.getItem('uebersprungen') || '[]'));
+    let uebersprungen = new Set();  // "Später entscheiden" – kommt nach einem Neustart wieder
+    let ausgeblendet = new Set();   // "Nicht für mich" – kommt nie wieder (in der Datenbank)
+    localStorage.removeItem('uebersprungen');
 
     const schluessel = (f) => f.typ + ':' + f.id;
     function bekannt(f) {
-      return uebersprungen.has(schluessel(f)) ||
+      return uebersprungen.has(schluessel(f)) || ausgeblendet.has(schluessel(f)) ||
         gesehen.some((g) => g.id === f.id && g.typ === f.typ) ||
         merkliste.some((m) => m.id === f.id && m.typ === f.typ);
     }
-    function uebersprungenSpeichern() {
-      localStorage.setItem('uebersprungen', JSON.stringify([...uebersprungen].slice(-3000)));
-    }
+    function uebersprungenSpeichern() { /* nur für diese Sitzung */ }
 
     document.querySelectorAll('#kategorien .chip').forEach((chip) => {
       chip.classList.toggle('aktiv', chip.dataset.kategorie === kategorie);
@@ -878,9 +907,9 @@
         karte.append(bild);
       }
       karte.append(
-        element('div', 'stempel gut', 'GESEHEN ✓'),
-        element('div', 'stempel schlecht', 'NAJA ✕'),
-        element('div', 'stempel merken', 'MERKEN')
+        element('div', 'stempel gut', 'GESEHEN'),
+        element('div', 'stempel schlecht', 'NICHT FÜR MICH'),
+        element('div', 'stempel merken', 'WILL ICH SEHEN')
       );
       const info = element('div', 'kartenInfo');
       info.append(
@@ -934,8 +963,8 @@
         if (!aktiv) return;
         aktiv = false;
         karte.style.transition = '';
-        if (dx > 110) return entscheiden('gut');
-        if (dx < -110) return entscheiden('schlecht');
+        if (dx > 110) return entscheiden('gesehen');
+        if (dx < -110) return entscheiden('nein');
         if (dy < -110 && Math.abs(dx) < 80) return entscheiden('merken');
         // Kaum bewegt = angetippt → Details öffnen
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) detailsOeffnen(film);
@@ -947,45 +976,53 @@
     }
 
     // Was passiert bei rechts/links/hoch/Knöpfen
+    //  → gesehen (danach Sterne wählen) · ↑ will ich sehen · ← nicht für mich · Später entscheiden
     const AKTIONEN = {
-      gut:      { sterne: 4, richtung: [1, 0],  text: '👍 Gesehen · 4 ⭐' },
-      schlecht: { sterne: 2, richtung: [-1, 0], text: '👎 Gesehen · 2 ⭐' },
-      liebe:    { sterne: 5, richtung: [1, 0],  text: '❤️ Lieblingstitel · 5 ⭐' },
-      merken:   { merken: true, richtung: [0, -1], text: '📌 Auf die Merkliste' },
-      skip:     { skip: true, richtung: [0, 1], text: '⏭ Übersprungen' },
+      gesehen: { gesehen: true, richtung: [1, 0] },
+      merken:  { merken: true, richtung: [0, -1], text: '📌 Will ich sehen' },
+      nein:    { nein: true, richtung: [-1, 0], text: '🙅 Nicht für mich' },
+      skip:    { skip: true, richtung: [0, 1], text: '⏭ Später' },
     };
 
     let fliegt = false;            // gerade fliegt eine Karte weg (verhindert Doppel-Tippen)
-    function entscheiden(art) {
+    function entscheiden(art, sterne) {
       const film = stapel[0];
       if (!film || fliegt) return;
-      fliegt = true;
       const a = AKTIONEN[art];
+      if (blattFilm && sterne === undefined) { $('bewertungBlatt').classList.remove('offen'); blattFilm = null; }
+      // "Gesehen" → zuerst nach den Sternen fragen
+      if (a.gesehen && sterne === undefined) return bewertungFragen(film);
+      fliegt = true;
       const karte = $('stapel').lastElementChild;
       if (karte && karte.classList.contains('swipeKarte')) {
         // Karte aus dem Bild fliegen lassen
         karte.style.transition = 'transform 0.35s ease-in';
         karte.style.transform = 'translate(' + a.richtung[0] * 600 + 'px,' + a.richtung[1] * 800 + 'px) rotate(' + a.richtung[0] * 30 + 'deg)';
-        const s = karte.querySelector(art === 'merken' ? '.stempel.merken' : a.richtung[0] < 0 ? '.stempel.schlecht' : '.stempel.gut');
+        const s = karte.querySelector(a.merken ? '.stempel.merken' : a.nein ? '.stempel.schlecht' : '.stempel.gut');
         if (s && !a.skip) s.style.opacity = 1;
       }
 
       // Sofort lokal merken (damit die App nicht warten muss) …
-      if (a.sterne) {
-        gesehen.push({ ...film, sterne: a.sterne, datum: new Date().toISOString() });
-        speichern({ aktion: 'bewerten', film: film, sterne: a.sterne });
+      let text = a.text;
+      if (a.gesehen) {
+        gesehen.push({ ...film, sterne: sterne, datum: new Date().toISOString() });
+        speichern({ aktion: 'bewerten', film: film, sterne: sterne });
+        text = sterne ? '👁 Gesehen · ' + sterneAnzeige(sterne) : '👁 Gesehen';
+        if (navigator.vibrate) navigator.vibrate(15);
       } else if (a.merken) {
         merkliste.push({ ...film, datum: new Date().toISOString() });
         speichern({ aktion: 'merken', film: film });
+      } else if (a.nein) {
+        ausgeblendet.add(schluessel(film));
+        speichern({ aktion: 'ausblenden', film: film });
       } else {
         uebersprungen.add(schluessel(film));
-        uebersprungenSpeichern();
       }
       tabBeschriftung();
-      if (a.sterne) empfehlungen = null;             // neue Bewertung → Empfehlungen neu berechnen
+      if (a.gesehen && sterne) empfehlungen = null;   // neue Bewertung → Empfehlungen neu berechnen
 
       letzteAktion = { film: film, art: art };
-      toast(a.text + ': ' + film.titel, rueckgaengig);
+      toast(text + ': ' + film.titel, rueckgaengig);
 
       setTimeout(() => {
         fliegt = false;
@@ -995,6 +1032,40 @@
       }, 250);
     }
 
+    // ⭐ Bewertungs-Blatt: erscheint nach "Gesehen"
+    let blattFilm = null;
+    function bewertungFragen(film) {
+      blattFilm = film;
+      const karte = $('stapel').lastElementChild;
+      if (karte && karte.classList.contains('swipeKarte')) {
+        karte.style.transition = 'transform 0.2s';
+        karte.style.transform = 'translate(30px,-20px) rotate(4deg) scale(0.96)';
+        const s = karte.querySelector('.stempel.gut'); if (s) s.style.opacity = 1;
+      }
+      $('bewertungFrage').textContent = 'Wie fandest du „' + film.titel + '“?';
+      $('bewertungWert').textContent = '';
+      const ziel = $('bewertungSterne');
+      ziel.replaceWith(sterneWaehler(0, (wert, fertig) => {
+        $('bewertungWert').textContent = sterneAnzeige(wert) + '  ' + wert.toLocaleString('de-CH');
+        if (fertig) setTimeout(() => bewertungSchliessen(wert), 180);
+      }, 'bewertungSterne'));
+      $('bewertungBlatt').classList.add('offen');
+    }
+    function bewertungSchliessen(wert) {
+      $('bewertungBlatt').classList.remove('offen');
+      const film = blattFilm;
+      blattFilm = null;
+      if (!film || stapel[0] !== film) return;
+      if (wert === undefined) {                     // abgebrochen → Karte zurück
+        const karte = $('stapel').lastElementChild;
+        if (karte) { karte.style.transform = ''; karte.querySelectorAll('.stempel').forEach((s) => (s.style.opacity = 0)); }
+        return;
+      }
+      entscheiden('gesehen', wert);
+    }
+    $('bewertungAbbrechen').addEventListener('click', () => bewertungSchliessen(undefined));
+    $('bewertungOhne').addEventListener('click', () => bewertungSchliessen(null));
+
     // ↩️ Letzte Entscheidung zurücknehmen
     function rueckgaengig() {
       if (fliegt) return;
@@ -1002,15 +1073,17 @@
       const { film, art } = letzteAktion;
       letzteAktion = null;
       const a = AKTIONEN[art];
-      if (a.sterne) {
+      if (a.gesehen) {
         gesehen = gesehen.filter((g) => !(g.id === film.id && g.typ === film.typ));
         speichern({ aktion: 'entfernen', id: film.id, typ: film.typ });
       } else if (a.merken) {
         merkliste = merkliste.filter((m) => !(m.id === film.id && m.typ === film.typ));
         speichern({ aktion: 'vergessen', id: film.id, typ: film.typ });
+      } else if (a.nein) {
+        ausgeblendet.delete(schluessel(film));
+        speichern({ aktion: 'einblenden', id: film.id, typ: film.typ });
       } else {
         uebersprungen.delete(schluessel(film));
-        uebersprungenSpeichern();
       }
       tabBeschriftung();
       stapel = [film, ...stapel.filter((s) => schluessel(s) !== schluessel(film))];
@@ -1018,9 +1091,8 @@
       toast('↩️ Zurückgenommen: ' + film.titel);
     }
 
-    $('knopfGut').addEventListener('click', () => entscheiden('gut'));
-    $('knopfSchlecht').addEventListener('click', () => entscheiden('schlecht'));
-    $('knopfLiebe').addEventListener('click', () => entscheiden('liebe'));
+    $('knopfGut').addEventListener('click', () => entscheiden('gesehen'));
+    $('knopfSchlecht').addEventListener('click', () => entscheiden('nein'));
     $('knopfMerken').addEventListener('click', () => entscheiden('merken'));
     $('knopfSkip').addEventListener('click', () => entscheiden('skip'));
     $('knopfZurueck').addEventListener('click', rueckgaengig);
@@ -1097,7 +1169,7 @@
     // ================= Bewerten, Entfernen, Merken (in Listen) =================
     function bewerten(film, sterne) {
       return speichern({ aktion: 'bewerten', film: film, sterne: sterne })
-        .then(() => toast('⭐ ' + sterne + ' für „' + film.titel + '“ gespeichert'));
+        .then(() => toast(sterneAnzeige(sterne) + ' für „' + film.titel + '“ gespeichert'));
     }
 
     function entfernen(film) {
@@ -1128,20 +1200,60 @@
       return merkliste.some((f) => f.id === film.id && f.typ === film.typ);
     }
 
-    // ⭐⭐⭐⭐⭐ – tippen = bewerten
-    function sterneElement(film) {
-      const sterne = element('div', 'sterne');
-      const aktuell = meineSterne(film);
-      for (let i = 1; i <= 5; i++) {
-        const stern = element('button', i <= aktuell ? 'stern voll' : 'stern', '★');
-        stern.addEventListener('click', async () => {
-          sterne.style.opacity = 0.4;
-          try { await bewerten(film, i); } catch (e) { /* Meldung kommt schon vom Toast */ }
-          sterne.replaceWith(sterneElement(film));
+    // ★★★½ als Text
+    function sterneAnzeige(n, mitLeeren) {
+      n = Number(n) || 0;
+      const t = '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
+      return mitLeeren ? t + '☆'.repeat(5 - Math.ceil(n)) : t;
+    }
+
+    // Sterne-Wähler mit halben Sternen: linke Hälfte = ½, rechte Hälfte = ganz. Auch Wischen über die Sterne geht.
+    // beiWahl(wert, fertig) – fertig = Finger losgelassen / getippt
+    function sterneWaehler(aktuell, beiWahl, id) {
+      const box = element('div', 'sterne');
+      if (id) box.id = id;
+      const zeichnen = (wert) => {
+        box.querySelectorAll('.stern').forEach((st, i) => {
+          st.className = 'stern' + (wert >= i + 1 ? ' voll' : wert >= i + 0.5 ? ' halb' : '');
         });
-        sterne.append(stern);
-      }
-      return sterne;
+      };
+      for (let i = 1; i <= 5; i++) box.append(element('button', 'stern', '★'));
+      const wertBei = (x) => {
+        const sterne = [...box.querySelectorAll('.stern')];
+        for (let i = 0; i < sterne.length; i++) {
+          const r = sterne[i].getBoundingClientRect();
+          if (x < r.right) return x < r.left + r.width / 2 ? i + 0.5 : i + 1;
+        }
+        return 5;
+      };
+      let ziehen = false, wert = aktuell;
+      box.addEventListener('pointerdown', (e) => {
+        if (!e.target.classList.contains('stern')) return;
+        e.preventDefault(); ziehen = true;
+        wert = Math.max(0.5, wertBei(e.clientX)); zeichnen(wert); beiWahl(wert, false);
+      });
+      box.addEventListener('pointermove', (e) => {
+        if (!ziehen) return;
+        const neu = Math.max(0.5, wertBei(e.clientX));
+        if (neu !== wert) { wert = neu; zeichnen(wert); beiWahl(wert, false); if (navigator.vibrate) navigator.vibrate(5); }
+      });
+      const los = () => { if (!ziehen) return; ziehen = false; beiWahl(wert, true); };
+      box.addEventListener('pointerup', los);
+      box.addEventListener('pointercancel', los);
+      box.addEventListener('click', (e) => e.stopPropagation());
+      zeichnen(aktuell);
+      return box;
+    }
+
+    // ⭐ in Listen & Detailseite – tippen = bewerten
+    function sterneElement(film) {
+      const box = sterneWaehler(meineSterne(film) || 0, async (wert, fertig) => {
+        if (!fertig) return;
+        box.style.opacity = 0.4;
+        try { await bewerten(film, wert); } catch (e) { /* Meldung kommt schon vom Toast */ }
+        box.replaceWith(sterneElement(film));
+      });
+      return box;
     }
 
     // 📌 Merken-Knopf

@@ -267,3 +267,22 @@ $$ select exists (select 1 from public.listen x where x.id = l and
 revoke execute on all functions in schema privat from public, anon;
 grant execute on all functions in schema privat to authenticated;
 revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+-- ============ Cinephile Datenbank v3: halbe Sterne & "Nicht für mich" ============
+alter table public.gesehen drop constraint if exists gesehen_sterne_check;
+alter table public.gesehen alter column sterne type numeric(2,1);
+alter table public.gesehen add constraint gesehen_sterne_check
+  check (sterne between 0.5 and 5 and sterne * 2 = floor(sterne * 2));
+
+create table if not exists public.ausgeblendet (
+  user_id  uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  tmdb_id  integer not null,
+  typ      text not null check (typ in ('film','serie')),
+  datum    timestamptz not null default now(),
+  primary key (user_id, typ, tmdb_id)
+);
+alter table public.ausgeblendet enable row level security;
+drop policy if exists "nur eigene" on public.ausgeblendet;
+create policy "nur eigene" on public.ausgeblendet for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+revoke all on public.ausgeblendet from anon;
+grant select, insert, update, delete on public.ausgeblendet to authenticated;

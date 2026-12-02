@@ -23,7 +23,6 @@ function posterBild(pfad, groesse) {
   img.loading = 'lazy';
   return img;
 }
-const sterneText = (n) => '★'.repeat(n || 0) + '☆'.repeat(5 - (n || 0));
 function segmenteEinrichten(id, beiWechsel) {
   document.querySelectorAll('#' + id + ' .segment').forEach((s) => {
     s.addEventListener('click', () => {
@@ -222,7 +221,7 @@ function rasterKachel(film, sterne) {
   const kachel = element('div', 'rasterKachel');
   if (film.poster) kachel.append(posterBild(film.poster, 'w342'));
   else kachel.append(element('div', 'ersatz', film.titel));
-  if (sterne) kachel.append(element('div', 'rasterSterne', '★'.repeat(sterne)));
+  if (sterne) kachel.append(element('div', 'rasterSterne', sterneAnzeige(sterne)));
   kachel.addEventListener('click', () => detailsVonEbene(film));
   return kachel;
 }
@@ -275,7 +274,8 @@ function statistikDaten() {
   gesehen.forEach((f) => (f.genres || []).forEach((g) => { genres[g] = (genres[g] || 0) + (f.sterne >= 4 ? 2 : 1); }));
   const topGenres = Object.entries(genres).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const diesesJahr = gesehen.filter((f) => new Date(f.gesehenAm || f.datum).getFullYear() === jahr);
-  const verteilung = [5, 4, 3, 2, 1].map((n) => [n, gesehen.filter((f) => f.sterne === n).length]);
+  const verteilung = [5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, 0.5].map((n) => [n, gesehen.filter((f) => f.sterne === n).length])
+    .filter(([n, z]) => z || n % 1 === 0);
   const top = [...gesehen].filter((f) => f.sterne === 5).sort((a, b) => new Date(b.datum) - new Date(a.datum)).slice(0, 10);
   return { jahr, minuten, schnitt, topGenres, diesesJahr, verteilung, top };
 }
@@ -304,7 +304,7 @@ function statistikZeichnen(ziel) {
     });
   };
   if (st.topGenres.length) balken('🎭 Lieblingsgenres', st.topGenres, st.topGenres[0][1]);
-  balken('⭐ Deine Bewertungen', st.verteilung.map(([n, z]) => ['★'.repeat(n), z]), Math.max(1, ...st.verteilung.map((v) => v[1])));
+  balken('⭐ Deine Bewertungen', st.verteilung.map(([n, z]) => [sterneAnzeige(n), z]), Math.max(1, ...st.verteilung.map((v) => v[1])));
 
   if (st.top.length) {
     ziel.append(element('div', 'abschnitt', '🏆 Deine 5-Sterne-Titel'));
@@ -508,7 +508,7 @@ function feedEintrag(z, name) {
   zeile.append(posterBild(z.poster, 'w92'));
   const was = element('div', 'was');
   was.append(element('b', '', '@' + (name || '?')), document.createTextNode(' hat '), element('b', '', z.titel),
-    document.createTextNode(' bewertet: ' + sterneText(z.sterne)));
+    document.createTextNode(' bewertet: ' + sterneAnzeige(z.sterne, true)));
   was.append(element('div', 'klein', new Date(z.datum).toLocaleDateString('de-CH')));
   if (z.notiz) {
     const r = element('div', z.spoiler ? 'review spoiler' : 'review', z.notiz);
@@ -523,10 +523,10 @@ function feedEintrag(z, name) {
 // Geschmacks-Match: wie ähnlich bewertet ihr dieselben Titel? (mind. 3 gemeinsame)
 function geschmacksMatch(ihre) {
   const meine = {};
-  gesehen.forEach((f) => { if (f.sterne) meine[f.typ + ':' + f.id] = f.sterne; });
+  gesehen.forEach((f) => { if (f.sterne) meine[f.typ + ':' + f.id] = Number(f.sterne); });
   const gemeinsam = ihre.filter((z) => z.sterne && meine[z.typ + ':' + z.tmdb_id]);
   if (gemeinsam.length < 3) return { prozent: null, gemeinsam: gemeinsam.length };
-  const abstand = gemeinsam.reduce((s, z) => s + Math.abs(z.sterne - meine[z.typ + ':' + z.tmdb_id]), 0) / gemeinsam.length;
+  const abstand = gemeinsam.reduce((s, z) => s + Math.abs(Number(z.sterne) - meine[z.typ + ':' + z.tmdb_id]), 0) / gemeinsam.length;
   return { prozent: Math.round((1 - abstand / 4) * 100), gemeinsam: gemeinsam.length };
 }
 
@@ -583,7 +583,7 @@ async function personOeffnen(userId) {
 
     // Ihre Lieblinge, die ich noch nicht kenne
     const meineKeys = new Set([...gesehen, ...merkliste].map((f) => schluessel(f)));
-    const tipps = ihre.filter((z) => z.sterne >= 4 && !meineKeys.has(z.typ + ':' + z.tmdb_id)).slice(0, 9);
+    const tipps = ihre.filter((z) => Number(z.sterne) >= 4 && !meineKeys.has(z.typ + ':' + z.tmdb_id)).slice(0, 9);
     if (tipps.length) {
       inhalt.append(element('div', 'abschnitt', '💡 Tipps von @' + p.name));
       const raster = element('div', 'raster');
