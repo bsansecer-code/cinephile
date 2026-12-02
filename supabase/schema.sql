@@ -31,3 +31,16 @@ create policy "nur eigene" on public.merkliste for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 revoke all on public.gesehen, public.merkliste from anon;
 grant select, insert, update, delete on public.gesehen, public.merkliste to authenticated;
+-- Profil: Land und eigene Streaming-Abos
+create table if not exists public.profil (
+  user_id  uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  land     text not null default 'CH' check (land ~ '^[A-Z]{2}$'),
+  dienste  integer[] not null default '{}' check (cardinality(dienste) <= 50),
+  geaendert timestamptz not null default now()
+);
+alter table public.profil enable row level security;
+drop policy if exists "nur eigene" on public.profil;
+create policy "nur eigene" on public.profil for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+revoke all on public.profil from anon;
+grant select, insert, update, delete on public.profil to authenticated;

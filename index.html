@@ -172,6 +172,29 @@
     .textKnopf { display: block; margin: 12px auto 0; background: none; color: var(--grau); font-size: 15px; padding: 8px; }
     .hinweis { text-align: center; color: #777; font-size: 13px; margin-top: 12px; line-height: 1.5; }
 
+    /* ================= Meine Dienste ================= */
+    .dienstLogos { display: flex; gap: 4px; }
+    .dienstLogos img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+    .swipeKarte .dienstLogos { position: absolute; top: 14px; left: 14px; }
+    .swipeKarte .dienstLogos img { width: 34px; height: 34px; border-radius: 9px; }
+    .infos .dienstLogos { margin-top: 6px; align-items: center; color: #7CDB9C; font-size: 13px; gap: 6px; }
+    .anbieter.meins { outline: 2px solid #34D399; }
+    .anbieter.meins::after { content: '✓ Dein Abo'; color: #34D399; font-size: 12px; font-weight: 600; }
+    #einstellungen {
+      position: fixed; inset: 0; z-index: 15; background: var(--hintergrund); overflow-y: auto;
+      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 30px);
+    }
+    #einstellungen h2 { margin: 0 0 4px; }
+    #einstellungen h3 { margin: 26px 0 6px; font-size: 18px; }
+    .dienstRaster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .dienst { background: var(--flaeche); border: 2px solid transparent; border-radius: 14px; padding: 8px 4px;
+              color: #D4D4D8; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .dienst img { width: 48px; height: 48px; border-radius: 11px; }
+    .dienst.an { border-color: #34D399; background: rgba(52,211,153,0.12); color: white; }
+    .dienst span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .schalter { display: flex; align-items: center; gap: 8px; }
+    .chip.dienstFilter.aktiv { background: #34D399; color: #062A1C; }
+
     /* ================= Meldung unten (Toast) ================= */
     #toast {
       position: fixed; left: 16px; right: 16px; z-index: 20;
@@ -224,18 +247,7 @@
    <path d="M130 50 A57 57 0 1 0 130 130" fill="none" stroke="url(#lh)" stroke-width="30" stroke-linecap="round"/>
    <path d="M130 50 A57 57 0 1 0 130 130" fill="none" stroke="#0B0B0F" stroke-width="7" stroke-dasharray="7 11" stroke-linecap="round"/>
    <path d="M84 72 L112 90 L84 108 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span class="logo">Cinephile</span></h1>
-    <div style="display:flex;gap:8px;align-items:center">
-    <button id="kontoKnopf" class="versteckt" aria-label="Konto" style="background:var(--flaeche2);color:white;border-radius:50%;width:36px;height:36px;padding:0;border:1px solid var(--rand)">👤</button>
-    <select id="land" aria-label="Land für Streaming-Angebote">
-      <option value="CH">🇨🇭 CH</option>
-      <option value="DE">🇩🇪 DE</option>
-      <option value="AT">🇦🇹 AT</option>
-      <option value="IT">🇮🇹 IT</option>
-      <option value="FR">🇫🇷 FR</option>
-      <option value="GB">🇬🇧 GB</option>
-      <option value="US">🇺🇸 US</option>
-    </select>
-    </div>
+    <button id="kontoKnopf" class="versteckt" aria-label="Einstellungen" style="background:var(--flaeche2);color:white;border-radius:50%;width:38px;height:38px;padding:0;border:1px solid var(--rand);font-size:18px">⚙️</button>
   </div>
 
   <!-- Anmelden (nur beim ersten Mal) -->
@@ -277,6 +289,9 @@
         <button class="chip" data-kategorie="animation">🧸 Animation</button>
         <button class="chip" data-kategorie="romantik">💕 Romantik</button>
         <button class="chip" data-kategorie="doku">🌍 Doku</button>
+      </div>
+      <div class="schalter versteckt" id="dienstSchalter" style="margin:-4px 0 8px">
+        <button class="chip dienstFilter" id="dienstFilterKnopf">📺 Nur meine Dienste</button>
       </div>
       <div class="stapel" id="stapel"></div>
       <div class="swipeKnoepfe">
@@ -336,6 +351,34 @@
     <button class="tab" data-tab="FuerDich"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>Für dich</button>
   </nav>
 
+  <!-- ⚙️ Einstellungen -->
+  <div id="einstellungen" class="versteckt">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Einstellungen</h2>
+      <button id="einstellungenFertig" class="nebenKnopf" style="margin:0">Fertig</button>
+    </div>
+    <div class="klein" id="kontoEmail"></div>
+
+    <h3>🌍 Land</h3>
+    <div class="klein">Für Streaming-Angebote und deine Dienste.</div>
+    <select id="land" aria-label="Land für Streaming-Angebote" style="margin-top:8px">
+      <option value="CH">🇨🇭 Schweiz</option>
+      <option value="DE">🇩🇪 Deutschland</option>
+      <option value="AT">🇦🇹 Österreich</option>
+      <option value="IT">🇮🇹 Italien</option>
+      <option value="FR">🇫🇷 Frankreich</option>
+      <option value="GB">🇬🇧 Grossbritannien</option>
+      <option value="US">🇺🇸 USA</option>
+    </select>
+
+    <h3>📺 Meine Dienste</h3>
+    <div class="klein">Tippe deine Streaming-Abos an. Cinephile zeigt dir dann zuerst, was du ohne Zusatzkosten schauen kannst.</div>
+    <div id="dienstRaster" class="dienstRaster"></div>
+
+    <h3>👤 Konto</h3>
+    <button id="abmeldenKnopf" class="nebenKnopf">Abmelden</button>
+  </div>
+
   <!-- Kurze Meldung unten -->
   <div id="toast" class="weg"><span id="toastText"></span><button id="toastKnopf">Rückgängig</button></div>
 
@@ -363,11 +406,10 @@
 
     // ================= Start =================
     document.documentElement.dataset.design = localStorage.getItem('design') || 'kino';
-    $('land').value = localStorage.getItem('land') || 'CH';
-    $('land').addEventListener('change', () => {
-      localStorage.setItem('land', $('land').value);
-      if (offenerFilm) detailsOeffnen(offenerFilm);
-    });
+    // Profil: Land + Meine Dienste (wird in deiner Datenbank gespeichert)
+    let profil = { land: localStorage.getItem('land') || 'CH', dienste: [] };
+    let nurMeine = localStorage.getItem('nurMeine') !== 'nein';
+    $('land').value = profil.land;
 
     // ================= Konto (Supabase) =================
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -428,10 +470,122 @@
       toast('✅ Passwort geändert');
     });
 
-    $('kontoKnopf').addEventListener('click', async () => {
-      const { data } = await sb.auth.getUser();
-      if (confirm('Angemeldet als ' + (data.user ? data.user.email : '?') + '\n\nAbmelden?')) sb.auth.signOut();
+    // ================= ⚙️ Einstellungen =================
+    let anbieterCache = {};          // Anbieter-Liste pro Land
+    let profilGeaendert = false;
+
+    $('kontoKnopf').addEventListener('click', () => einstellungenOeffnen());
+    $('abmeldenKnopf').addEventListener('click', () => { if (confirm('Wirklich abmelden?')) sb.auth.signOut(); });
+    $('einstellungenFertig').addEventListener('click', einstellungenSchliessen);
+    $('land').addEventListener('change', async () => {
+      profil.land = $('land').value;
+      profil.dienste = [];                      // Dienste sind pro Land verschieden
+      profilGeaendert = true;
+      await dienstRasterZeichnen();
     });
+
+    async function einstellungenOeffnen(hinweis) {
+      $('einstellungen').classList.remove('versteckt');
+      document.body.style.overflow = 'hidden';
+      const { data } = await sb.auth.getUser();
+      $('kontoEmail').textContent = (hinweis ? hinweis + ' · ' : '') + 'Angemeldet als ' + (data.user ? data.user.email : '?');
+      $('land').value = profil.land;
+      await dienstRasterZeichnen();
+    }
+
+    async function dienstRasterZeichnen() {
+      const raster = $('dienstRaster');
+      raster.innerHTML = '';
+      raster.append(element('div', 'klein', '⏳ Lade Anbieter …'));
+      try {
+        const land = profil.land;
+        if (!anbieterCache[land]) anbieterCache[land] = (await server({ aktion: 'anbieter', land })).anbieter;
+        if (land !== profil.land) return;
+        raster.innerHTML = '';
+        anbieterCache[land].forEach((a) => {
+          const knopf = element('button', profil.dienste.includes(a.id) ? 'dienst an' : 'dienst');
+          if (a.logo) { const logo = element('img', ''); logo.src = 'https://image.tmdb.org/t/p/w92' + a.logo; logo.alt = ''; knopf.append(logo); }
+          knopf.append(element('span', '', a.name));
+          knopf.addEventListener('click', () => {
+            profil.dienste = profil.dienste.includes(a.id) ? profil.dienste.filter((x) => x !== a.id) : [...profil.dienste, a.id];
+            knopf.classList.toggle('an');
+            profilGeaendert = true;
+          });
+          raster.append(knopf);
+        });
+      } catch (fehler) {
+        raster.innerHTML = '';
+        raster.append(element('div', 'meldung fehler', '❌ ' + fehler.message));
+      }
+    }
+
+    async function einstellungenSchliessen() {
+      $('einstellungen').classList.add('versteckt');
+      document.body.style.overflow = '';
+      localStorage.setItem('dienstGefragt', '1');
+      if (!profilGeaendert) return;
+      profilGeaendert = false;
+      localStorage.setItem('land', profil.land);
+      try {
+        await pruefen(sb.from('profil').upsert({ land: profil.land, dienste: profil.dienste, geaendert: new Date().toISOString() }));
+        toast(profil.dienste.length ? '✅ ' + profil.dienste.length + ' Dienst(e) gespeichert' : '✅ Gespeichert');
+      } catch (fehler) { toast('❌ Nicht gespeichert: ' + fehler.message); }
+      nachProfilAenderung();
+    }
+
+    // Alles neu laden, was von Land/Diensten abhängt
+    function nachProfilAenderung() {
+      $('dienstSchalter').classList.toggle('versteckt', profil.dienste.length === 0);
+      $('dienstFilterKnopf').classList.toggle('aktiv', nurMeine);
+      stapel = []; seiten = {}; fertig = {}; letzteAktion = null;
+      stapelZeichnen(); stapelAuffuellen();
+      empfehlungen = null;
+      verfuegbar = {};
+      allesNeuZeichnen();
+      if (!$('bereichFuerDich').classList.contains('versteckt')) empfehlungenLaden();
+      verfuegbarkeitLaden();
+    }
+
+    $('dienstFilterKnopf').addEventListener('click', () => {
+      nurMeine = !nurMeine;
+      localStorage.setItem('nurMeine', nurMeine ? 'ja' : 'nein');
+      $('dienstFilterKnopf').classList.toggle('aktiv', nurMeine);
+      stapel = []; seiten = {}; fertig = {}; letzteAktion = null;
+      stapelZeichnen(); stapelAuffuellen();
+    });
+
+    async function profilLaden() {
+      const zeilen = await pruefen(sb.from('profil').select('land, dienste'));
+      if (zeilen.length) profil = { land: zeilen[0].land, dienste: zeilen[0].dienste || [] };
+      localStorage.setItem('land', profil.land);
+      $('land').value = profil.land;
+      $('dienstSchalter').classList.toggle('versteckt', profil.dienste.length === 0);
+      $('dienstFilterKnopf').classList.toggle('aktiv', nurMeine);
+    }
+
+    // Welche Titel der Merkliste laufen in meinen Abos?  { "film:123": [{id,name,logo}] }
+    let verfuegbar = {};
+    async function verfuegbarkeitLaden() {
+      if (!profil.dienste.length || !merkliste.length) return;
+      const offen = merkliste.filter((f) => !(schluessel(f) in verfuegbar));
+      if (!offen.length) return;
+      try {
+        const antwort = await server({ aktion: 'verfuegbarkeit', titel: offen.map((f) => ({ id: f.id, typ: f.typ })) });
+        Object.assign(verfuegbar, antwort.verfuegbar);
+        if (!$('bereichMerkliste').classList.contains('versteckt')) merklisteAnzeigen();
+      } catch (e) { /* nur ein Extra */ }
+    }
+
+    function dienstLogos(liste) {
+      const box = element('div', 'dienstLogos');
+      (liste || []).slice(0, 3).forEach((a) => {
+        const logo = element('img', '');
+        logo.src = 'https://image.tmdb.org/t/p/w92' + a.logo;
+        logo.alt = a.name; logo.title = a.name;
+        box.append(logo);
+      });
+      return box;
+    }
 
     async function appStarten() {
       bildschirm('');
@@ -440,10 +594,13 @@
       $('kontoKnopf').classList.remove('versteckt');
       tabZeigen(localStorage.getItem('tab') || 'Entdecken');
       try {
+        await profilLaden();
         listenUebernehmen(await server({ aktion: 'liste' }));
         allesNeuZeichnen();
         stapelAuffuellen();
         await alteDatenUebernehmen();
+        verfuegbarkeitLaden();
+        if (!profil.dienste.length && !localStorage.getItem('dienstGefragt')) einstellungenOeffnen('👋 Wähle deine Abos');
       } catch (fehler) {
         toast('❌ ' + fehler.message);
       }
@@ -511,7 +668,8 @@
           await pruefen(sb.from('merkliste').delete().match({ tmdb_id: daten.id, typ: daten.typ }));
           return listen();
         default: {
-          const { data, error } = await sb.functions.invoke('tmdb', { body: daten });
+          const body = { land: profil.land, dienste: profil.dienste, ...daten };
+          const { data, error } = await sb.functions.invoke('tmdb', { body });
           if (error) {
             let text = error.message;
             try { text = (await error.context.json()).fehler || text; } catch (e) { /* egal */ }
@@ -541,6 +699,7 @@
       gesehen = daten.filme;
       merkliste = daten.merkliste || [];
       tabBeschriftung();
+      verfuegbarkeitLaden();
     }
 
     // ================= Tabs =================
@@ -626,10 +785,12 @@
           if (fuer === 'fuerdich') {
             await warteschlange;                         // erst alle Bewertungen fertig speichern
             neue = (await server({ aktion: 'empfehlungen' })).empfehlungen;
+            if (nurMeine && profil.dienste.length) neue = neue.filter((f) => f.meineDienste && f.meineDienste.length);
             fertig[fuer] = true;                         // Empfehlungen kommen in einem Stück
           } else {
             seiten[fuer] = (seiten[fuer] || 0) + 1;
-            neue = (await server({ aktion: 'entdecken', kategorie: fuer, seite: seiten[fuer] })).titel;
+            neue = (await server({ aktion: 'entdecken', kategorie: fuer, seite: seiten[fuer],
+                                   dienste: nurMeine ? profil.dienste : [] })).titel;
             if (neue.length === 0 || seiten[fuer] >= 50) fertig[fuer] = true;
           }
           if (fuer !== kategorie) return;              // inzwischen andere Kategorie gewählt
@@ -689,6 +850,7 @@
         w.append(element('b', '', '★ '), document.createTextNode(film.tmdb.toFixed(1)));
         karte.append(w);
       }
+      if (film.meineDienste && film.meineDienste.length) karte.append(dienstLogos(film.meineDienste));
       if (film.grund) info.append(element('div', 'grund', '💡 ' + film.grund));
       else if (film.beschreibung) info.append(element('div', 'kartenText', film.beschreibung));
       karte.append(info);
@@ -853,9 +1015,14 @@
       meldung('meldungMerkliste', merkliste.length === 0
         ? 'Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.'
         : 'Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.');
-      [...merkliste]
-        .sort((a, b) => new Date(b.datum) - new Date(a.datum))
-        .forEach((film) => $('listeMerkliste').append(filmKarte(film, false)));
+      const imAbo = (f) => (verfuegbar[schluessel(f)] || []).length > 0;
+      const sortiert = [...merkliste].sort((a, b) => (imAbo(b) - imAbo(a)) || (new Date(b.datum) - new Date(a.datum)));
+      const anzahl = sortiert.filter(imAbo).length;
+      if (anzahl) $('listeMerkliste').append(element('div', 'abschnitt', '▶ Jetzt in deinen Abos (' + anzahl + ')'));
+      sortiert.forEach((film, i) => {
+        if (anzahl && i === anzahl) $('listeMerkliste').append(element('div', 'abschnitt', 'Weitere'));
+        $('listeMerkliste').append(filmKarte(film, false));
+      });
     }
 
     // ================= ✅ Gesehen =================
@@ -983,6 +1150,12 @@
         element('div', 'jahr', film.jahr)
       );
       if (film.tmdb) infos.append(element('div', 'tmdb', 'TMDB ' + film.tmdb.toFixed(1) + ' / 10'));
+      const meine = film.meineDienste || verfuegbar[schluessel(film)];
+      if (meine && meine.length) {
+        const zeile = dienstLogos(meine);
+        zeile.prepend(element('span', '', '▶ Im Abo:'));
+        infos.append(zeile);
+      }
       infos.append(sterneElement(film));
       if (!mitEntfernen && meineSterne(film) === 0) infos.append(merkKnopf(film));
       if (mitEntfernen) {
@@ -1023,7 +1196,7 @@
       document.body.style.overflow = '';
     }
 
-    async function detailsOeffnen(film) {
+    async function detailsOeffnen(film, landAnzeige) {
       offenerFilm = film;
       $('detail').classList.remove('versteckt');
       $('detail').scrollTop = 0;
@@ -1032,7 +1205,7 @@
       $('detailInhalt').append(element('div', 'meldung', '⏳ Lade Details …'));
       $('detailInhalt').style.paddingTop = '70px';
       try {
-        const d = await server({ aktion: 'details', id: film.id, typ: film.typ, land: $('land').value });
+        const d = await server({ aktion: 'details', id: film.id, typ: film.typ, land: landAnzeige || profil.land });
         if (offenerFilm !== film) return;
         $('detailInhalt').style.paddingTop = '';
         $('detailInhalt').innerHTML = '';
@@ -1093,9 +1266,8 @@
       landWahl.value = s.land;
       landWahl.style.marginBottom = '12px';
       landWahl.addEventListener('change', () => {
-        $('land').value = landWahl.value;
-        localStorage.setItem('land', landWahl.value);
-        detailsOeffnen(offenerFilm);
+        // Nur für diese Ansicht – dein Land änderst du in ⚙️ Einstellungen
+        detailsOeffnen(offenerFilm, landWahl.value);
       });
       inhalt.append(landWahl);
       let gefunden = false;
@@ -1105,7 +1277,7 @@
         inhalt.append(element('div', 'klein', name));
         const zeile = element('div', 'anbieterZeile');
         liste.forEach((a) => {
-          const kasten = element('div', 'anbieter');
+          const kasten = element('div', name === 'Im Abo' && profil.dienste.includes(a.id) && s.land === profil.land ? 'anbieter meins' : 'anbieter');
           if (a.logo) {
             const logo = element('img', '');
             logo.src = 'https://image.tmdb.org/t/p/w92' + a.logo;
