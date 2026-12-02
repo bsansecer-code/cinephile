@@ -6,49 +6,72 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Cinephile">
+  <meta name="theme-color" content="#141414">
+  <link rel="apple-touch-icon" href="icon.png">
   <title>Cinephile</title>
   <style>
+    /* ================= Grundlagen ================= */
+    :root {
+      --rot: #E50914;
+      --hintergrund: #141414;
+      --flaeche: #1F1F1F;
+      --flaeche2: #2A2A2A;
+      --grau: #AAA;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 20px 16px 40px;
-      padding-top: calc(env(safe-area-inset-top) + 20px);
-      background: #141414;
+      padding: 16px 16px 0;
+      padding-top: calc(env(safe-area-inset-top) + 12px);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 90px);   /* Platz für die Tab-Leiste */
+      background: var(--hintergrund);
       color: white;
       font-family: -apple-system, system-ui, sans-serif;
+      overscroll-behavior-y: none;
     }
-    h1 { font-size: 32px; margin: 0 0 16px; }
-    input, button {
-      font-family: inherit;
-      font-size: 18px;
-      border: none;
-      border-radius: 12px;
+    h1 { font-size: 28px; margin: 0; }
+    input, button, select { font-family: inherit; border: none; border-radius: 12px; }
+    button { cursor: pointer; }
+    input {
+      width: 100%; box-sizing: border-box; padding: 14px; margin-bottom: 12px;
+      font-size: 18px; background: var(--flaeche2); color: white;
     }
-    input, .grosserKnopf {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    input { background: #2A2A2A; color: white; }
-    .grosserKnopf { background: #E50914; color: white; font-weight: bold; }
+    .grosserKnopf { width: 100%; padding: 14px; font-size: 18px; background: var(--rot); color: white; font-weight: bold; }
+    .versteckt { display: none !important; }
+    .meldung { color: var(--grau); text-align: center; margin: 20px 0; line-height: 1.4; }
+    .fehler { color: #FF6B6B; }
+    .klein { color: #888; font-size: 13px; }
 
-    /* Tabs oben */
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab { flex: 1; padding: 12px 4px; background: #2A2A2A; color: #AAA; font-size: 15px; }
-    .tab.aktiv { background: #E50914; color: white; font-weight: bold; }
+    /* ================= Kopfzeile ================= */
+    .kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    select { font-size: 16px; padding: 8px; background: var(--flaeche2); color: white; }
 
-    /* Filmkarten */
+    /* ================= Tab-Leiste unten ================= */
+    .tabLeiste {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+      display: flex; justify-content: space-around;
+      padding: 6px 4px calc(env(safe-area-inset-bottom) + 6px);
+      background: rgba(20, 20, 20, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid #2A2A2A;
+    }
+    .tab {
+      flex: 1; background: none; color: #888; font-size: 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0;
+    }
+    .tab .symbol { font-size: 22px; filter: grayscale(1); opacity: 0.7; }
+    .tab.aktiv { color: white; font-weight: 600; }
+    .tab.aktiv .symbol { filter: none; opacity: 1; }
+
+    /* ================= Filmkarten (Listen) ================= */
     .karte {
-      display: flex;
-      background: #1F1F1F;
-      border-radius: 12px;
-      margin-bottom: 12px;
-      overflow: hidden;
+      display: flex; background: var(--flaeche); border-radius: 12px;
+      margin-bottom: 12px; overflow: hidden; cursor: pointer;
     }
     .poster { width: 90px; height: 135px; object-fit: cover; background: #333; flex-shrink: 0; }
     .infos { padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
     .titel { font-size: 18px; font-weight: bold; }
-    .jahr { color: #AAA; margin-top: 2px; }
+    .jahr { color: var(--grau); margin-top: 2px; }
     .tmdb { color: #888; font-size: 14px; margin-top: 2px; }
     .sterne { margin-top: 6px; }
     .stern { background: none; padding: 2px; font-size: 28px; color: #555; }
@@ -58,21 +81,79 @@
            margin-bottom: 4px; align-self: flex-start; }
     .typ.film { background: #3B2A12; color: #FFB74D; }
     .typ.serie { background: #12283B; color: #64B5F6; }
+    .merken { background: var(--flaeche2); color: #DDD; font-size: 14px; padding: 6px 10px;
+              border-radius: 8px; margin-top: 6px; align-self: flex-start; }
+    .merken.gemerkt { background: #1E3A2A; color: #7CDB9C; }
+    .grund { color: #B39DDB; font-size: 13px; margin-top: 4px; }
+    .nebenKnopf { background: var(--flaeche2); color: white; padding: 10px 14px; font-size: 15px; margin-bottom: 12px; }
 
-    /* Filter im Gesehen-Tab */
-    .filter { display: flex; gap: 8px; margin-bottom: 12px; }
-    .filterKnopf { padding: 8px 14px; font-size: 15px; background: #2A2A2A; color: #AAA; }
-    .filterKnopf.aktiv { background: white; color: black; }
+    /* Filter-Knöpfe (Chips) */
+    .chips { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px;
+             scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { padding: 8px 14px; font-size: 15px; background: var(--flaeche2); color: var(--grau);
+            white-space: nowrap; flex-shrink: 0; }
+    .chip.aktiv { background: white; color: black; font-weight: 600; }
 
-    /* Kopfzeile mit Länderauswahl */
-    .kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .kopf h1 { margin: 0; }
-    select { font-size: 16px; padding: 8px; border-radius: 10px; border: none;
-             background: #2A2A2A; color: white; font-family: inherit; }
+    /* ================= Entdecken / Swipen ================= */
+    .stapel {
+      position: relative;
+      height: min(calc(100vh - 400px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), calc((100vw - 32px) * 1.45));
+      min-height: 300px;
+      margin: 4px 0 14px;
+    }
+    .swipeKarte {
+      position: absolute; inset: 0; border-radius: 18px; overflow: hidden;
+      background: #2A2A2A; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      touch-action: none; user-select: none; -webkit-user-select: none;
+      transition: transform 0.3s ease;
+    }
+    .swipeKarte.dahinter { transform: scale(0.94) translateY(12px); filter: brightness(0.6); }
+    .swipeKarte img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .swipeKarte .kartenInfo {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.92));
+    }
+    .swipeKarte .kartenTitel { font-size: 26px; font-weight: bold; }
+    .swipeKarte .kartenZeile { color: #CCC; margin-top: 4px; }
+    .swipeKarte .kartenText {
+      color: #BBB; font-size: 14px; margin-top: 6px; line-height: 1.35;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .stempel {
+      position: absolute; top: 28px; padding: 6px 14px; border: 4px solid; border-radius: 12px;
+      font-size: 28px; font-weight: 900; opacity: 0; pointer-events: none;
+    }
+    .stempel.gut { left: 20px; color: #4CD964; border-color: #4CD964; transform: rotate(-15deg); }
+    .stempel.schlecht { right: 20px; color: #FF3B30; border-color: #FF3B30; transform: rotate(15deg); }
+    .stempel.merken {
+      left: 50%; top: 40%; transform: translateX(-50%); color: #64B5F6; border-color: #64B5F6;
+    }
+    .swipeKnoepfe { display: flex; justify-content: center; align-items: center; gap: 14px; }
+    .rund {
+      width: 54px; height: 54px; border-radius: 50%; font-size: 24px;
+      background: var(--flaeche); box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .rund.gross { width: 66px; height: 66px; font-size: 30px; }
+    .rund:active { transform: scale(0.9); }
+    .hinweis { text-align: center; color: #777; font-size: 13px; margin-top: 12px; line-height: 1.5; }
 
-    /* ---------- Detailseite ---------- */
+    /* ================= Meldung unten (Toast) ================= */
+    #toast {
+      position: fixed; left: 16px; right: 16px; z-index: 20;
+      bottom: calc(env(safe-area-inset-bottom) + 80px);
+      background: #333; color: white; border-radius: 14px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    #toast.weg { opacity: 0; transform: translateY(20px); pointer-events: none; }
+    #toast button { background: none; color: #FFD54F; font-weight: bold; font-size: 15px; padding: 4px; }
+
+    /* ================= Detailseite ================= */
     #detail {
-      position: fixed; inset: 0; background: #141414; overflow-y: auto; z-index: 10;
+      position: fixed; inset: 0; background: var(--hintergrund); overflow-y: auto; z-index: 10;
       -webkit-overflow-scrolling: touch;
     }
     .zurueck {
@@ -82,18 +163,17 @@
     .hintergrund { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #222; }
     .detailInhalt { padding: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 40px); }
     .detailInhalt h2 { font-size: 28px; margin: 8px 0 4px; }
-    .unterzeile { color: #AAA; margin-bottom: 12px; }
+    .unterzeile { color: var(--grau); margin-bottom: 12px; }
     .bewertungen { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-    .badge { background: #2A2A2A; padding: 8px 12px; border-radius: 10px; font-size: 15px; }
+    .badge { background: var(--flaeche2); padding: 8px 12px; border-radius: 10px; font-size: 15px; }
     .badge.imdb { background: #F5C518; color: black; font-weight: bold; }
     .abschnitt { font-size: 20px; font-weight: bold; margin: 24px 0 10px; }
     .beschreibung { line-height: 1.5; color: #DDD; }
     .trailer { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
     .anbieterZeile { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-    .anbieter { display: flex; align-items: center; gap: 8px; background: #1F1F1F;
+    .anbieter { display: flex; align-items: center; gap: 8px; background: var(--flaeche);
                 padding: 6px 10px 6px 6px; border-radius: 10px; font-size: 14px; }
     .anbieter img { width: 32px; height: 32px; border-radius: 8px; }
-    .klein { color: #888; font-size: 13px; }
     .spotify { display: block; text-align: center; background: #1DB954; color: black; font-weight: bold;
                padding: 14px; border-radius: 12px; text-decoration: none; font-size: 17px; }
     .link { color: #64B5F6; }
@@ -101,14 +181,7 @@
     .person { width: 90px; flex-shrink: 0; font-size: 13px; }
     .person img, .person .leer { width: 90px; height: 120px; object-fit: cover; border-radius: 10px; background: #333; display: block; }
     .person .rolle { color: #888; }
-    .karte { cursor: pointer; }
-    .grund { color: #B39DDB; font-size: 13px; margin-top: 4px; }
-    .nebenKnopf { background: #2A2A2A; color: white; padding: 10px 14px; font-size: 15px; margin-bottom: 12px; }
     .quelle { color: #666; font-size: 12px; text-align: center; margin-top: 30px; }
-
-    .meldung { color: #AAA; text-align: center; margin: 20px 0; }
-    .fehler { color: #FF6B6B; }
-    .versteckt { display: none; }
   </style>
 </head>
 <body>
@@ -134,28 +207,66 @@
 
   <!-- Die eigentliche App -->
   <div id="app" class="versteckt">
-    <div class="tabs">
-      <button id="tabSuche" class="tab aktiv">🔍 Suche</button>
-      <button id="tabGesehen" class="tab">✅ Gesehen</button>
-      <button id="tabFuerDich" class="tab">✨ Für dich</button>
+
+    <!-- 🃏 Entdecken -->
+    <div id="bereichEntdecken">
+      <div class="chips" id="kategorien">
+        <button class="chip" data-kategorie="fuerdich">✨ Für dich</button>
+        <button class="chip" data-kategorie="beliebt">🔥 Beliebt</button>
+        <button class="chip" data-kategorie="klassiker">🏆 Klassiker</button>
+        <button class="chip" data-kategorie="serien">📺 Serien</button>
+        <button class="chip" data-kategorie="topserien">🏆 Top-Serien</button>
+        <button class="chip" data-kategorie="action">💥 Action</button>
+        <button class="chip" data-kategorie="komoedie">😂 Komödie</button>
+        <button class="chip" data-kategorie="drama">🎭 Drama</button>
+        <button class="chip" data-kategorie="scifi">🚀 Sci-Fi</button>
+        <button class="chip" data-kategorie="thriller">🔪 Thriller</button>
+        <button class="chip" data-kategorie="krimi">🕵️ Krimi</button>
+        <button class="chip" data-kategorie="horror">👻 Horror</button>
+        <button class="chip" data-kategorie="animation">🧸 Animation</button>
+        <button class="chip" data-kategorie="romantik">💕 Romantik</button>
+        <button class="chip" data-kategorie="doku">🌍 Doku</button>
+      </div>
+      <div class="stapel" id="stapel"></div>
+      <div class="swipeKnoepfe">
+        <button class="rund" id="knopfZurueck" aria-label="Rückgängig">↩️</button>
+        <button class="rund gross" id="knopfSchlecht" aria-label="Gesehen, nicht gut">👎</button>
+        <button class="rund" id="knopfMerken" aria-label="Merken">📌</button>
+        <button class="rund gross" id="knopfGut" aria-label="Gesehen, gut">👍</button>
+        <button class="rund" id="knopfLiebe" aria-label="Lieblingsfilm">❤️</button>
+      </div>
+      <button class="nebenKnopf" id="knopfSkip" style="display:block;margin:12px auto 0;">⏭ Kenne ich nicht</button>
+      <div class="hinweis">
+        Gesehen? <b>→ rechts</b> 👍 · <b>← links</b> 👎 · ❤️ Lieblingsfilm<br>
+        Will ich sehen? <b>↑ hoch</b> 📌 · Karte antippen = Details
+      </div>
     </div>
 
-    <div id="bereichSuche">
-      <input id="suchfeld" type="search" placeholder="Film oder Serie suchen …" enterkeyhint="search">
-      <div id="meldungSuche" class="meldung">Tippe auf die Sterne, um einen Film oder eine Serie als gesehen zu bewerten.</div>
+    <!-- 🔍 Suche -->
+    <div id="bereichSuche" class="versteckt">
+      <input id="suchfeld" type="search" placeholder="Film oder Serie suchen …" enterkeyhint="search" autocomplete="off">
+      <div id="meldungSuche" class="meldung">Einfach lostippen – Ergebnisse erscheinen automatisch.</div>
       <div id="listeSuche"></div>
     </div>
 
+    <!-- 📌 Merkliste -->
+    <div id="bereichMerkliste" class="versteckt">
+      <div id="meldungMerkliste" class="meldung"></div>
+      <div id="listeMerkliste"></div>
+    </div>
+
+    <!-- ✅ Gesehen -->
     <div id="bereichGesehen" class="versteckt">
-      <div class="filter">
-        <button class="filterKnopf aktiv" data-filter="alle">Alle</button>
-        <button class="filterKnopf" data-filter="film">🎬 Filme</button>
-        <button class="filterKnopf" data-filter="serie">📺 Serien</button>
+      <div class="chips" id="filterGesehen">
+        <button class="chip aktiv" data-filter="alle">Alle</button>
+        <button class="chip" data-filter="film">🎬 Filme</button>
+        <button class="chip" data-filter="serie">📺 Serien</button>
       </div>
       <div id="meldungGesehen" class="meldung"></div>
       <div id="listeGesehen"></div>
     </div>
 
+    <!-- ✨ Für dich -->
     <div id="bereichFuerDich" class="versteckt">
       <button id="neuLadenKnopf" class="nebenKnopf">🔄 Neu berechnen</button>
       <div id="meldungFuerDich" class="meldung"></div>
@@ -164,6 +275,18 @@
 
     <p class="quelle">Film- und Seriendaten: TMDB · Streaming-Daten: JustWatch · Bewertungen: IMDb via OMDb</p>
   </div>
+
+  <!-- Tab-Leiste unten -->
+  <nav class="tabLeiste versteckt" id="tabLeiste">
+    <button class="tab" data-tab="Entdecken"><span class="symbol">🃏</span>Entdecken</button>
+    <button class="tab" data-tab="Suche"><span class="symbol">🔍</span>Suche</button>
+    <button class="tab" data-tab="Merkliste"><span class="symbol">📌</span><span id="textMerkliste">Merkliste</span></button>
+    <button class="tab" data-tab="Gesehen"><span class="symbol">✅</span><span id="textGesehen">Gesehen</span></button>
+    <button class="tab" data-tab="FuerDich"><span class="symbol">✨</span>Für dich</button>
+  </nav>
+
+  <!-- Kurze Meldung unten -->
+  <div id="toast" class="weg"><span id="toastText"></span><button id="toastKnopf">Rückgängig</button></div>
 
   <!-- Detailseite (liegt über allem, solange sie offen ist) -->
   <div id="detail" class="versteckt">
@@ -176,22 +299,23 @@
 
   <script>
     const $ = (id) => document.getElementById(id);   // Abkürzung
+    const TABS = ['Entdecken', 'Suche', 'Merkliste', 'Gesehen', 'FuerDich'];
 
-    // Gedächtnis der App
-    let gesehen = [];         // deine gesehenen Filme (aus der Google-Tabelle)
+    // ================= Gedächtnis der App =================
+    let gesehen = [];         // deine bewerteten Titel (aus der Google-Tabelle)
+    let merkliste = [];       // was du noch sehen willst
     let suchErgebnisse = [];  // die letzten Suchergebnisse
-    let filter = 'alle';      // was im Gesehen-Tab angezeigt wird: alle, film oder serie
-    let offenerFilm = null;   // welcher Film gerade in der Detailseite offen ist
-    let empfehlungen = null;  // deine Empfehlungen (null = noch nicht geladen)
+    let filter = 'alle';      // Filter im Gesehen-Tab
+    let offenerFilm = null;   // welcher Titel gerade in der Detailseite offen ist
+    let empfehlungen = null;  // "Für dich"-Liste (null = noch nicht geladen)
 
-    // ---------- Land (wird auf diesem Gerät gespeichert) ----------
+    // ================= Start =================
     $('land').value = localStorage.getItem('land') || 'CH';
     $('land').addEventListener('change', () => {
       localStorage.setItem('land', $('land').value);
-      if (offenerFilm) detailsOeffnen(offenerFilm);   // Streaming fürs neue Land neu laden
+      if (offenerFilm) detailsOeffnen(offenerFilm);
     });
 
-    // ---------- Start ----------
     if (localStorage.getItem('passwort')) {
       appStarten();
     } else {
@@ -206,16 +330,18 @@
 
     async function appStarten() {
       $('app').classList.remove('versteckt');
+      $('tabLeiste').classList.remove('versteckt');
+      tabZeigen(localStorage.getItem('tab') || 'Entdecken');
       try {
-        const daten = await server({ aktion: 'liste' });
-        gesehen = daten.filme;
-        tabBeschriftung();
+        listenUebernehmen(await server({ aktion: 'liste' }));
+        allesNeuZeichnen();
+        stapelAuffuellen();
       } catch (fehler) {
-        meldung('meldungSuche', '❌ ' + fehler.message, true);
+        toast('❌ ' + fehler.message);
       }
     }
 
-    // ---------- Server ----------
+    // ================= Server =================
     async function server(daten) {
       daten.passwort = localStorage.getItem('passwort');
       const antwort = await fetch(SERVER_URL, { method: 'POST', body: JSON.stringify(daten) });
@@ -228,36 +354,311 @@
       return ergebnis;
     }
 
-    // ---------- Tabs ----------
-    $('tabSuche').addEventListener('click', () => tabZeigen('Suche'));
-    $('tabGesehen').addEventListener('click', () => tabZeigen('Gesehen'));
-    $('tabFuerDich').addEventListener('click', () => tabZeigen('FuerDich'));
+    // Änderungen werden der Reihe nach im Hintergrund gespeichert (Warteschlange).
+    // So musst du nie warten, und nichts kommt durcheinander.
+    let warteschlange = Promise.resolve();
+    function speichern(daten) {
+      const auftrag = warteschlange.then(() => server(daten)).then((antwort) => {
+        listenUebernehmen(antwort);
+        allesNeuZeichnen();
+      });
+      warteschlange = auftrag.catch(() => {});
+      auftrag.catch((fehler) => toast('❌ Nicht gespeichert: ' + fehler.message));
+      return auftrag;
+    }
+
+    // Der Server schickt nach jeder Änderung beide Listen zurück
+    function listenUebernehmen(daten) {
+      gesehen = daten.filme;
+      merkliste = daten.merkliste || [];
+      tabBeschriftung();
+    }
+
+    // ================= Tabs =================
+    document.querySelectorAll('.tab').forEach((t) => {
+      t.addEventListener('click', () => tabZeigen(t.dataset.tab));
+    });
 
     function tabZeigen(name) {
-      for (const n of ['Suche', 'Gesehen', 'FuerDich']) {
-        $('tab' + n).classList.toggle('aktiv', n === name);
-        $('bereich' + n).classList.toggle('versteckt', n !== name);
-      }
+      if (!TABS.includes(name)) name = 'Entdecken';
+      localStorage.setItem('tab', name);
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('aktiv', t.dataset.tab === name));
+      TABS.forEach((n) => $('bereich' + n).classList.toggle('versteckt', n !== name));
+      window.scrollTo(0, 0);
+      if (name === 'Merkliste') merklisteAnzeigen();
       if (name === 'Gesehen') gesehenAnzeigen();
       if (name === 'FuerDich' && empfehlungen === null) empfehlungenLaden();
+      if (name === 'Suche' && suchErgebnisse.length === 0) setTimeout(() => $('suchfeld').focus(), 50);
     }
 
     function tabBeschriftung() {
-      $('tabGesehen').textContent = '✅ Gesehen (' + gesehen.length + ')';
+      $('textGesehen').textContent = 'Gesehen ' + gesehen.length;
+      $('textMerkliste').textContent = 'Merkliste ' + merkliste.length;
     }
 
-    // ---------- Suche ----------
-    $('suchfeld').addEventListener('keydown', async (e) => {
-      if (e.key !== 'Enter' || $('suchfeld').value.trim() === '') return;
-      $('suchfeld').blur();
-      meldung('meldungSuche', '⏳ Suche …');
-      $('listeSuche').innerHTML = '';
+    // ================= Toast (kurze Meldung unten) =================
+    let toastTimer = null;
+    let toastAktion = null;
+    function toast(text, rueckgaengig) {
+      $('toastText').textContent = text;
+      toastAktion = rueckgaengig || null;
+      $('toastKnopf').classList.toggle('versteckt', !rueckgaengig);
+      $('toast').classList.remove('weg');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toast').classList.add('weg'), 3500);
+    }
+    $('toastKnopf').addEventListener('click', () => {
+      $('toast').classList.add('weg');
+      if (toastAktion) toastAktion();
+    });
+
+    // ================= 🃏 Entdecken (Swipen) =================
+    let kategorie = localStorage.getItem('kategorie') || 'beliebt';
+    let stapel = [];               // Karten, die noch kommen
+    let seiten = {};               // welche Seite pro Kategorie schon geladen ist
+    let fertig = {};               // Kategorie hat keine weiteren Titel mehr
+    let laedt = false;
+    let letzteAktion = null;       // für "Rückgängig"
+    let uebersprungen = new Set(JSON.parse(localStorage.getItem('uebersprungen') || '[]'));
+
+    const schluessel = (f) => f.typ + ':' + f.id;
+    function bekannt(f) {
+      return uebersprungen.has(schluessel(f)) ||
+        gesehen.some((g) => g.id === f.id && g.typ === f.typ) ||
+        merkliste.some((m) => m.id === f.id && m.typ === f.typ);
+    }
+    function uebersprungenSpeichern() {
+      localStorage.setItem('uebersprungen', JSON.stringify([...uebersprungen].slice(-3000)));
+    }
+
+    document.querySelectorAll('#kategorien .chip').forEach((chip) => {
+      chip.classList.toggle('aktiv', chip.dataset.kategorie === kategorie);
+      chip.addEventListener('click', () => {
+        kategorie = chip.dataset.kategorie;
+        localStorage.setItem('kategorie', kategorie);
+        document.querySelectorAll('#kategorien .chip').forEach((c) => c.classList.toggle('aktiv', c === chip));
+        stapel = [];
+        letzteAktion = null;
+        if (kategorie === 'fuerdich') fertig.fuerdich = false;   // Empfehlungen frisch berechnen
+        stapelZeichnen();
+        stapelAuffuellen();
+      });
+    });
+
+    // Holt neue Karten, bis genug im Stapel sind
+    async function stapelAuffuellen() {
+      if (laedt || fertig[kategorie] || stapel.length >= 5) return;
+      laedt = true;
+      const fuer = kategorie;
+      if (stapel.length === 0) stapelZeichnen();      // zeigt "Lade …"
       try {
-        const daten = await server({ aktion: 'suche', text: $('suchfeld').value });
-        // TMDB-Daten in unser eigenes, einfaches Format umwandeln.
-        // Filme heissen bei TMDB "movie" (mit title), Serien "tv" (mit name).
+        for (let versuch = 0; versuch < 4 && stapel.length < 5 && !fertig[fuer]; versuch++) {
+          let neue;
+          if (fuer === 'fuerdich') {
+            await warteschlange;                         // erst alle Bewertungen fertig speichern
+            neue = (await server({ aktion: 'empfehlungen' })).empfehlungen;
+            fertig[fuer] = true;                         // Empfehlungen kommen in einem Stück
+          } else {
+            seiten[fuer] = (seiten[fuer] || 0) + 1;
+            neue = (await server({ aktion: 'entdecken', kategorie: fuer, seite: seiten[fuer] })).titel;
+            if (neue.length === 0 || seiten[fuer] >= 50) fertig[fuer] = true;
+          }
+          if (fuer !== kategorie) return;              // inzwischen andere Kategorie gewählt
+          neue.forEach((f) => {
+            if (!bekannt(f) && !stapel.some((s) => schluessel(s) === schluessel(f))) stapel.push(f);
+          });
+        }
+      } catch (fehler) {
+        toast('❌ ' + fehler.message);
+      } finally {
+        laedt = false;
+      }
+      if (fuer === kategorie) stapelZeichnen();
+    }
+
+    function stapelZeichnen() {
+      const ziel = $('stapel');
+      ziel.innerHTML = '';
+      if (stapel.length === 0) {
+        let text = '⏳ Lade Karten …';
+        if (!laedt && fertig[kategorie]) {
+          text = kategorie === 'fuerdich'
+            ? 'Keine Empfehlungen mehr. Bewerte mehr Titel mit 👍 oder ❤️ – dann findet Cinephile mehr für dich.'
+            : 'Du hast alles in dieser Kategorie durch! 🎉 Wähl oben eine andere.';
+        }
+        ziel.append(element('div', 'meldung', text));
+        return;
+      }
+      // Die zweite Karte liegt dahinter, die erste obendrauf
+      if (stapel[1]) ziel.append(swipeKarte(stapel[1], true));
+      ziel.append(swipeKarte(stapel[0], false));
+    }
+
+    function swipeKarte(film, dahinter) {
+      const karte = element('div', dahinter ? 'swipeKarte dahinter' : 'swipeKarte');
+      if (film.poster) {
+        const bild = element('img', '');
+        bild.src = 'https://image.tmdb.org/t/p/w500' + film.poster;
+        bild.alt = '';
+        karte.append(bild);
+      }
+      karte.append(
+        element('div', 'stempel gut', '👍 GUT'),
+        element('div', 'stempel schlecht', '👎 NAJA'),
+        element('div', 'stempel merken', '📌 MERKEN')
+      );
+      const info = element('div', 'kartenInfo');
+      info.append(
+        element('div', 'typ ' + film.typ, film.typ === 'serie' ? '📺 Serie' : '🎬 Film'),
+        element('div', 'kartenTitel', film.titel),
+        element('div', 'kartenZeile', film.jahr + (film.tmdb ? ' · TMDB ' + film.tmdb.toFixed(1) : ''))
+      );
+      if (film.grund) info.append(element('div', 'grund', '💡 ' + film.grund));
+      else if (film.beschreibung) info.append(element('div', 'kartenText', film.beschreibung));
+      karte.append(info);
+      if (!dahinter) wischenEinrichten(karte, film);
+      return karte;
+    }
+
+    // Finger-Gesten auf der obersten Karte
+    function wischenEinrichten(karte, film) {
+      let startX = 0, startY = 0, dx = 0, dy = 0, aktiv = false;
+      const stempel = {
+        gut: karte.querySelector('.stempel.gut'),
+        schlecht: karte.querySelector('.stempel.schlecht'),
+        merken: karte.querySelector('.stempel.merken'),
+      };
+
+      karte.addEventListener('pointerdown', (e) => {
+        aktiv = true; startX = e.clientX; startY = e.clientY; dx = 0; dy = 0;
+        karte.style.transition = 'none';
+        karte.setPointerCapture(e.pointerId);
+      });
+      karte.addEventListener('pointermove', (e) => {
+        if (!aktiv) return;
+        dx = e.clientX - startX;
+        dy = e.clientY - startY;
+        karte.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + dx / 15 + 'deg)';
+        stempel.gut.style.opacity = Math.max(0, Math.min(1, dx / 100));
+        stempel.schlecht.style.opacity = Math.max(0, Math.min(1, -dx / 100));
+        stempel.merken.style.opacity = Math.abs(dx) < 60 ? Math.max(0, Math.min(1, -dy / 100)) : 0;
+      });
+      const loslassen = () => {
+        if (!aktiv) return;
+        aktiv = false;
+        karte.style.transition = '';
+        if (dx > 110) return entscheiden('gut');
+        if (dx < -110) return entscheiden('schlecht');
+        if (dy < -110 && Math.abs(dx) < 80) return entscheiden('merken');
+        // Kaum bewegt = angetippt → Details öffnen
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) detailsOeffnen(film);
+        karte.style.transform = '';
+        Object.values(stempel).forEach((s) => (s.style.opacity = 0));
+      };
+      karte.addEventListener('pointerup', loslassen);
+      karte.addEventListener('pointercancel', loslassen);
+    }
+
+    // Was passiert bei rechts/links/hoch/Knöpfen
+    const AKTIONEN = {
+      gut:      { sterne: 4, richtung: [1, 0],  text: '👍 Gesehen · 4 ⭐' },
+      schlecht: { sterne: 2, richtung: [-1, 0], text: '👎 Gesehen · 2 ⭐' },
+      liebe:    { sterne: 5, richtung: [1, 0],  text: '❤️ Lieblingstitel · 5 ⭐' },
+      merken:   { merken: true, richtung: [0, -1], text: '📌 Auf die Merkliste' },
+      skip:     { skip: true, richtung: [0, 1], text: '⏭ Übersprungen' },
+    };
+
+    let fliegt = false;            // gerade fliegt eine Karte weg (verhindert Doppel-Tippen)
+    function entscheiden(art) {
+      const film = stapel[0];
+      if (!film || fliegt) return;
+      fliegt = true;
+      const a = AKTIONEN[art];
+      const karte = $('stapel').lastElementChild;
+      if (karte && karte.classList.contains('swipeKarte')) {
+        // Karte aus dem Bild fliegen lassen
+        karte.style.transition = 'transform 0.35s ease-in';
+        karte.style.transform = 'translate(' + a.richtung[0] * 600 + 'px,' + a.richtung[1] * 800 + 'px) rotate(' + a.richtung[0] * 30 + 'deg)';
+        const s = karte.querySelector(art === 'merken' ? '.stempel.merken' : a.richtung[0] < 0 ? '.stempel.schlecht' : '.stempel.gut');
+        if (s && !a.skip) s.style.opacity = 1;
+      }
+
+      // Sofort lokal merken (damit die App nicht warten muss) …
+      if (a.sterne) {
+        gesehen.push({ ...film, sterne: a.sterne, datum: new Date().toISOString() });
+        speichern({ aktion: 'bewerten', film: film, sterne: a.sterne });
+      } else if (a.merken) {
+        merkliste.push({ ...film, datum: new Date().toISOString() });
+        speichern({ aktion: 'merken', film: film });
+      } else {
+        uebersprungen.add(schluessel(film));
+        uebersprungenSpeichern();
+      }
+      tabBeschriftung();
+      if (a.sterne) empfehlungen = null;             // neue Bewertung → Empfehlungen neu berechnen
+
+      letzteAktion = { film: film, art: art };
+      toast(a.text + ': ' + film.titel, rueckgaengig);
+
+      setTimeout(() => {
+        fliegt = false;
+        stapel.shift();
+        stapelZeichnen();
+        stapelAuffuellen();
+      }, 250);
+    }
+
+    // ↩️ Letzte Entscheidung zurücknehmen
+    function rueckgaengig() {
+      if (fliegt) return;
+      if (!letzteAktion) return toast('Nichts zum Rückgängigmachen');
+      const { film, art } = letzteAktion;
+      letzteAktion = null;
+      const a = AKTIONEN[art];
+      if (a.sterne) {
+        gesehen = gesehen.filter((g) => !(g.id === film.id && g.typ === film.typ));
+        speichern({ aktion: 'entfernen', id: film.id, typ: film.typ });
+      } else if (a.merken) {
+        merkliste = merkliste.filter((m) => !(m.id === film.id && m.typ === film.typ));
+        speichern({ aktion: 'vergessen', id: film.id, typ: film.typ });
+      } else {
+        uebersprungen.delete(schluessel(film));
+        uebersprungenSpeichern();
+      }
+      tabBeschriftung();
+      stapel = [film, ...stapel.filter((s) => schluessel(s) !== schluessel(film))];
+      stapelZeichnen();
+      toast('↩️ Zurückgenommen: ' + film.titel);
+    }
+
+    $('knopfGut').addEventListener('click', () => entscheiden('gut'));
+    $('knopfSchlecht').addEventListener('click', () => entscheiden('schlecht'));
+    $('knopfLiebe').addEventListener('click', () => entscheiden('liebe'));
+    $('knopfMerken').addEventListener('click', () => entscheiden('merken'));
+    $('knopfSkip').addEventListener('click', () => entscheiden('skip'));
+    $('knopfZurueck').addEventListener('click', rueckgaengig);
+
+    // ================= 🔍 Suche (Ergebnisse beim Tippen) =================
+    let suchTimer = null;
+    let letzteSuche = '';
+    $('suchfeld').addEventListener('input', () => {
+      clearTimeout(suchTimer);
+      suchTimer = setTimeout(suchen, 450);           // kurz warten, bis du fertig getippt hast
+    });
+    $('suchfeld').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { clearTimeout(suchTimer); $('suchfeld').blur(); suchen(); }
+    });
+
+    async function suchen() {
+      const text = $('suchfeld').value.trim();
+      if (text.length < 2 || text === letzteSuche) return;
+      letzteSuche = text;
+      meldung('meldungSuche', '⏳ Suche …');
+      try {
+        const daten = await server({ aktion: 'suche', text: text });
+        if (text !== $('suchfeld').value.trim()) return;   // inzwischen weitergetippt
         suchErgebnisse = daten.results
-          .filter((f) => f.media_type === 'movie' || f.media_type === 'tv') // Personen weglassen
+          .filter((f) => f.media_type === 'movie' || f.media_type === 'tv')
           .sort((a, b) => b.popularity - a.popularity)
           .map((f) => {
             const datum = f.release_date || f.first_air_date || '';
@@ -273,20 +674,32 @@
         meldung('meldungSuche', suchErgebnisse.length === 0 ? 'Nichts gefunden 🤷' : '');
         sucheAnzeigen();
       } catch (fehler) {
+        letzteSuche = '';
         meldung('meldungSuche', '❌ ' + fehler.message, true);
       }
-    });
+    }
 
     function sucheAnzeigen() {
       $('listeSuche').innerHTML = '';
       suchErgebnisse.forEach((film) => $('listeSuche').append(filmKarte(film, false)));
     }
 
-    // ---------- Gesehen ----------
-    document.querySelectorAll('.filterKnopf').forEach((knopf) => {
+    // ================= 📌 Merkliste =================
+    function merklisteAnzeigen() {
+      $('listeMerkliste').innerHTML = '';
+      meldung('meldungMerkliste', merkliste.length === 0
+        ? 'Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.'
+        : 'Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.');
+      [...merkliste]
+        .sort((a, b) => new Date(b.datum) - new Date(a.datum))
+        .forEach((film) => $('listeMerkliste').append(filmKarte(film, false)));
+    }
+
+    // ================= ✅ Gesehen =================
+    document.querySelectorAll('#filterGesehen .chip').forEach((knopf) => {
       knopf.addEventListener('click', () => {
         filter = knopf.dataset.filter;
-        document.querySelectorAll('.filterKnopf').forEach((k) => k.classList.toggle('aktiv', k === knopf));
+        document.querySelectorAll('#filterGesehen .chip').forEach((k) => k.classList.toggle('aktiv', k === knopf));
         gesehenAnzeigen();
       });
     });
@@ -294,20 +707,23 @@
     function gesehenAnzeigen() {
       $('listeGesehen').innerHTML = '';
       const auswahl = gesehen.filter((f) => filter === 'alle' || f.typ === filter);
-      meldung('meldungGesehen', auswahl.length === 0 ? 'Hier ist noch nichts. Such etwas und tippe auf die Sterne ⭐' : '');
-      const neusteZuerst = auswahl.sort((a, b) => new Date(b.datum) - new Date(a.datum));
-      neusteZuerst.forEach((film) => $('listeGesehen').append(filmKarte(film, true)));
+      meldung('meldungGesehen', auswahl.length === 0
+        ? 'Hier ist noch nichts. Am schnellsten geht es im 🃏 Entdecken-Tab: einfach wischen!'
+        : '');
+      auswahl
+        .sort((a, b) => new Date(b.datum) - new Date(a.datum))
+        .forEach((film) => $('listeGesehen').append(filmKarte(film, true)));
     }
 
-    // ---------- Für dich (Empfehlungen) ----------
+    // ================= ✨ Für dich =================
     $('neuLadenKnopf').addEventListener('click', empfehlungenLaden);
 
     async function empfehlungenLaden() {
       $('listeFuerDich').innerHTML = '';
       meldung('meldungFuerDich', '⏳ Suche Must-Sees passend zu deinem Geschmack …');
       try {
-        const daten = await server({ aktion: 'empfehlungen' });
-        empfehlungen = daten.empfehlungen;
+        await warteschlange;                          // erst alle Bewertungen fertig speichern
+        empfehlungen = (await server({ aktion: 'empfehlungen' })).empfehlungen;
         empfehlungenAnzeigen();
       } catch (fehler) {
         meldung('meldungFuerDich', '❌ ' + fehler.message, true);
@@ -317,10 +733,10 @@
     function empfehlungenAnzeigen() {
       $('listeFuerDich').innerHTML = '';
       if (empfehlungen.length === 0) {
-        meldung('meldungFuerDich', 'Bewerte zuerst ein paar Filme oder Serien, die du magst, mit 4 oder 5 ⭐. Je mehr du bewertest, desto besser werden die Vorschläge.');
+        meldung('meldungFuerDich', 'Bewerte zuerst ein paar Titel, die du magst, mit 👍 oder ❤️ – am schnellsten im 🃏 Entdecken-Tab.');
         return;
       }
-      meldung('meldungFuerDich', '');
+      meldung('meldungFuerDich', 'Tipp: Im 🃏 Entdecken-Tab unter „✨ Für dich“ kannst du diese Vorschläge auch wischen.');
       empfehlungen.forEach((film) => {
         const karte = filmKarte(film, false);
         karte.querySelector('.infos').append(element('div', 'grund', '💡 ' + film.grund));
@@ -328,49 +744,72 @@
       });
     }
 
-    // ---------- Bewerten & Entfernen ----------
-    async function bewerten(film, sterne) {
-      try {
-        const daten = await server({ aktion: 'bewerten', film: film, sterne: sterne });
-        gesehen = daten.filme;
-        allesNeuZeichnen();
-      } catch (fehler) {
-        alert('Speichern fehlgeschlagen: ' + fehler.message);
-      }
+    // ================= Bewerten, Entfernen, Merken (in Listen) =================
+    function bewerten(film, sterne) {
+      return speichern({ aktion: 'bewerten', film: film, sterne: sterne })
+        .then(() => toast('⭐ ' + sterne + ' für „' + film.titel + '“ gespeichert'));
     }
 
-    async function entfernen(film) {
+    function entfernen(film) {
       if (!confirm('„' + film.titel + '“ aus deiner Liste entfernen?')) return;
-      try {
-        const daten = await server({ aktion: 'entfernen', id: film.id, typ: film.typ });
-        gesehen = daten.filme;
-        allesNeuZeichnen();
-      } catch (fehler) {
-        alert('Entfernen fehlgeschlagen: ' + fehler.message);
-      }
+      speichern({ aktion: 'entfernen', id: film.id, typ: film.typ });
+    }
+
+    function merkenUmschalten(film) {
+      const aktion = istGemerkt(film) ? 'vergessen' : 'merken';
+      return speichern({ aktion: aktion, film: film, id: film.id, typ: film.typ })
+        .then(() => toast(aktion === 'merken' ? '📌 Gemerkt: ' + film.titel : 'Von der Merkliste entfernt'));
     }
 
     function allesNeuZeichnen() {
       tabBeschriftung();
-      sucheAnzeigen();
+      if (!$('bereichSuche').classList.contains('versteckt')) sucheAnzeigen();
+      if (!$('bereichMerkliste').classList.contains('versteckt')) merklisteAnzeigen();
       if (!$('bereichGesehen').classList.contains('versteckt')) gesehenAnzeigen();
       if (empfehlungen && !$('bereichFuerDich').classList.contains('versteckt')) empfehlungenAnzeigen();
-      // Nach einer neuen Bewertung stimmen die Empfehlungen nicht mehr ganz –
-      // beim nächsten Öffnen von "Für dich" werden sie neu berechnet.
       if ($('bereichFuerDich').classList.contains('versteckt')) empfehlungen = null;
     }
 
-    // ---------- Bausteine ----------
-    // Achtung: Film und Serie können dieselbe id haben – darum auch den Typ vergleichen
+    // ================= Bausteine =================
     function meineSterne(film) {
       const eintrag = gesehen.find((f) => f.id === film.id && f.typ === film.typ);
       return eintrag ? eintrag.sterne : 0;
     }
 
+    function istGemerkt(film) {
+      return merkliste.some((f) => f.id === film.id && f.typ === film.typ);
+    }
+
+    // ⭐⭐⭐⭐⭐ – tippen = bewerten
+    function sterneElement(film) {
+      const sterne = element('div', 'sterne');
+      const aktuell = meineSterne(film);
+      for (let i = 1; i <= 5; i++) {
+        const stern = element('button', i <= aktuell ? 'stern voll' : 'stern', '★');
+        stern.addEventListener('click', async () => {
+          sterne.style.opacity = 0.4;
+          try { await bewerten(film, i); } catch (e) { /* Meldung kommt schon vom Toast */ }
+          sterne.replaceWith(sterneElement(film));
+        });
+        sterne.append(stern);
+      }
+      return sterne;
+    }
+
+    // 📌 Merken-Knopf
+    function merkKnopf(film) {
+      const gemerkt = istGemerkt(film);
+      const knopf = element('button', gemerkt ? 'merken gemerkt' : 'merken', gemerkt ? '📌 Gemerkt ✓' : '📌 Merken');
+      knopf.addEventListener('click', async () => {
+        knopf.style.opacity = 0.4;
+        try { await merkenUmschalten(film); } catch (e) { /* Meldung kommt schon vom Toast */ }
+        knopf.replaceWith(merkKnopf(film));
+      });
+      return knopf;
+    }
+
     function filmKarte(film, mitEntfernen) {
       const karte = element('div', 'karte');
-
-      // Poster – oder ein graues Feld, wenn es keins gibt
       const poster = element(film.poster ? 'img' : 'div', 'poster');
       if (film.poster) poster.src = 'https://image.tmdb.org/t/p/w342' + film.poster;
 
@@ -380,21 +819,17 @@
         element('div', 'titel', film.titel),
         element('div', 'jahr', film.jahr)
       );
-      if (film.tmdb !== undefined) {
-        infos.append(element('div', 'tmdb', 'TMDB ' + film.tmdb.toFixed(1) + ' / 10'));
-      }
-
+      if (film.tmdb) infos.append(element('div', 'tmdb', 'TMDB ' + film.tmdb.toFixed(1) + ' / 10'));
       infos.append(sterneElement(film));
-
+      if (!mitEntfernen && meineSterne(film) === 0) infos.append(merkKnopf(film));
       if (mitEntfernen) {
         const knopf = element('button', 'entfernen', '✕ Entfernen');
         knopf.addEventListener('click', () => entfernen(film));
         infos.append(knopf);
       }
-
       karte.append(poster, infos);
 
-      // Tippen auf die Karte (aber nicht auf Sterne/Knöpfe) öffnet die Detailseite
+      // Tippen auf die Karte (aber nicht auf Knöpfe) öffnet die Detailseite
       karte.addEventListener('click', (e) => {
         if (e.target.closest('button')) return;
         detailsOeffnen(film);
@@ -402,23 +837,20 @@
       return karte;
     }
 
-    // ⭐⭐⭐⭐⭐ – tippen = bewerten. Zeichnet sich nach dem Speichern selbst neu.
-    function sterneElement(film) {
-      const sterne = element('div', 'sterne');
-      const aktuell = meineSterne(film);
-      for (let i = 1; i <= 5; i++) {
-        const stern = element('button', i <= aktuell ? 'stern voll' : 'stern', '★');
-        stern.addEventListener('click', async () => {
-          sterne.style.opacity = 0.4;               // zeigt: wird gespeichert …
-          await bewerten(film, i);
-          sterne.replaceWith(sterneElement(film));  // mit neuer Bewertung neu zeichnen
-        });
-        sterne.append(stern);
-      }
-      return sterne;
+    // Erstellt ein HTML-Element. textContent = sicher (kein fremdes HTML).
+    function element(tag, klasse, text) {
+      const el = document.createElement(tag);
+      el.className = klasse;
+      if (text !== undefined) el.textContent = text;
+      return el;
     }
 
-    // ---------- Detailseite ----------
+    function meldung(id, text, istFehler) {
+      $(id).className = istFehler ? 'meldung fehler' : 'meldung';
+      $(id).textContent = text;
+    }
+
+    // ================= Detailseite =================
     $('zurueckKnopf').addEventListener('click', detailsSchliessen);
 
     function detailsSchliessen() {
@@ -432,13 +864,13 @@
       offenerFilm = film;
       $('detail').classList.remove('versteckt');
       $('detail').scrollTop = 0;
-      document.body.style.overflow = 'hidden';      // Liste dahinter nicht mitscrollen
+      document.body.style.overflow = 'hidden';
       $('detailInhalt').innerHTML = '';
       $('detailInhalt').append(element('div', 'meldung', '⏳ Lade Details …'));
       $('detailInhalt').style.paddingTop = '70px';
       try {
         const d = await server({ aktion: 'details', id: film.id, typ: film.typ, land: $('land').value });
-        if (offenerFilm !== film) return;           // inzwischen etwas anderes geöffnet
+        if (offenerFilm !== film) return;
         $('detailInhalt').style.paddingTop = '';
         $('detailInhalt').innerHTML = '';
         detailsAnzeigen(d);
@@ -450,19 +882,15 @@
 
     function detailsAnzeigen(d) {
       const ziel = $('detailInhalt');
-
-      // Grosses Hintergrundbild
       if (d.hintergrund || d.poster) {
         const bild = element('img', 'hintergrund');
         bild.src = 'https://image.tmdb.org/t/p/w780' + (d.hintergrund || d.poster);
         ziel.append(bild);
       }
-
       const inhalt = element('div', 'detailInhalt');
-      if (!d.hintergrund && !d.poster) inhalt.style.paddingTop = '70px';   // Platz für den Zurück-Knopf
+      if (!d.hintergrund && !d.poster) inhalt.style.paddingTop = '70px';
       ziel.append(inhalt);
 
-      // Titel & Infozeile
       inhalt.append(element('div', 'typ ' + d.typ, d.typ === 'serie' ? '📺 Serie' : '🎬 Film'));
       inhalt.append(element('h2', '', d.titel));
       const teile = [d.jahr];
@@ -474,7 +902,6 @@
         inhalt.append(element('div', 'klein', 'Originaltitel: ' + d.originaltitel));
       }
 
-      // Bewertungen
       const bewertungen = element('div', 'bewertungen');
       bewertungen.style.marginTop = '12px';
       if (d.imdb) {
@@ -487,15 +914,13 @@
       bewertungen.append(element('div', 'badge', 'TMDB ' + d.tmdb.toFixed(1) + ' / 10'));
       inhalt.append(bewertungen);
 
-      // Deine Sterne (dieselben wie in der Liste)
-      inhalt.append(element('div', 'klein', 'Deine Bewertung:'),
-                    sterneElement({ id: d.id, typ: d.typ, titel: d.titel, jahr: d.jahr, poster: d.poster }));
+      const kurz = { id: d.id, typ: d.typ, titel: d.titel, jahr: d.jahr, poster: d.poster };
+      inhalt.append(element('div', 'klein', 'Deine Bewertung:'), sterneElement(kurz));
+      if (meineSterne(kurz) === 0) inhalt.append(merkKnopf(kurz));
 
-      // Beschreibung
       inhalt.append(element('div', 'abschnitt', 'Worum geht es?'));
       inhalt.append(element('div', 'beschreibung', d.beschreibung || 'Keine deutsche Beschreibung vorhanden.'));
 
-      // Trailer (youtube-nocookie = datenschutzfreundlichere YouTube-Variante)
       if (d.trailer) {
         inhalt.append(element('div', 'abschnitt', '🎞️ Trailer'));
         const video = element('iframe', 'trailer');
@@ -505,10 +930,8 @@
         inhalt.append(video);
       }
 
-      // Wo streamen?
       const s = d.streaming;
       inhalt.append(element('div', 'abschnitt', '📺 Wo streamen?'));
-      // Länderauswahl direkt hier – eine Kopie der Auswahl oben, beide bleiben synchron
       const landWahl = $('land').cloneNode(true);
       landWahl.removeAttribute('id');
       landWahl.value = s.land;
@@ -519,9 +942,8 @@
         detailsOeffnen(offenerFilm);
       });
       inhalt.append(landWahl);
-      const gruppen = [['Im Abo', s.abo], ['Leihen', s.leihen], ['Kaufen', s.kaufen]];
       let gefunden = false;
-      gruppen.forEach(([name, liste]) => {
+      [['Im Abo', s.abo], ['Leihen', s.leihen], ['Kaufen', s.kaufen]].forEach(([name, liste]) => {
         if (!liste.length) return;
         gefunden = true;
         inhalt.append(element('div', 'klein', name));
@@ -539,9 +961,7 @@
         });
         inhalt.append(zeile);
       });
-      if (!gefunden) {
-        inhalt.append(element('div', 'klein', 'Aktuell bei keinem Streaming-Dienst in diesem Land.'));
-      }
+      if (!gefunden) inhalt.append(element('div', 'klein', 'Aktuell bei keinem Streaming-Dienst in diesem Land.'));
       if (s.link) {
         const mehr = element('a', 'link klein', 'Alle Angebote ansehen ↗');
         mehr.href = s.link;
@@ -549,14 +969,12 @@
         inhalt.append(mehr);
       }
 
-      // Soundtrack auf Spotify
       inhalt.append(element('div', 'abschnitt', '🎵 Soundtrack'));
       const spotify = element('a', 'spotify', '▶ Soundtrack auf Spotify');
       spotify.href = 'https://open.spotify.com/search/' + encodeURIComponent((d.originaltitel || d.titel) + ' soundtrack');
       spotify.target = '_blank';
       inhalt.append(spotify);
 
-      // Schauspieler
       if (d.schauspieler.length) {
         inhalt.append(element('div', 'abschnitt', '🎭 Besetzung'));
         const reihe = element('div', 'besetzung');
@@ -569,7 +987,6 @@
         });
         inhalt.append(reihe);
       }
-
       inhalt.append(element('p', 'quelle', 'Daten: TMDB · Streaming: JustWatch · IMDb via OMDb'));
     }
 
@@ -578,19 +995,6 @@
       const h = Math.floor(minuten / 60);
       const m = minuten % 60;
       return (h ? h + ' Std. ' : '') + m + ' Min.';
-    }
-
-    // Erstellt ein HTML-Element. textContent = sicher (kein fremdes HTML).
-    function element(tag, klasse, text) {
-      const el = document.createElement(tag);
-      el.className = klasse;
-      if (text !== undefined) el.textContent = text;
-      return el;
-    }
-
-    function meldung(id, text, istFehler) {
-      $(id).className = istFehler ? 'meldung fehler' : 'meldung';
-      $(id).textContent = text;
     }
   </script>
 </body>
