@@ -34,7 +34,7 @@
 
     /* Tabs oben */
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab { flex: 1; padding: 12px; background: #2A2A2A; color: #AAA; }
+    .tab { flex: 1; padding: 12px 4px; background: #2A2A2A; color: #AAA; font-size: 15px; }
     .tab.aktiv { background: #E50914; color: white; font-weight: bold; }
 
     /* Filmkarten */
@@ -102,6 +102,8 @@
     .person img, .person .leer { width: 90px; height: 120px; object-fit: cover; border-radius: 10px; background: #333; display: block; }
     .person .rolle { color: #888; }
     .karte { cursor: pointer; }
+    .grund { color: #B39DDB; font-size: 13px; margin-top: 4px; }
+    .nebenKnopf { background: #2A2A2A; color: white; padding: 10px 14px; font-size: 15px; margin-bottom: 12px; }
     .quelle { color: #666; font-size: 12px; text-align: center; margin-top: 30px; }
 
     .meldung { color: #AAA; text-align: center; margin: 20px 0; }
@@ -135,6 +137,7 @@
     <div class="tabs">
       <button id="tabSuche" class="tab aktiv">🔍 Suche</button>
       <button id="tabGesehen" class="tab">✅ Gesehen</button>
+      <button id="tabFuerDich" class="tab">✨ Für dich</button>
     </div>
 
     <div id="bereichSuche">
@@ -151,6 +154,12 @@
       </div>
       <div id="meldungGesehen" class="meldung"></div>
       <div id="listeGesehen"></div>
+    </div>
+
+    <div id="bereichFuerDich" class="versteckt">
+      <button id="neuLadenKnopf" class="nebenKnopf">🔄 Neu berechnen</button>
+      <div id="meldungFuerDich" class="meldung"></div>
+      <div id="listeFuerDich"></div>
     </div>
 
     <p class="quelle">Film- und Seriendaten: TMDB · Streaming-Daten: JustWatch · Bewertungen: IMDb via OMDb</p>
@@ -173,6 +182,7 @@
     let suchErgebnisse = [];  // die letzten Suchergebnisse
     let filter = 'alle';      // was im Gesehen-Tab angezeigt wird: alle, film oder serie
     let offenerFilm = null;   // welcher Film gerade in der Detailseite offen ist
+    let empfehlungen = null;  // deine Empfehlungen (null = noch nicht geladen)
 
     // ---------- Land (wird auf diesem Gerät gespeichert) ----------
     $('land').value = localStorage.getItem('land') || 'CH';
@@ -221,13 +231,15 @@
     // ---------- Tabs ----------
     $('tabSuche').addEventListener('click', () => tabZeigen('Suche'));
     $('tabGesehen').addEventListener('click', () => tabZeigen('Gesehen'));
+    $('tabFuerDich').addEventListener('click', () => tabZeigen('FuerDich'));
 
     function tabZeigen(name) {
-      for (const n of ['Suche', 'Gesehen']) {
+      for (const n of ['Suche', 'Gesehen', 'FuerDich']) {
         $('tab' + n).classList.toggle('aktiv', n === name);
         $('bereich' + n).classList.toggle('versteckt', n !== name);
       }
       if (name === 'Gesehen') gesehenAnzeigen();
+      if (name === 'FuerDich' && empfehlungen === null) empfehlungenLaden();
     }
 
     function tabBeschriftung() {
@@ -287,6 +299,35 @@
       neusteZuerst.forEach((film) => $('listeGesehen').append(filmKarte(film, true)));
     }
 
+    // ---------- Für dich (Empfehlungen) ----------
+    $('neuLadenKnopf').addEventListener('click', empfehlungenLaden);
+
+    async function empfehlungenLaden() {
+      $('listeFuerDich').innerHTML = '';
+      meldung('meldungFuerDich', '⏳ Suche Must-Sees passend zu deinem Geschmack …');
+      try {
+        const daten = await server({ aktion: 'empfehlungen' });
+        empfehlungen = daten.empfehlungen;
+        empfehlungenAnzeigen();
+      } catch (fehler) {
+        meldung('meldungFuerDich', '❌ ' + fehler.message, true);
+      }
+    }
+
+    function empfehlungenAnzeigen() {
+      $('listeFuerDich').innerHTML = '';
+      if (empfehlungen.length === 0) {
+        meldung('meldungFuerDich', 'Bewerte zuerst ein paar Filme oder Serien, die du magst, mit 4 oder 5 ⭐. Je mehr du bewertest, desto besser werden die Vorschläge.');
+        return;
+      }
+      meldung('meldungFuerDich', '');
+      empfehlungen.forEach((film) => {
+        const karte = filmKarte(film, false);
+        karte.querySelector('.infos').append(element('div', 'grund', '💡 ' + film.grund));
+        $('listeFuerDich').append(karte);
+      });
+    }
+
     // ---------- Bewerten & Entfernen ----------
     async function bewerten(film, sterne) {
       try {
@@ -313,6 +354,10 @@
       tabBeschriftung();
       sucheAnzeigen();
       if (!$('bereichGesehen').classList.contains('versteckt')) gesehenAnzeigen();
+      if (empfehlungen && !$('bereichFuerDich').classList.contains('versteckt')) empfehlungenAnzeigen();
+      // Nach einer neuen Bewertung stimmen die Empfehlungen nicht mehr ganz –
+      // beim nächsten Öffnen von "Für dich" werden sie neu berechnet.
+      if ($('bereichFuerDich').classList.contains('versteckt')) empfehlungen = null;
     }
 
     // ---------- Bausteine ----------
