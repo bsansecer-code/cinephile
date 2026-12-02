@@ -1,0 +1,295 @@
+0	📺 Serial
+1	🎬 Film
+2	{n} episoade
+3	cca {n} min/episod
+4	Titlu original:
+5	Nota ta:
+6	Despre ce e vorba?
+7	Nicio descriere disponibilă.
+8	🎞️ Trailer
+9	📺 Unde se poate vedea?
+10	Momentan nu e pe niciun serviciu de streaming în această țară.
+11	Vezi toate ofertele ↗
+12	🎵 Coloana sonoră
+13	▶ Coloana sonoră pe Spotify
+14	Date: TMDB · Streaming: JustWatch
+15	{n} h
+16	{n} min
+17	{n} sezon
+18	{n} sezoane
+19	Nu mai sunt recomandări. Glisează mai multe titluri spre dreapta și notează-le – iar Sofaclub îți va găsi altele.
+20	Ai trecut prin tot din această categorie! 🎉 Alege alta de sus.
+21	VĂZUT
+22	NU E PENTRU MINE
+23	VREAU SĂ VĂD
+24	📌 Vreau să văd
+25	🙅 Nu e pentru mine
+26	⏭ Mai târziu
+27	👁 Văzut
+28	Cum ți s-a părut „{titel}”?
+29	Nimic de anulat
+30	↩️ Anulat:
+31	✕ Închide
+32	Niciun trailer găsit 🤷
+33	Închide
+34	📚 Adaugă în listă
+35	🎬 Mai multe videoclipuri
+36	📖 Jurnalul tău
+37	Văzut pe
+38	Gândurile tale / recenzie (opțional) …
+39	Conține spoilere (estompat pentru ceilalți)
+40	Salvează
+41	📖 Jurnal salvat
+42	🔒 Doar tu vezi asta.
+43	🌍 Urmăritorii tăi văd nota și recenzia.
+44	📺 Progresul tău
+45	Sezonul {n}
+46	✓ Văzut până la sezonul {n}
+47	Progres resetat
+48	Atinge ultimul sezon pe care l-ai terminat.
+49	📅 Următorul episod: {datum}
+50	⬇️ Datele tale au fost descărcate
+51	Sigur ștergi contul?\n\nToate notele, listele și setările tale vor fi șterse definitiv. Acțiunea nu poate fi anulată.
+52	Pentru siguranță, scrie {wort}
+53	ȘTERGE
+54	Anulat
+55	Contul tău și toate datele au fost șterse.
+56	🎉 Glisați împreună
+57	Seară de film? Toți glisează aceleași carduri – când toți spun 👍, aveți un match!
+58	Pornește o rundă
+59	Intră cu cod
+60	Alege un nume de utilizator ca prietenii să te găsească.
+61	＋ Alege nume de utilizator
+62	🔍 Găsește prieteni
+63	Caută nume de utilizator …
+64	N-a fost găsit nimeni.
+65	⏳ Se încarcă noutățile …
+66	👥 Urmărești ({n})
+67	Încă nimeni. Caută mai sus numele de utilizator ale prietenilor.
+68	📰 Noutăți
+69	Încă nicio activitate.
+70	a notat
+71	:
+72	⏳ Se încarcă profilul …
+73	Profil negăsit
+74	✓ Urmărești
+75	＋ Urmărește
+76	🔒 Acest profil este privat.
+77	{n}% potrivire
+78	Potrivire de gusturi pe baza a {n} titluri notate de amândoi
+79	Potrivire de gusturi
+80	Notați cel puțin 3 titluri comune ca să vedeți cât de bine se potrivesc gusturile voastre (până acum {n}).
+81	💡 Recomandări de la @{name}
+82	📚 Liste
+83	📖 Văzute recent
+84	Codul rundei (6 caractere):
+85	Cod negăsit
+86	Trimite acest cod prietenilor:
+87	📤 Trimite codul
+88	🎬 Hai să alegem împreună un film pe Sofaclub! Cod: {code}
+89	📋 Copiat
+90	👥 {n} participanți:
+91	tu
+92	invitat
+93	se așteaptă prietenii …
+94	🎉 MATCH! Toți vor:
+95	🎉 Match:
+96	Introdu e-mailul și o parolă de cel puțin 8 caractere.
+97	⏳ Se conectează …
+98	Confirmă mai întâi e-mailul (link în inbox, poate în spam).
+99	Conectare eșuată: e-mail sau parolă greșită.
+100	⏳ Se creează contul …
+101	📧 Aproape gata! Deschide linkul de confirmare din e-mail (poate în spam). Apoi conectează-te aici.
+102	Introdu mai întâi e-mailul mai sus.
+103	📧 Dacă există un cont, vei primi în curând un e-mail de resetare.
+104	Cel puțin 8 caractere.
+105	✅ Parolă schimbată
+106	Sigur te deconectezi?
+107	Conectat ca {email}
+108	⏳ Se încarcă serviciile …
+109	✅ {n} serviciu(i) salvat(e)
+110	✅ Salvat
+111	❌ Nesalvat:
+112	👋 Alege-ți abonamentele
+113	Preiei filmele din versiunea veche?
+114	Introdu parola VECHE a aplicației (sau „Anulează”).
+115	⏳ Se transferă filmele tale din versiunea veche …
+116	Date vechi:
+117	Redeschide aplicația și încearcă din nou
+118	✅ Preluate {g} titluri văzute și {m} din lista de vizionat
+119	Liste
+120	⏳ Se caută …
+121	Nimic găsit 🤷
+122	Nimic salvat încă. Glisează un card în sus în fila 🃏 Descoperă sau atinge „📌 Salvează”.
+123	L-ai văzut deja? Notează-l cu ⭐ – titlul trece la „Văzute”.
+124	▶ Acum în abonamentele tale ({n})
+125	Altele
+126	Încă nu e nimic aici. Cel mai rapid e fila 🃏 Descoperă: doar glisează!
+127	{sterne} salvat pentru „{titel}”
+128	Elimini „{titel}” din listă?
+129	📌 Salvat:
+130	Eliminat din lista de vizionat
+131	📌 Salvat ✓
+132	📌 Salvează
+133	▶ Inclus în:
+134	✕ Elimină
+135	🎭 Distribuție și regie
+136	în rolul său
+137	🍿 Titluri similare
+138	la {n} ani
+139	Ai văzut {a} din {b} titluri
+140	Nota ta medie: {n} ★
+141	⭐ Cunoscut pentru
+142	🎬 Toate titlurile ({n})
+143	Niciunul văzut încă.
+144	Le-ai văzut pe toate! 🏆
+145	Date: TMDB
+146	＋ Listă nouă
+147	⏳ Se încarcă listele …
+148	Încă nicio listă. Creează de ex. „Cele mai bune horror” sau „De văzut cu prietenii”.
+149	{n} titluri
+150	🌍 publică
+151	🔒 privată
+152	Numele noii liste:
+153	📚 Lista „{name}” a fost creată
+154	⏳ Se încarcă lista …
+155	Listă negăsită
+156	de @{name}
+157	🌍 Publică
+158	🔒 Privată
+159	✏️ Redenumește
+160	Nume nou:
+161	Ștergi lista „{name}”?
+162	Listă ștearsă
+163	Pentru a adăuga titluri: atinge „📚 Adaugă în listă” pe pagina unui film.
+164	📚 Adaugă în listă
+165	Eliminat din „{name}”
+166	📚 Adăugat în „{name}”
+167	Nimic văzut încă – glisează în fila 🃏 Descoperă!
+168	Notează câteva titluri și îți vezi aici statisticile.
+169	⏳ Se calculează duratele și genurile …
+170	titluri văzute
+171	{n} h
+172	vizionate (seriale estimate)
+173	nota ta medie
+174	titluri în {jahr}
+175	🎭 Genuri preferate
+176	⭐ Notele tale
+177	🏆 Titlurile tale de 5 stele
+178	📤 Trimite rezumatul anului {jahr}
+179	🎬 Anul meu Sofaclub {jahr}: {n} titluri, {h} ore în total
+180	gen preferat: {g}
+181	Top: {liste}
+182	📋 Text copiat
+183	Încă niciun serial. Notează sau salvează seriale ca să vezi aici progresul și sezoanele noi.
+184	⏳ Se caută sezoane noi …
+185	🆕 Sezon nou!
+186	Văzut sezonul {a} din {b}
+187	✔ Serial încheiat
+188	Sezoane
+189	🆕 Sezoane noi pentru tine
+190	📺 Toate serialele tale
+191	Alege-ți numele de utilizator (3–20 caractere: a–z, 0–9, _):
+192	Doar a–z, 0–9 și _, între 3 și 20 de caractere.
+193	Ne pare rău, „{name}” e deja luat.
+194	👋 Salut @{name}!
+195	Fără nume de utilizator totul e privat. Cu nume de utilizator te pot găsi prietenii.
+196	Nume de utilizator: @{name}
+197	✏️ Schimbă
+198	🔒 Profil privat
+199	Când e activ: nimeni în afară de tine nu îți vede notele și listele.
+200	🔒 Profilul e acum privat
+201	🌍 Profilul e acum public
+202	🍿 Ce ai văzut deja?
+203	Atinge titlurile pe care le știi și dă stele. După {n} note, Sofaclub știe ce îți place.
+204	{a} din {b}
+205	Sari peste
+206	Spre recomandările tale ›
+207	✨ Recomandările tale personale sunt gata
+208	Abonament
+209	Închiriere
+210	Cumpărare
+211	Regie
+212	Creator
+213	Scenariu
+214	Actorie
+215	Toate
+216	✓ Văzute
+217	Încă nevăzute
+218	văzute
+219	urmăritori
+220	filme
+221	seriale
+222	de vizionat
+223	Setări
+224	Bun venit 🍿
+225	Ține evidența filmelor și serialelor, descoperă noutăți și află unde rulează.
+226	E-mail
+227	Parolă (min. 8 caractere)
+228	Conectează-te
+229	Creează cont nou
+230	Ai uitat parola?
+231	Parolă nouă
+232	Parolă nouă (min. 8 caractere)
+233	✨ Pentru tine
+234	🔥 Populare
+235	🏆 Clasice
+236	📺 Seriale
+237	🏆 Seriale de top
+238	💥 Acțiune
+239	😂 Comedie
+240	🎭 Dramă
+241	🚀 SF
+242	🔪 Thriller
+243	🕵️ Crimă
+244	👻 Horror
+245	🧸 Animație
+246	💕 Romantic
+247	🌍 Documentar
+248	📺 Doar serviciile mele
+249	Anulează
+250	Nu e pentru mine
+251	Vreau să văd
+252	Văzut
+253	Decid mai târziu ›
+254	nu e pentru mine ·
+255	vreau să văd ·
+256	văzut și notează
+257	Atinge = detalii · ține apăsat = trailer
+258	Caută film sau serial …
+259	Începe să scrii – rezultatele apar singure.
+260	📌 De vizionat
+261	📚 Listele mele
+262	📖 Jurnal
+263	🖼️ Grilă
+264	📊 Statistici
+265	🎬 Filme
+266	Date despre filme și seriale: TMDB · Date de streaming: JustWatch
+267	Descoperă
+268	Căutare
+269	Prieteni
+270	Profil
+271	Gata
+272	🌍 Țară
+273	Pentru ofertele de streaming și serviciile tale.
+274	Țara pentru ofertele de streaming
+275	🗣️ Limbă
+276	Limbă
+277	Automat (după țară)
+278	📺 Serviciile mele
+279	Atinge abonamentele tale de streaming. Sofaclub îți va arăta mai întâi ce poți vedea fără costuri suplimentare.
+280	👤 Profil și confidențialitate
+281	🔐 Cont și date
+282	Deconectare
+283	⬇️ Descarcă datele mele
+284	🗑️ Șterge contul
+285	ℹ️ Despre Sofaclub
+286	Confidențialitate și informații legale
+287	Acest produs folosește API-ul TMDB, dar nu este susținut sau certificat de TMDB.
+288	Oferte de streaming: JustWatch · Trailere: YouTube
+289	‹ Înapoi
+290	Cum ți s-a părut?
+291	Jumătăți de stea: atinge partea stângă a unei stele
+292	Anulează
+293	Fără notă
+294	Pentru că i-ai dat „{titel}” {sterne}

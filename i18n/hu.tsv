@@ -1,0 +1,295 @@
+0	📺 Sorozat
+1	🎬 Film
+2	{n} epizód
+3	kb. {n} perc/epizód
+4	Eredeti cím:
+5	Értékelésed:
+6	Miről szól?
+7	Nincs elérhető leírás.
+8	🎞️ Előzetes
+9	📺 Hol nézhető?
+10	Jelenleg egyik streamingszolgáltatónál sem elérhető ebben az országban.
+11	Összes ajánlat megtekintése ↗
+12	🎵 Filmzene
+13	▶ Filmzene a Spotifyon
+14	Adatok: TMDB · Streaming: JustWatch
+15	{n} óra
+16	{n} perc
+17	{n} évad
+18	{n} évad
+19	Nincs több ajánlás. Húzz több címet jobbra és értékeld őket – így a Sofaclub többet talál neked.
+20	Ebben a kategóriában mindent végignéztél! 🎉 Válassz fent egy másikat.
+21	LÁTTAM
+22	NEM NEKEM VALÓ
+23	MEG AKAROM NÉZNI
+24	📌 Meg akarom nézni
+25	🙅 Nem nekem való
+26	⏭ Később
+27	👁 Láttam
+28	Hogy tetszett a(z) „{titel}”?
+29	Nincs mit visszavonni
+30	↩️ Visszavonva:
+31	✕ Bezárás
+32	Nem található előzetes 🤷
+33	Bezárás
+34	📚 Listához adás
+35	🎬 További videók
+36	📖 Naplód
+37	Megnézve
+38	Gondolataid / kritika (nem kötelező) …
+39	Spoilert tartalmaz (mások számára elmosva)
+40	Mentés
+41	📖 Napló mentve
+42	🔒 Ezt csak te látod.
+43	🌍 A követőid látják az értékelést és a kritikát.
+44	📺 Haladásod
+45	{n}. évad
+46	✓ Megnézve a(z) {n}. évadig
+47	Haladás visszaállítva
+48	Koppints az utolsó évadra, amit végignéztél.
+49	📅 Következő epizód: {datum}
+50	⬇️ Az adataid letöltve
+51	Biztosan törlöd a fiókot?\n\nMinden értékelésed, listád és beállításod véglegesen törlődik. Ez nem vonható vissza.
+52	A biztonság kedvéért írd be: {wort}
+53	TÖRLÉS
+54	Megszakítva
+55	A fiókod és minden adatod törölve.
+56	🎉 Húzzatok együtt
+57	Filmest? Mindenki ugyanazokat a kártyákat húzza – ha mindenki 👍-t nyom, megvan a találat!
+58	Kör indítása
+59	Csatlakozás kóddal
+60	Válassz felhasználónevet, hogy a barátaid megtaláljanak.
+61	＋ Felhasználónév választása
+62	🔍 Barátok keresése
+63	Felhasználónév keresése …
+64	Senki sem található.
+65	⏳ Hírek betöltése …
+66	👥 Követed ({n})
+67	Még senkit. Keresd meg fent a barátaid felhasználónevét.
+68	📰 Hírek
+69	Még nincs aktivitás.
+70	értékelte:
+71	–
+72	⏳ Profil betöltése …
+73	A profil nem található
+74	✓ Követed
+75	＋ Követés
+76	🔒 Ez a profil privát.
+77	{n}% egyezés
+78	Ízlésegyezés {n} közösen értékelt cím alapján
+79	Ízlésegyezés
+80	Értékeljetek legalább 3 közös címet, hogy lássátok, mennyire egyezik az ízlésetek (eddig {n}).
+81	💡 @{name} tippjei
+82	📚 Listák
+83	📖 Nemrég nézett
+84	A kör kódja (6 karakter):
+85	A kód nem található
+86	Oszd meg ezt a kódot a barátaiddal:
+87	📤 Kód megosztása
+88	🎬 Válasszunk együtt filmet a Sofaclubban! Kód: {code}
+89	📋 Másolva
+90	👥 {n} résztvevő:
+91	te
+92	vendég
+93	várakozás a barátokra …
+94	🎉 TALÁLAT! Mindenki ezt akarja:
+95	🎉 Találat:
+96	Add meg az e-mail-címed és egy legalább 8 karakteres jelszót.
+97	⏳ Bejelentkezés …
+98	Előbb erősítsd meg az e-mail-címed (link a beérkező levelek között, esetleg a spamben).
+99	Sikertelen bejelentkezés: hibás e-mail vagy jelszó.
+100	⏳ Fiók létrehozása …
+101	📧 Majdnem kész! Nyisd meg a megerősítő linket az e-mailben (esetleg a spamben). Utána jelentkezz be itt.
+102	Előbb add meg fent az e-mail-címed.
+103	📧 Ha létezik fiók, hamarosan érkezik egy e-mail a visszaállításhoz.
+104	Legalább 8 karakter.
+105	✅ Jelszó módosítva
+106	Biztosan kijelentkezel?
+107	Bejelentkezve: {email}
+108	⏳ Szolgáltatók betöltése …
+109	✅ {n} szolgáltató mentve
+110	✅ Mentve
+111	❌ Nincs mentve:
+112	👋 Válaszd ki az előfizetéseidet
+113	Átveszed a filmeket a régi verzióból?
+114	Add meg a RÉGI alkalmazásjelszavad (vagy „Mégse”).
+115	⏳ Filmjeid átvitele a régi verzióból …
+116	Régi adatok:
+117	Nyisd meg újra az alkalmazást, és próbáld újra
+118	✅ {g} megnézett cím és {m} a megnézendők listáján átvéve
+119	Listák
+120	⏳ Keresés …
+121	Nincs találat 🤷
+122	Még nincs semmi mentve. Húzz fel egy kártyát a 🃏 Felfedezés fülön, vagy koppints a „📌 Mentés” gombra.
+123	Már láttad? Értékeld ⭐-gal – a cím átkerül a „Láttam” közé.
+124	▶ Most az előfizetéseidben ({n})
+125	Továbbiak
+126	Itt még nincs semmi. A leggyorsabb a 🃏 Felfedezés fül: csak húzogass!
+127	{sterne} mentve: „{titel}”
+128	Eltávolítod a(z) „{titel}” címet a listádról?
+129	📌 Mentve:
+130	Eltávolítva a megnézendők közül
+131	📌 Mentve ✓
+132	📌 Mentés
+133	▶ Előfizetésben:
+134	✕ Eltávolítás
+135	🎭 Szereplők és rendezés
+136	önmagát alakítja
+137	🍿 Hasonló címek
+138	{n} évesen
+139	{b} címből {a}-t láttál
+140	Átlagos értékelésed: {n} ★
+141	⭐ Ismert művei
+142	🎬 Összes cím ({n})
+143	Még egyet sem láttál.
+144	Mindet láttad! 🏆
+145	Adatok: TMDB
+146	＋ Új lista
+147	⏳ Listák betöltése …
+148	Még nincsenek listák. Hozz létre pl. „Legjobb horrorfilmek” vagy „Barátokkal nézni” listát.
+149	{n} cím
+150	🌍 nyilvános
+151	🔒 privát
+152	Az új lista neve:
+153	📚 „{name}” lista létrehozva
+154	⏳ Lista betöltése …
+155	A lista nem található
+156	készítette: @{name}
+157	🌍 Nyilvános
+158	🔒 Privát
+159	✏️ Átnevezés
+160	Új név:
+161	Törlöd a(z) „{name}” listát?
+162	Lista törölve
+163	Címek hozzáadása: egy film adatlapján koppints a „📚 Listához adás” gombra.
+164	📚 Listához adás
+165	Eltávolítva innen: „{name}”
+166	📚 Hozzáadva ehhez: „{name}”
+167	Még semmit sem láttál – húzogass a 🃏 Felfedezés fülön!
+168	Értékelj néhány címet, és itt látod a statisztikádat.
+169	⏳ Játékidő és műfajok számítása …
+170	megnézett cím
+171	{n} óra
+172	nézve (sorozatok becsülve)
+173	átlagos értékelésed
+174	cím {jahr}-ben
+175	🎭 Kedvenc műfajok
+176	⭐ Értékeléseid
+177	🏆 5 csillagos címeid
+178	📤 {jahr} évértékelő megosztása
+179	🎬 Sofaclub-évem {jahr}: {n} cím, összesen {h} óra
+180	kedvenc műfaj: {g}
+181	Kedvencek: {liste}
+182	📋 Szöveg másolva
+183	Még nincsenek sorozatok. Értékelj vagy ments sorozatokat, és itt látod a haladásod és az új évadokat.
+184	⏳ Új évadok ellenőrzése …
+185	🆕 Új évad!
+186	{b} évadból a(z) {a}. megnézve
+187	✔ A sorozat véget ért
+188	Évadok
+189	🆕 Új évadok neked
+190	📺 Összes sorozatod
+191	Válassz felhasználónevet (3–20 karakter: a–z, 0–9, _):
+192	Csak a–z, 0–9 és _ engedélyezett, 3–20 karakter.
+193	Sajnos a(z) „{name}” már foglalt.
+194	👋 Szia @{name}!
+195	Felhasználónév nélkül minden privát. Felhasználónévvel a barátaid megtalálnak.
+196	Felhasználónév: @{name}
+197	✏️ Módosítás
+198	🔒 Privát profil
+199	Ha be van kapcsolva: rajtad kívül senki sem látja az értékeléseidet és listáidat.
+200	🔒 A profil most privát
+201	🌍 A profil most nyilvános
+202	🍿 Mit láttál már?
+203	Koppints az ismert címekre, és adj csillagokat. {n} értékelés után a Sofaclub tudja, mi tetszik neked.
+204	{a} / {b}
+205	Kihagyás
+206	Tovább az ajánlásokhoz ›
+207	✨ Elkészültek a személyes ajánlásaid
+208	Előfizetés
+209	Kölcsönzés
+210	Vásárlás
+211	Rendező
+212	Alkotó
+213	Forgatókönyv
+214	Színész
+215	Összes
+216	✓ Láttam
+217	Még nem láttam
+218	látott
+219	követő
+220	film
+221	sorozat
+222	megnézendő
+223	Beállítások
+224	Üdv 🍿
+225	Naplózd a filmeket és sorozatokat, fedezz fel újakat, és nézd meg, hol futnak.
+226	E-mail
+227	Jelszó (min. 8 karakter)
+228	Bejelentkezés
+229	Új fiók létrehozása
+230	Elfelejtetted a jelszót?
+231	Új jelszó
+232	Új jelszó (min. 8 karakter)
+233	✨ Neked
+234	🔥 Népszerű
+235	🏆 Klasszikusok
+236	📺 Sorozatok
+237	🏆 Legjobb sorozatok
+238	💥 Akció
+239	😂 Vígjáték
+240	🎭 Dráma
+241	🚀 Sci-fi
+242	🔪 Thriller
+243	🕵️ Krimi
+244	👻 Horror
+245	🧸 Animáció
+246	💕 Romantikus
+247	🌍 Dokumentum
+248	📺 Csak a szolgáltatóim
+249	Visszavonás
+250	Nem nekem való
+251	Meg akarom nézni
+252	Láttam
+253	Döntés később ›
+254	nem nekem való ·
+255	meg akarom nézni ·
+256	láttam és értékelem
+257	Koppintás = részletek · nyomva tartás = előzetes
+258	Film vagy sorozat keresése …
+259	Csak kezdj el gépelni – a találatok maguktól megjelennek.
+260	📌 Megnézendők
+261	📚 Listáim
+262	📖 Napló
+263	🖼️ Rács
+264	📊 Statisztika
+265	🎬 Filmek
+266	Film- és sorozatadatok: TMDB · Streamingadatok: JustWatch
+267	Felfedezés
+268	Keresés
+269	Barátok
+270	Profil
+271	Kész
+272	🌍 Ország
+273	A streamingajánlatokhoz és a szolgáltatóidhoz.
+274	Ország a streamingajánlatokhoz
+275	🗣️ Nyelv
+276	Nyelv
+277	Automatikus (ország szerint)
+278	📺 Szolgáltatóim
+279	Koppints a streaming-előfizetéseidre. A Sofaclub ezután először azt mutatja, amit felár nélkül nézhetsz.
+280	👤 Profil és adatvédelem
+281	🔐 Fiók és adatok
+282	Kijelentkezés
+283	⬇️ Adataim letöltése
+284	🗑️ Fiók törlése
+285	ℹ️ A Sofaclubról
+286	Adatvédelem és impresszum
+287	Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem tanúsította.
+288	Streamingajánlatok: JustWatch · Előzetesek: YouTube
+289	‹ Vissza
+290	Hogy tetszett?
+291	Fél csillag: koppints a csillag bal oldalára
+292	Mégse
+293	Értékelés nélkül
+294	Mert {sterne} értékelést adtál ennek: „{titel}”

@@ -1,0 +1,295 @@
+0	📺 Dizi
+1	🎬 Film
+2	{n} bölüm
+3	bölüm başı yakl. {n} dk.
+4	Orijinal adı:
+5	Puanın:
+6	Konusu ne?
+7	Açıklama mevcut değil.
+8	🎞️ Fragman
+9	📺 Nerede izlenir?
+10	Şu anda bu ülkede hiçbir yayın hizmetinde yok.
+11	Tüm seçenekleri gör ↗
+12	🎵 Film müziği
+13	▶ Spotify'da film müziği
+14	Veriler: TMDB · Yayın: JustWatch
+15	{n} sa.
+16	{n} dk.
+17	{n} sezon
+18	{n} sezon
+19	Başka öneri kalmadı. Daha fazla yapımı sağa kaydırıp puanla – Sofaclub sana daha fazlasını bulsun.
+20	Bu kategorideki her şeye baktın! 🎉 Yukarıdan başka birini seç.
+21	İZLENDİ
+22	BANA GÖRE DEĞİL
+23	İZLEMEK İSTİYORUM
+24	📌 İzlemek istiyorum
+25	🙅 Bana göre değil
+26	⏭ Sonra
+27	👁 İzlendi
+28	“{titel}” nasıldı?
+29	Geri alınacak bir şey yok
+30	↩️ Geri alındı:
+31	✕ Kapat
+32	Fragman bulunamadı 🤷
+33	Kapat
+34	📚 Listeye ekle
+35	🎬 Diğer videolar
+36	📖 Günlüğün
+37	İzlenme tarihi
+38	Düşüncelerin / yorumun (isteğe bağlı) …
+39	Spoiler içerir (başkaları için bulanık)
+40	Kaydet
+41	📖 Günlük kaydedildi
+42	🔒 Bunu sadece sen görürsün.
+43	🌍 Takipçilerin puanını ve yorumunu görür.
+44	📺 İlerlemen
+45	Sezon {n}
+46	✓ {n}. sezona kadar izlendi
+47	İlerleme sıfırlandı
+48	Bitirdiğin son sezona dokun.
+49	📅 Sonraki bölüm: {datum}
+50	⬇️ Verilerin indirildi
+51	Hesabın gerçekten silinsin mi?\n\nTüm puanların, listelerin ve ayarların kalıcı olarak silinecek. Bu işlem geri alınamaz.
+52	Güvenlik için {wort} yaz
+53	SIL
+54	İptal edildi
+55	Hesabın ve tüm verilerin silindi.
+56	🎉 Birlikte kaydır
+57	Film gecesi mi? Herkes aynı kartları kaydırır – herkes 👍 deyince eşleşme olur!
+58	Tur başlat
+59	Kodla katıl
+60	Arkadaşlarının seni bulabilmesi için bir kullanıcı adı seç.
+61	＋ Kullanıcı adı seç
+62	🔍 Arkadaş bul
+63	Kullanıcı adı ara …
+64	Kimse bulunamadı.
+65	⏳ Haberler yükleniyor …
+66	👥 Takip ettiklerin ({n})
+67	Henüz kimse yok. Yukarıda arkadaşlarının kullanıcı adını ara.
+68	📰 Haberler
+69	Henüz etkinlik yok.
+70	
+71	puan verdi:
+72	⏳ Profil yükleniyor …
+73	Profil bulunamadı
+74	✓ Takip ediliyor
+75	＋ Takip et
+76	🔒 Bu profil gizli.
+77	%{n} uyum
+78	İkinizin de puanladığı {n} yapıma göre zevk uyumu
+79	Zevk uyumu
+80	Zevklerinizin ne kadar uyduğunu görmek için en az 3 ortak yapımı puanlayın (şu ana kadar {n}).
+81	💡 @{name} öneriyor
+82	📚 Listeler
+83	📖 Son izlenenler
+84	Tur kodu (6 karakter):
+85	Kod bulunamadı
+86	Bu kodu arkadaşlarınla paylaş:
+87	📤 Kodu paylaş
+88	🎬 Sofaclub'da birlikte film seçelim! Kod: {code}
+89	📋 Kopyalandı
+90	👥 {n} kişi katıldı:
+91	sen
+92	misafir
+93	arkadaşlar bekleniyor …
+94	🎉 EŞLEŞME! Herkes istiyor:
+95	🎉 Eşleşme:
+96	Lütfen e-posta adresini ve en az 8 karakterli bir şifre gir.
+97	⏳ Giriş yapılıyor …
+98	Lütfen önce e-postanı onayla (gelen kutusundaki bağlantı, belki spam).
+99	Giriş başarısız: e-posta veya şifre yanlış.
+100	⏳ Hesap oluşturuluyor …
+101	📧 Neredeyse bitti! E-postandaki onay bağlantısını aç (belki spam klasöründe). Sonra buradan giriş yap.
+102	Önce yukarıya e-postanı gir.
+103	📧 Bir hesap varsa, birazdan sıfırlama e-postası gelecek.
+104	En az 8 karakter.
+105	✅ Şifre değiştirildi
+106	Gerçekten çıkış yapılsın mı?
+107	{email} olarak giriş yapıldı
+108	⏳ Hizmetler yükleniyor …
+109	✅ {n} hizmet kaydedildi
+110	✅ Kaydedildi
+111	❌ Kaydedilmedi:
+112	👋 Aboneliklerini seç
+113	Eski sürümdeki filmler aktarılsın mı?
+114	ESKİ uygulama şifreni gir (veya “İptal”).
+115	⏳ Eski sürümdeki filmlerin aktarılıyor …
+116	Eski veriler:
+117	Uygulamayı yeniden açıp tekrar dene
+118	✅ {g} izlenen yapım ve izleme listesindeki {m} yapım aktarıldı
+119	Listeler
+120	⏳ Aranıyor …
+121	Hiçbir şey bulunamadı 🤷
+122	Henüz bir şey kaydedilmedi. 🃏 Keşfet sekmesinde bir kartı yukarı kaydır veya “📌 Kaydet”e dokun.
+123	Zaten izledin mi? ⭐ ile puanla – yapım “İzlendi”ye taşınır.
+124	▶ Şimdi aboneliklerinde ({n})
+125	Diğerleri
+126	Burada henüz bir şey yok. En hızlısı 🃏 Keşfet sekmesi: kaydırmaya başla!
+127	“{titel}” için {sterne} kaydedildi
+128	“{titel}” listenden kaldırılsın mı?
+129	📌 Kaydedildi:
+130	İzleme listesinden kaldırıldı
+131	📌 Kaydedildi ✓
+132	📌 Kaydet
+133	▶ Abonelikte:
+134	✕ Kaldır
+135	🎭 Oyuncular ve yönetmen
+136	kendisi
+137	🍿 Benzer yapımlar
+138	{n} yaşında
+139	{b} yapımdan {a} tanesini izledin
+140	Ortalama puanın: {n} ★
+141	⭐ Bilinen yapımları
+142	🎬 Tüm yapımlar ({n})
+143	Henüz hiçbirini izlemedin.
+144	Hepsini izledin! 🏆
+145	Veriler: TMDB
+146	＋ Yeni liste
+147	⏳ Listeler yükleniyor …
+148	Henüz liste yok. Örneğin “En iyi korku filmleri” veya “Arkadaşlarla izle” oluştur.
+149	{n} yapım
+150	🌍 herkese açık
+151	🔒 gizli
+152	Yeni listenin adı:
+153	📚 “{name}” listesi oluşturuldu
+154	⏳ Liste yükleniyor …
+155	Liste bulunamadı
+156	@{name} tarafından
+157	🌍 Herkese açık
+158	🔒 Gizli
+159	✏️ Yeniden adlandır
+160	Yeni ad:
+161	“{name}” listesi silinsin mi?
+162	Liste silindi
+163	Yapım eklemek için: bir filmin detay sayfasında “📚 Listeye ekle”ye dokun.
+164	📚 Listeye ekle
+165	“{name}” listesinden kaldırıldı
+166	📚 “{name}” listesine eklendi
+167	Henüz bir şey izlenmedi – 🃏 Keşfet sekmesinde kaydır!
+168	Birkaç yapımı puanla, istatistiklerin burada görünsün.
+169	⏳ Süreler ve türler hesaplanıyor …
+170	yapım izlendi
+171	{n} sa.
+172	izlendi (diziler tahmini)
+173	ortalama puanın
+174	{jahr} yılında yapım
+175	🎭 Favori türler
+176	⭐ Puanların
+177	🏆 5 yıldızlı yapımların
+178	📤 {jahr} yıl özetini paylaş
+179	🎬 Sofaclub'da {jahr} yılım: {n} yapım, toplam {h} saat
+180	favori tür: {g}
+181	En iyiler: {liste}
+182	📋 Metin kopyalandı
+183	Henüz dizi yok. Dizileri puanla veya kaydet, ilerlemen ve yeni sezonlar burada görünsün.
+184	⏳ Yeni sezonlar kontrol ediliyor …
+185	🆕 Yeni sezon!
+186	{b} sezondan {a}. sezon izlendi
+187	✔ Dizi tamamlandı
+188	Sezonlar
+189	🆕 Senin için yeni sezonlar
+190	📺 Tüm dizilerin
+191	Kullanıcı adını seç (3–20 karakter: a–z, 0–9, _):
+192	Sadece a–z, 0–9 ve _ kullanılabilir, 3 ile 20 karakter.
+193	Maalesef “{name}” zaten alınmış.
+194	👋 Merhaba @{name}!
+195	Kullanıcı adı olmadan her şey gizlidir. Kullanıcı adıyla arkadaşların seni bulabilir.
+196	Kullanıcı adı: @{name}
+197	✏️ Değiştir
+198	🔒 Gizli profil
+199	Açıkken: puanlarını ve listelerini senden başka kimse göremez.
+200	🔒 Profil artık gizli
+201	🌍 Profil artık herkese açık
+202	🍿 Neleri izledin?
+203	Bildiğin yapımlara dokun ve yıldız ver. {n} puandan sonra Sofaclub neyi sevdiğini bilir.
+204	{a} / {b}
+205	Atla
+206	Önerilerine geç ›
+207	✨ Kişisel önerilerin hazır
+208	Abonelik
+209	Kirala
+210	Satın al
+211	Yönetmen
+212	Yaratıcı
+213	Senarist
+214	Oyuncu
+215	Tümü
+216	✓ İzlendi
+217	Henüz izlenmedi
+218	izlendi
+219	takipçi
+220	film
+221	dizi
+222	izleme listesi
+223	Ayarlar
+224	Hoş geldin 🍿
+225	Film ve dizileri kaydet, yenilerini keşfet ve nerede yayında olduklarını öğren.
+226	E-posta
+227	Şifre (en az 8 karakter)
+228	Giriş yap
+229	Yeni hesap oluştur
+230	Şifreni mi unuttun?
+231	Yeni şifre
+232	Yeni şifre (en az 8 karakter)
+233	✨ Senin için
+234	🔥 Popüler
+235	🏆 Klasikler
+236	📺 Diziler
+237	🏆 En iyi diziler
+238	💥 Aksiyon
+239	😂 Komedi
+240	🎭 Dram
+241	🚀 Bilim kurgu
+242	🔪 Gerilim
+243	🕵️ Suç
+244	👻 Korku
+245	🧸 Animasyon
+246	💕 Romantik
+247	🌍 Belgesel
+248	📺 Sadece hizmetlerim
+249	Geri al
+250	Bana göre değil
+251	İzlemek istiyorum
+252	İzlendi
+253	Sonra karar ver ›
+254	bana göre değil ·
+255	izlemek istiyorum ·
+256	izlendi ve puanla
+257	Dokun = detaylar · basılı tut = fragman
+258	Film veya dizi ara …
+259	Yazmaya başla – sonuçlar otomatik görünür.
+260	📌 İzleme listesi
+261	📚 Listelerim
+262	📖 Günlük
+263	🖼️ Izgara
+264	📊 İstatistik
+265	🎬 Filmler
+266	Film ve dizi verileri: TMDB · Yayın verileri: JustWatch
+267	Keşfet
+268	Ara
+269	Arkadaşlar
+270	Profil
+271	Bitti
+272	🌍 Ülke
+273	Yayın seçenekleri ve hizmetlerin için.
+274	Yayın seçenekleri için ülke
+275	🗣️ Dil
+276	Dil
+277	Otomatik (ülkeye göre)
+278	📺 Hizmetlerim
+279	Yayın aboneliklerine dokun. Sofaclub sana önce ek ücret ödemeden izleyebileceklerini gösterir.
+280	👤 Profil ve gizlilik
+281	🔐 Hesap ve veriler
+282	Çıkış yap
+283	⬇️ Verilerimi indir
+284	🗑️ Hesabı sil
+285	ℹ️ Sofaclub hakkında
+286	Gizlilik ve künye
+287	Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.
+288	Yayın seçenekleri: JustWatch · Fragmanlar: YouTube
+289	‹ Geri
+290	Nasıldı?
+291	Yarım yıldız: yıldızın soluna dokun
+292	İptal
+293	Puansız
+294	Çünkü “{titel}” yapımına {sterne} verdin

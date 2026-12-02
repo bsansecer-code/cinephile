@@ -1,0 +1,295 @@
+0	📺 Serie
+1	🎬 Film
+2	{n} episodi
+3	ca. {n} min/episodio
+4	Titolo originale:
+5	Il tuo voto:
+6	Di cosa parla?
+7	Nessuna descrizione disponibile.
+8	🎞️ Trailer
+9	📺 Dove guardarlo?
+10	Al momento non è su nessun servizio di streaming in questo paese.
+11	Vedi tutte le offerte ↗
+12	🎵 Colonna sonora
+13	▶ Colonna sonora su Spotify
+14	Dati: TMDB · Streaming: JustWatch
+15	{n} h
+16	{n} min
+17	{n} stagione
+18	{n} stagioni
+19	Nessun altro consiglio. Scorri più titoli a destra e votali – così Sofaclub ne troverà altri per te.
+20	Hai visto tutto in questa categoria! 🎉 Scegline un'altra in alto.
+21	VISTO
+22	NON FA PER ME
+23	DA VEDERE
+24	📌 Da vedere
+25	🙅 Non fa per me
+26	⏭ Più tardi
+27	👁 Visto
+28	Com'era «{titel}»?
+29	Niente da annullare
+30	↩️ Annullato:
+31	✕ Chiudi
+32	Nessun trailer trovato 🤷
+33	Chiudi
+34	📚 Aggiungi a lista
+35	🎬 Altri video
+36	📖 Il tuo diario
+37	Visto il
+38	I tuoi pensieri / recensione (facoltativo) …
+39	Contiene spoiler (sfocato per gli altri)
+40	Salva
+41	📖 Diario salvato
+42	🔒 Solo tu puoi vederlo.
+43	🌍 I tuoi follower vedono voto e recensione.
+44	📺 I tuoi progressi
+45	Stagione {n}
+46	✓ Visto fino alla stagione {n}
+47	Progressi azzerati
+48	Tocca l'ultima stagione che hai finito.
+49	📅 Prossimo episodio: {datum}
+50	⬇️ I tuoi dati sono stati scaricati
+51	Eliminare davvero l'account?\n\nTutti i tuoi voti, le liste e le impostazioni verranno eliminati definitivamente. L'operazione non può essere annullata.
+52	Per sicurezza, scrivi {wort}
+53	ELIMINA
+54	Annullato
+55	Il tuo account e tutti i dati sono stati eliminati.
+56	🎉 Scorri insieme
+57	Serata film? Tutti scorrono le stesse carte – quando tutti dicono 👍, è un match!
+58	Inizia un round
+59	Partecipa con codice
+60	Scegli un nome utente così gli amici possono trovarti.
+61	＋ Scegli nome utente
+62	🔍 Trova amici
+63	Cerca nome utente …
+64	Nessuno trovato.
+65	⏳ Caricamento novità …
+66	👥 Segui ({n})
+67	Ancora nessuno. Cerca sopra il nome utente dei tuoi amici.
+68	📰 Novità
+69	Ancora nessuna attività.
+70	ha votato
+71	:
+72	⏳ Caricamento profilo …
+73	Profilo non trovato
+74	✓ Segui già
+75	＋ Segui
+76	🔒 Questo profilo è privato.
+77	{n}% di affinità
+78	Affinità basata su {n} titoli votati da entrambi
+79	Affinità di gusti
+80	Votate almeno 3 titoli in comune per vedere quanto si somigliano i vostri gusti (finora {n}).
+81	💡 Consigli di @{name}
+82	📚 Liste
+83	📖 Visti di recente
+84	Codice del round (6 caratteri):
+85	Codice non trovato
+86	Condividi questo codice con i tuoi amici:
+87	📤 Condividi codice
+88	🎬 Scegliamo un film insieme su Sofaclub! Codice: {code}
+89	📋 Copiato
+90	👥 {n} partecipanti:
+91	tu
+92	ospite
+93	in attesa degli amici …
+94	🎉 MATCH! Tutti vogliono:
+95	🎉 Match:
+96	Inserisci e-mail e una password di almeno 8 caratteri.
+97	⏳ Accesso …
+98	Conferma prima la tua e-mail (link nella posta in arrivo, forse nello spam).
+99	Accesso non riuscito: e-mail o password errata.
+100	⏳ Creazione account …
+101	📧 Quasi fatto! Apri il link di conferma nella tua e-mail (forse nello spam). Poi accedi qui.
+102	Inserisci prima la tua e-mail qui sopra.
+103	📧 Se esiste un account, arriverà a breve un'e-mail per reimpostare la password.
+104	Almeno 8 caratteri.
+105	✅ Password cambiata
+106	Vuoi davvero uscire?
+107	Accesso come {email}
+108	⏳ Caricamento servizi …
+109	✅ {n} servizi salvati
+110	✅ Salvato
+111	❌ Non salvato:
+112	👋 Scegli i tuoi abbonamenti
+113	Importare i film dalla vecchia versione?
+114	Inserisci la tua VECCHIA password (o «Annulla»).
+115	⏳ Trasferimento dei film dalla vecchia versione …
+116	Vecchi dati:
+117	Riapri l'app e riprova
+118	✅ Importati {g} titoli visti e {m} da vedere
+119	Liste
+120	⏳ Ricerca …
+121	Nessun risultato 🤷
+122	Ancora niente salvato. Scorri una carta verso l'alto nella scheda 🃏 Scopri o tocca «📌 Da vedere».
+123	Già visto? Votalo con ⭐ – passerà a «Visto».
+124	▶ Ora nei tuoi abbonamenti ({n})
+125	Altri
+126	Qui non c'è ancora niente. Il modo più veloce è la scheda 🃏 Scopri: inizia a scorrere!
+127	{sterne} salvato per «{titel}»
+128	Rimuovere «{titel}» dalla lista?
+129	📌 Salvato:
+130	Rimosso dalla lista da vedere
+131	📌 Salvato ✓
+132	📌 Da vedere
+133	▶ Incluso in:
+134	✕ Rimuovi
+135	🎭 Cast e regia
+136	sé stesso
+137	🍿 Titoli simili
+138	a {n} anni
+139	Hai visto {a} titoli su {b}
+140	Il tuo voto medio: {n} ★
+141	⭐ Noto per
+142	🎬 Tutti i titoli ({n})
+143	Nessuno visto finora.
+144	Li hai visti tutti! 🏆
+145	Dati: TMDB
+146	＋ Nuova lista
+147	⏳ Caricamento liste …
+148	Ancora nessuna lista. Crea per es. «Migliori horror» o «Da vedere con gli amici».
+149	{n} titoli
+150	🌍 pubblica
+151	🔒 privata
+152	Nome della nuova lista:
+153	📚 Lista «{name}» creata
+154	⏳ Caricamento lista …
+155	Lista non trovata
+156	di @{name}
+157	🌍 Pubblica
+158	🔒 Privata
+159	✏️ Rinomina
+160	Nuovo nome:
+161	Eliminare la lista «{name}»?
+162	Lista eliminata
+163	Per aggiungere titoli: tocca «📚 Aggiungi a lista» nella pagina di un film.
+164	📚 Aggiungi a lista
+165	Rimosso da «{name}»
+166	📚 Aggiunto a «{name}»
+167	Ancora niente visto – scorri nella scheda 🃏 Scopri!
+168	Vota qualche titolo per vedere qui le tue statistiche.
+169	⏳ Calcolo durate e generi …
+170	titoli visti
+171	{n} h
+172	guardate (serie stimate)
+173	il tuo voto medio
+174	titoli nel {jahr}
+175	🎭 Generi preferiti
+176	⭐ I tuoi voti
+177	🏆 I tuoi titoli da 5 stelle
+178	📤 Condividi il tuo {jahr} in sintesi
+179	🎬 Il mio anno Sofaclub {jahr}: {n} titoli, {h} ore in totale
+180	genere preferito: {g}
+181	Top: {liste}
+182	📋 Testo copiato
+183	Ancora nessuna serie. Vota o salva delle serie per vedere qui i progressi e le nuove stagioni.
+184	⏳ Controllo nuove stagioni …
+185	🆕 Nuova stagione!
+186	Vista la stagione {a} di {b}
+187	✔ Serie conclusa
+188	Stagioni
+189	🆕 Nuove stagioni per te
+190	📺 Tutte le tue serie
+191	Scegli il tuo nome utente (3–20 caratteri: a–z, 0–9, _):
+192	Solo a–z, 0–9 e _, da 3 a 20 caratteri.
+193	Spiacenti, «{name}» è già in uso.
+194	👋 Ciao @{name}!
+195	Senza nome utente è tutto privato. Con un nome utente gli amici possono trovarti.
+196	Nome utente: @{name}
+197	✏️ Modifica
+198	🔒 Profilo privato
+199	Se attivo: nessuno tranne te vede i tuoi voti e le tue liste.
+200	🔒 Il profilo ora è privato
+201	🌍 Il profilo ora è pubblico
+202	🍿 Cosa hai già visto?
+203	Tocca i titoli che conosci e dai le stelle. Dopo {n} voti Sofaclub sa cosa ti piace.
+204	{a} di {b}
+205	Salta
+206	Vai ai tuoi consigli ›
+207	✨ I tuoi consigli personali sono pronti
+208	Abbonamento
+209	Noleggio
+210	Acquisto
+211	Regia
+212	Ideatore
+213	Sceneggiatura
+214	Recitazione
+215	Tutti
+216	✓ Visti
+217	Non ancora visti
+218	visti
+219	follower
+220	film
+221	serie
+222	da vedere
+223	Impostazioni
+224	Benvenuto 🍿
+225	Registra film e serie, scopri novità e trova dove guardarli.
+226	E-mail
+227	Password (min. 8 caratteri)
+228	Accedi
+229	Crea nuovo account
+230	Password dimenticata?
+231	Nuova password
+232	Nuova password (min. 8 caratteri)
+233	✨ Per te
+234	🔥 Popolari
+235	🏆 Classici
+236	📺 Serie
+237	🏆 Serie top
+238	💥 Azione
+239	😂 Commedia
+240	🎭 Drammatico
+241	🚀 Fantascienza
+242	🔪 Thriller
+243	🕵️ Crime
+244	👻 Horror
+245	🧸 Animazione
+246	💕 Romantico
+247	🌍 Documentari
+248	📺 Solo i miei servizi
+249	Annulla
+250	Non fa per me
+251	Da vedere
+252	Visto
+253	Decidi più tardi ›
+254	non fa per me ·
+255	da vedere ·
+256	visto e vota
+257	Tocca = dettagli · tieni premuto = trailer
+258	Cerca film o serie …
+259	Inizia a scrivere – i risultati appaiono da soli.
+260	📌 Da vedere
+261	📚 Le mie liste
+262	📖 Diario
+263	🖼️ Griglia
+264	📊 Statistiche
+265	🎬 Film
+266	Dati di film e serie: TMDB · Dati streaming: JustWatch
+267	Scopri
+268	Cerca
+269	Amici
+270	Profilo
+271	Fatto
+272	🌍 Paese
+273	Per le offerte di streaming e i tuoi servizi.
+274	Paese per le offerte di streaming
+275	🗣️ Lingua
+276	Lingua
+277	Automatica (in base al paese)
+278	📺 I miei servizi
+279	Tocca i tuoi abbonamenti di streaming. Sofaclub ti mostrerà prima ciò che puoi guardare senza costi aggiuntivi.
+280	👤 Profilo e privacy
+281	🔐 Account e dati
+282	Esci
+283	⬇️ Scarica i miei dati
+284	🗑️ Elimina account
+285	ℹ️ Informazioni su Sofaclub
+286	Privacy e note legali
+287	Questo prodotto utilizza l'API di TMDB ma non è approvato né certificato da TMDB.
+288	Offerte di streaming: JustWatch · Trailer: YouTube
+289	‹ Indietro
+290	Com'era?
+291	Mezze stelle: tocca la parte sinistra della stella
+292	Annulla
+293	Senza voto
+294	Perché hai dato {sterne} a «{titel}»

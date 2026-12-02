@@ -1,0 +1,295 @@
+0	📺 Sari
+1	🎬 Film
+2	{n} osa
+3	u {n} min/osa
+4	Originaalpealkiri:
+5	Sinu hinne:
+6	Millest see räägib?
+7	Kirjeldus puudub.
+8	🎞️ Treiler
+9	📺 Kus vaadata?
+10	Praegu pole üheski voogedastusteenuses selles riigis.
+11	Vaata kõiki pakkumisi ↗
+12	🎵 Heliriba
+13	▶ Heliriba Spotifys
+14	Andmed: TMDB · Voogedastus: JustWatch
+15	{n} t
+16	{n} min
+17	{n} hooaeg
+18	{n} hooaega
+19	Rohkem soovitusi pole. Libista rohkem pealkirju paremale ja hinda neid – siis leiab Sofaclub sulle veel.
+20	Oled selle kategooria läbi vaadanud! 🎉 Vali ülevalt mõni teine.
+21	NÄHTUD
+22	MITTE MULLE
+23	TAHAN NÄHA
+24	📌 Tahan näha
+25	🙅 Mitte mulle
+26	⏭ Hiljem
+27	👁 Nähtud
+28	Kuidas „{titel}“ meeldis?
+29	Pole midagi tagasi võtta
+30	↩️ Tagasi võetud:
+31	✕ Sulge
+32	Treilerit ei leitud 🤷
+33	Sulge
+34	📚 Lisa nimekirja
+35	🎬 Veel videoid
+36	📖 Sinu päevik
+37	Nähtud
+38	Sinu mõtted / arvustus (valikuline) …
+39	Sisaldab rikkujaid (teistele hägustatud)
+40	Salvesta
+41	📖 Päevik salvestatud
+42	🔒 Seda näed ainult sina.
+43	🌍 Sinu jälgijad näevad hinnet ja arvustust.
+44	📺 Sinu edenemine
+45	Hooaeg {n}
+46	✓ Nähtud kuni hooajani {n}
+47	Edenemine lähtestatud
+48	Puuduta viimast hooaega, mille lõpuni vaatasid.
+49	📅 Järgmine osa: {datum}
+50	⬇️ Sinu andmed laaditi alla
+51	Kas kustutada konto?\n\nKõik sinu hinded, nimekirjad ja seaded kustutatakse jäädavalt. Seda ei saa tagasi võtta.
+52	Kindluse mõttes sisesta {wort}
+53	KUSTUTA
+54	Katkestatud
+55	Sinu konto ja kõik andmed on kustutatud.
+56	🎉 Libistage koos
+57	Filmiõhtu? Kõik libistavad samu kaarte – kui kõik ütlevad 👍, on teil vaste!
+58	Alusta vooru
+59	Liitu koodiga
+60	Vali kasutajanimi, et sõbrad sind leiaksid.
+61	＋ Vali kasutajanimi
+62	🔍 Leia sõpru
+63	Otsi kasutajanime …
+64	Kedagi ei leitud.
+65	⏳ Uudiste laadimine …
+66	👥 Jälgid ({n})
+67	Veel mitte kedagi. Otsi ülalt sõprade kasutajanimesid.
+68	📰 Uudised
+69	Tegevust veel pole.
+70	hindas
+71	:
+72	⏳ Profiili laadimine …
+73	Profiili ei leitud
+74	✓ Jälgid
+75	＋ Jälgi
+76	🔒 See profiil on privaatne.
+77	{n}% vastavus
+78	Maitsete vastavus {n} pealkirja põhjal, mida olete mõlemad hinnanud
+79	Maitsete vastavus
+80	Hinnake vähemalt 3 samat pealkirja, et näha, kui hästi teie maitsed sobivad (seni {n}).
+81	💡 Soovitused kasutajalt @{name}
+82	📚 Nimekirjad
+83	📖 Hiljuti nähtud
+84	Vooru kood (6 märki):
+85	Koodi ei leitud
+86	Jaga seda koodi sõpradega:
+87	📤 Jaga koodi
+88	🎬 Valime koos filmi Sofaclubis! Kood: {code}
+89	📋 Kopeeritud
+90	👥 Osalejaid ({n}):
+91	sina
+92	külaline
+93	ootame sõpru …
+94	🎉 VASTE! Kõik tahavad:
+95	🎉 Vaste:
+96	Sisesta e-post ja vähemalt 8-märgiline parool.
+97	⏳ Sisselogimine …
+98	Kinnita esmalt oma e-post (link postkastis, võib-olla rämpspostis).
+99	Sisselogimine ebaõnnestus: vale e-post või parool.
+100	⏳ Konto loomine …
+101	📧 Peaaegu valmis! Ava e-kirjas kinnituslink (võib-olla rämpspostis). Seejärel logi siin sisse.
+102	Sisesta esmalt ülal oma e-post.
+103	📧 Kui konto on olemas, saabub peagi e-kiri lähtestamiseks.
+104	Vähemalt 8 märki.
+105	✅ Parool muudetud
+106	Kas logida välja?
+107	Sisse logitud kui {email}
+108	⏳ Teenuste laadimine …
+109	✅ Salvestatud teenuseid: {n}
+110	✅ Salvestatud
+111	❌ Ei salvestatud:
+112	👋 Vali oma tellimused
+113	Kas tuua filmid vanast versioonist üle?
+114	Sisesta oma VANA rakenduse parool (või „Tühista“).
+115	⏳ Sinu filmide ülekandmine vanast versioonist …
+116	Vanad andmed:
+117	Ava rakendus uuesti ja proovi veel kord
+118	✅ Üle toodud {g} nähtud pealkirja ja {m} vaatamisnimekirjast
+119	Nimekirjad
+120	⏳ Otsimine …
+121	Midagi ei leitud 🤷
+122	Veel pole midagi salvestatud. Libista kaart vahekaardil 🃏 Avasta üles või puuduta „📌 Salvesta“.
+123	Juba nähtud? Hinda ⭐ – pealkiri liigub jaotisse „Nähtud“.
+124	▶ Praegu sinu tellimustes ({n})
+125	Muud
+126	Siin pole veel midagi. Kiireim viis on vahekaart 🃏 Avasta: lihtsalt libista!
+127	{sterne} salvestatud: „{titel}“
+128	Kas eemaldada „{titel}“ nimekirjast?
+129	📌 Salvestatud:
+130	Eemaldatud vaatamisnimekirjast
+131	📌 Salvestatud ✓
+132	📌 Salvesta
+133	▶ Sisaldub:
+134	✕ Eemalda
+135	🎭 Näitlejad ja režii
+136	iseennast
+137	🍿 Sarnased pealkirjad
+138	{n}-aastaselt
+139	Oled näinud {a} pealkirja {b}-st
+140	Sinu keskmine hinne: {n} ★
+141	⭐ Tuntud teostest
+142	🎬 Kõik pealkirjad ({n})
+143	Ühtegi pole veel nähtud.
+144	Oled kõiki näinud! 🏆
+145	Andmed: TMDB
+146	＋ Uus nimekiri
+147	⏳ Nimekirjade laadimine …
+148	Nimekirju veel pole. Loo nt „Parimad õudusfilmid“ või „Vaatamiseks sõpradega“.
+149	{n} pealkirja
+150	🌍 avalik
+151	🔒 privaatne
+152	Uue nimekirja nimi:
+153	📚 Nimekiri „{name}“ loodud
+154	⏳ Nimekirja laadimine …
+155	Nimekirja ei leitud
+156	autor @{name}
+157	🌍 Avalik
+158	🔒 Privaatne
+159	✏️ Nimeta ümber
+160	Uus nimi:
+161	Kas kustutada nimekiri „{name}“?
+162	Nimekiri kustutatud
+163	Pealkirjade lisamine: puuduta filmi lehel „📚 Lisa nimekirja“.
+164	📚 Lisa nimekirja
+165	Eemaldatud nimekirjast „{name}“
+166	📚 Lisatud nimekirja „{name}“
+167	Veel pole midagi nähtud – libista vahekaardil 🃏 Avasta!
+168	Hinda mõnda pealkirja ja näed siin oma statistikat.
+169	⏳ Kestuste ja žanrite arvutamine …
+170	pealkirja nähtud
+171	{n} t
+172	vaadatud (sarjad hinnanguliselt)
+173	sinu keskmine hinne
+174	pealkirja aastal {jahr}
+175	🎭 Lemmikžanrid
+176	⭐ Sinu hinded
+177	🏆 Sinu 5 tärni pealkirjad
+178	📤 Jaga aasta {jahr} kokkuvõtet
+179	🎬 Minu Sofaclubi aasta {jahr}: {n} pealkirja, kokku {h} tundi
+180	lemmikžanr: {g}
+181	Parimad: {liste}
+182	📋 Tekst kopeeritud
+183	Sarju veel pole. Hinda või salvesta sarju ja näed siin oma edenemist ning uusi hooaegu.
+184	⏳ Uute hooaegade kontrollimine …
+185	🆕 Uus hooaeg!
+186	Hooaeg {a}/{b} nähtud
+187	✔ Sari on lõppenud
+188	Hooajad
+189	🆕 Uued hooajad sulle
+190	📺 Kõik sinu sarjad
+191	Vali kasutajanimi (3–20 märki: a–z, 0–9, _):
+192	Lubatud on ainult a–z, 0–9 ja _, 3 kuni 20 märki.
+193	Kahjuks on „{name}“ juba võetud.
+194	👋 Tere @{name}!
+195	Ilma kasutajanimeta on kõik privaatne. Kasutajanimega saavad sõbrad sind leida.
+196	Kasutajanimi: @{name}
+197	✏️ Muuda
+198	🔒 Privaatne profiil
+199	Kui sees: keegi peale sinu ei näe sinu hindeid ega nimekirju.
+200	🔒 Profiil on nüüd privaatne
+201	🌍 Profiil on nüüd avalik
+202	🍿 Mida oled juba näinud?
+203	Puuduta pealkirju, mida tead, ja anna tärne. Pärast {n} hinnet teab Sofaclub, mis sulle meeldib.
+204	{a}/{b}
+205	Jäta vahele
+206	Edasi soovituste juurde ›
+207	✨ Sinu isiklikud soovitused on valmis
+208	Tellimus
+209	Rendi
+210	Osta
+211	Režii
+212	Looja
+213	Stsenaarium
+214	Näitlemine
+215	Kõik
+216	✓ Nähtud
+217	Veel nägemata
+218	nähtud
+219	jälgijat
+220	filmi
+221	sarja
+222	vaatamisnimekiri
+223	Seaded
+224	Tere tulemast 🍿
+225	Pane kirja filmid ja sarjad, avasta uut ja vaata, kus neid näidatakse.
+226	E-post
+227	Parool (vähemalt 8 märki)
+228	Logi sisse
+229	Loo uus konto
+230	Unustasid parooli?
+231	Uus parool
+232	Uus parool (vähemalt 8 märki)
+233	✨ Sulle
+234	🔥 Populaarne
+235	🏆 Klassika
+236	📺 Sarjad
+237	🏆 Tippsarjad
+238	💥 Märul
+239	😂 Komöödia
+240	🎭 Draama
+241	🚀 Ulme
+242	🔪 Põnevik
+243	🕵️ Krimi
+244	👻 Õudus
+245	🧸 Animatsioon
+246	💕 Romantika
+247	🌍 Dokumentaal
+248	📺 Ainult minu teenused
+249	Võta tagasi
+250	Mitte mulle
+251	Tahan näha
+252	Nähtud
+253	Otsusta hiljem ›
+254	mitte mulle ·
+255	tahan näha ·
+256	nähtud ja hinda
+257	Puudutus = üksikasjad · pikk vajutus = treiler
+258	Otsi filmi või sarja …
+259	Lihtsalt hakka kirjutama – tulemused ilmuvad ise.
+260	📌 Vaatamisnimekiri
+261	📚 Minu nimekirjad
+262	📖 Päevik
+263	🖼️ Ruudustik
+264	📊 Statistika
+265	🎬 Filmid
+266	Filmi- ja sarjaandmed: TMDB · Voogedastusandmed: JustWatch
+267	Avasta
+268	Otsing
+269	Sõbrad
+270	Profiil
+271	Valmis
+272	🌍 Riik
+273	Voogedastuspakkumiste ja sinu teenuste jaoks.
+274	Riik voogedastuspakkumiste jaoks
+275	🗣️ Keel
+276	Keel
+277	Automaatne (riigi järgi)
+278	📺 Minu teenused
+279	Puuduta oma voogedastustellimusi. Sofaclub näitab siis esmalt, mida saad vaadata ilma lisatasuta.
+280	👤 Profiil ja privaatsus
+281	🔐 Konto ja andmed
+282	Logi välja
+283	⬇️ Laadi mu andmed alla
+284	🗑️ Kustuta konto
+285	ℹ️ Sofaclubist
+286	Privaatsus ja õigusteave
+287	See toode kasutab TMDB API-t, kuid TMDB ei toeta ega sertifitseeri seda.
+288	Voogedastuspakkumised: JustWatch · Treilerid: YouTube
+289	‹ Tagasi
+290	Kuidas meeldis?
+291	Pooled tärnid: puuduta tärni vasakut poolt
+292	Tühista
+293	Ilma hindeta
+294	Sest andsid „{titel}“ hindeks {sterne}

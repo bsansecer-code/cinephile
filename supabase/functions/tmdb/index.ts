@@ -11,9 +11,8 @@ const CORS = {
 const json = (daten: unknown, status = 200) =>
   new Response(JSON.stringify(daten), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
-// Sprache pro Anfrage (de-DE / en-GB / tr-TR), sicher auch bei parallelen Anfragen
+// Sprache pro Anfrage (z.B. de-DE, fr-FR, tr-TR), sicher auch bei parallelen Anfragen
 const spracheSpeicher = new AsyncLocalStorage<string>();
-const SPRACHEN = ['de-DE', 'en-GB', 'tr-TR'];
 const sprache = () => spracheSpeicher.getStore() || 'de-DE';
 const kurzSprache = () => sprache().slice(0, 2);
 
@@ -38,7 +37,7 @@ Deno.serve(async (req) => {
     if (!Deno.env.get('TMDB_TOKEN')) return json({ fehler: 'TMDB_TOKEN fehlt in den Supabase-Secrets' }, 500);
 
     const p = await req.json();
-    return await spracheSpeicher.run(SPRACHEN.includes(p.sprache) ? p.sprache : 'de-DE', () => aktionAusfuehren(p, db));
+    return await spracheSpeicher.run(/^[a-z]{2}-[A-Z]{2}$/.test(p.sprache || '') ? p.sprache : 'de-DE', () => aktionAusfuehren(p, db));
   } catch (err) {
     return json({ fehler: String(err) }, 500);
   }
@@ -314,9 +313,8 @@ async function empfehlungen(db: any, land: string, dienste: number[]) {
     .map((k: any) => {
       k.wertung = k.punkte * (1 + k.tmdb / 10);
       const sterne = '★'.repeat(Math.floor(k.beste.sterne)) + (k.beste.sterne % 1 ? '½' : '');
-      k.grund = kurzSprache() === 'en' ? 'Because you gave “' + k.beste.titel + '” ' + sterne
-        : kurzSprache() === 'tr' ? 'Çünkü “' + k.beste.titel + '” yapımına ' + sterne + ' verdin'
-        : 'Weil du „' + k.beste.titel + '“ ' + sterne + ' gegeben hast';
+      k.grundTitel = k.beste.titel; k.grundSterne = sterne;   // Text baut die App in ihrer Sprache
+      k.grund = 'Weil du „' + k.beste.titel + '“ ' + sterne + ' gegeben hast';
       delete k.beste;
       return k;
     })

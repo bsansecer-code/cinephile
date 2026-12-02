@@ -1,0 +1,295 @@
+0	📺 Serie
+1	🎬 Film
+2	{n} avsnitt
+3	ca {n} min/avsnitt
+4	Originaltitel:
+5	Ditt betyg:
+6	Vad handlar den om?
+7	Ingen beskrivning tillgänglig.
+8	🎞️ Trailer
+9	📺 Var kan jag streama?
+10	Finns just nu inte på någon streamingtjänst i det här landet.
+11	Se alla erbjudanden ↗
+12	🎵 Soundtrack
+13	▶ Soundtrack på Spotify
+14	Data: TMDB · Streaming: JustWatch
+15	{n} tim
+16	{n} min
+17	{n} säsong
+18	{n} säsonger
+19	Inga fler rekommendationer. Svep fler titlar åt höger och betygsätt dem – då hittar Sofaclub mer åt dig.
+20	Du har gått igenom allt i den här kategorin! 🎉 Välj en annan ovanför.
+21	SEDD
+22	INTE FÖR MIG
+23	VILL SE
+24	📌 Vill se
+25	🙅 Inte för mig
+26	⏭ Senare
+27	👁 Sedd
+28	Vad tyckte du om ”{titel}”?
+29	Inget att ångra
+30	↩️ Ångrat:
+31	✕ Stäng
+32	Ingen trailer hittades 🤷
+33	Stäng
+34	📚 Lägg till i lista
+35	🎬 Fler videor
+36	📖 Din dagbok
+37	Sedd den
+38	Dina tankar / recension (valfritt) …
+39	Innehåller spoilers (suddas ut för andra)
+40	Spara
+41	📖 Dagboken sparad
+42	🔒 Bara du ser detta.
+43	🌍 Dina följare ser betyg och recension.
+44	📺 Dina framsteg
+45	Säsong {n}
+46	✓ Sett till och med säsong {n}
+47	Framstegen nollställda
+48	Tryck på den senaste säsongen du har sett klart.
+49	📅 Nästa avsnitt: {datum}
+50	⬇️ Dina data har laddats ner
+51	Vill du verkligen radera kontot?\n\nAlla dina betyg, listor och inställningar raderas permanent. Det går inte att ångra.
+52	Skriv {wort} för säkerhets skull
+53	RADERA
+54	Avbrutet
+55	Ditt konto och alla data har raderats.
+56	🎉 Svep tillsammans
+57	Filmkväll? Alla sveper samma kort – när alla säger 👍 har ni en match!
+58	Starta en runda
+59	Gå med med kod
+60	Välj ett användarnamn så att vänner kan hitta dig.
+61	＋ Välj användarnamn
+62	🔍 Hitta vänner
+63	Sök användarnamn …
+64	Ingen hittades.
+65	⏳ Laddar nyheter …
+66	👥 Du följer ({n})
+67	Ingen än. Sök efter dina vänners användarnamn ovanför.
+68	📰 Nyheter
+69	Ingen aktivitet än.
+70	betygsatte
+71	:
+72	⏳ Laddar profil …
+73	Profilen hittades inte
+74	✓ Du följer
+75	＋ Följ
+76	🔒 Den här profilen är privat.
+77	{n} % match
+78	Smakmatch baserad på {n} titlar som ni båda har betygsatt
+79	Smakmatch
+80	Betygsätt minst 3 samma titlar för att se hur bra er smak passar ihop (hittills {n}).
+81	💡 Tips från @{name}
+82	📚 Listor
+83	📖 Nyligen sedda
+84	Rundans kod (6 tecken):
+85	Koden hittades inte
+86	Dela den här koden med dina vänner:
+87	📤 Dela kod
+88	🎬 Välj en film tillsammans i Sofaclub! Kod: {code}
+89	📋 Kopierat
+90	👥 {n} med:
+91	du
+92	gäst
+93	väntar på vänner …
+94	🎉 MATCH! Alla vill se:
+95	🎉 Match:
+96	Ange e-post och ett lösenord med minst 8 tecken.
+97	⏳ Loggar in …
+98	Bekräfta först din e-post (länk i inkorgen, kanske i skräpposten).
+99	Inloggningen misslyckades: fel e-post eller lösenord.
+100	⏳ Skapar konto …
+101	📧 Nästan klart! Öppna bekräftelselänken i din e-post (kanske i skräpposten). Logga sedan in här.
+102	Ange först din e-post ovanför.
+103	📧 Om ett konto finns kommer snart ett mejl för återställning.
+104	Minst 8 tecken.
+105	✅ Lösenordet har ändrats
+106	Vill du verkligen logga ut?
+107	Inloggad som {email}
+108	⏳ Laddar tjänster …
+109	✅ {n} tjänst(er) sparade
+110	✅ Sparat
+111	❌ Inte sparat:
+112	👋 Välj dina abonnemang
+113	Vill du föra över filmer från den gamla versionen?
+114	Ange ditt GAMLA app-lösenord (eller ”Avbryt”).
+115	⏳ För över dina filmer från den gamla versionen …
+116	Gamla data:
+117	Öppna appen igen och försök på nytt
+118	✅ {g} sedda titlar och {m} på bevakningslistan har förts över
+119	Listor
+120	⏳ Söker …
+121	Inget hittades 🤷
+122	Inget sparat än. Svep ett kort uppåt på fliken 🃏 Upptäck eller tryck på ”📌 Spara”.
+123	Redan sett? Betygsätt med ⭐ – då flyttas titeln till ”Sedda”.
+124	▶ Nu i dina abonnemang ({n})
+125	Övriga
+126	Här finns inget än. Snabbast går det på fliken 🃏 Upptäck: börja svepa!
+127	{sterne} sparat för ”{titel}”
+128	Ta bort ”{titel}” från listan?
+129	📌 Sparat:
+130	Borttagen från bevakningslistan
+131	📌 Sparad ✓
+132	📌 Spara
+133	▶ Ingår i:
+134	✕ Ta bort
+135	🎭 Skådespelare & regi
+136	som sig själv
+137	🍿 Liknande titlar
+138	vid {n} års ålder
+139	Du har sett {a} av {b} titlar
+140	Ditt snittbetyg: {n} ★
+141	⭐ Känd för
+142	🎬 Alla titlar ({n})
+143	Inga sedda än.
+144	Du har sett alla! 🏆
+145	Data: TMDB
+146	＋ Ny lista
+147	⏳ Laddar listor …
+148	Inga listor än. Skapa t.ex. ”Bästa skräckfilmerna” eller ”Se med vänner”.
+149	{n} titlar
+150	🌍 offentlig
+151	🔒 privat
+152	Namn på den nya listan:
+153	📚 Listan ”{name}” har skapats
+154	⏳ Laddar lista …
+155	Listan hittades inte
+156	av @{name}
+157	🌍 Offentlig
+158	🔒 Privat
+159	✏️ Byt namn
+160	Nytt namn:
+161	Radera listan ”{name}”?
+162	Listan har raderats
+163	Lägg till titlar: tryck på ”📚 Lägg till i lista” på en films detaljsida.
+164	📚 Lägg till i lista
+165	Borttagen från ”{name}”
+166	📚 Tillagd i ”{name}”
+167	Inget sett än – svep på fliken 🃏 Upptäck!
+168	Betygsätt några titlar så ser du din statistik här.
+169	⏳ Beräknar speltider & genrer …
+170	titlar sedda
+171	{n} tim
+172	tittat (serier uppskattade)
+173	ditt snittbetyg
+174	titlar under {jahr}
+175	🎭 Favoritgenrer
+176	⭐ Dina betyg
+177	🏆 Dina 5-stjärniga titlar
+178	📤 Dela din årskrönika {jahr}
+179	🎬 Mitt Sofaclub-år {jahr}: {n} titlar, {h} timmar totalt
+180	favoritgenre: {g}
+181	Topptitlar: {liste}
+182	📋 Texten har kopierats
+183	Inga serier än. Betygsätt eller spara serier så ser du dina framsteg och nya säsonger här.
+184	⏳ Söker efter nya säsonger …
+185	🆕 Ny säsong!
+186	Säsong {a} av {b} sedd
+187	✔ Serien är avslutad
+188	Säsonger
+189	🆕 Nya säsonger för dig
+190	📺 Alla dina serier
+191	Välj ditt användarnamn (3–20 tecken: a–z, 0–9, _):
+192	Endast a–z, 0–9 och _ tillåtna, 3 till 20 tecken.
+193	Tyvärr, ”{name}” är redan upptaget.
+194	👋 Hej @{name}!
+195	Utan användarnamn är allt privat. Med användarnamn kan vänner hitta dig.
+196	Användarnamn: @{name}
+197	✏️ Ändra
+198	🔒 Privat profil
+199	När på: ingen utom du ser dina betyg och listor.
+200	🔒 Profilen är nu privat
+201	🌍 Profilen är nu offentlig
+202	🍿 Vad har du redan sett?
+203	Tryck på titlar du känner till och ge stjärnor. Efter {n} betyg vet Sofaclub vad du gillar.
+204	{a} av {b}
+205	Hoppa över
+206	Till dina rekommendationer ›
+207	✨ Dina personliga rekommendationer är klara
+208	Abonnemang
+209	Hyr
+210	Köp
+211	Regi
+212	Skapare
+213	Manus
+214	Skådespeleri
+215	Alla
+216	✓ Sedda
+217	Inte sedda än
+218	sedda
+219	följare
+220	filmer
+221	serier
+222	bevakningslista
+223	Inställningar
+224	Välkommen 🍿
+225	Logga filmer & serier, upptäck nytt och se var det streamas.
+226	E-post
+227	Lösenord (minst 8 tecken)
+228	Logga in
+229	Skapa nytt konto
+230	Glömt lösenordet?
+231	Nytt lösenord
+232	Nytt lösenord (minst 8 tecken)
+233	✨ För dig
+234	🔥 Populärt
+235	🏆 Klassiker
+236	📺 Serier
+237	🏆 Toppserier
+238	💥 Action
+239	😂 Komedi
+240	🎭 Drama
+241	🚀 Sci-fi
+242	🔪 Thriller
+243	🕵️ Kriminal
+244	👻 Skräck
+245	🧸 Animerat
+246	💕 Romantik
+247	🌍 Dokumentär
+248	📺 Bara mina tjänster
+249	Ångra
+250	Inte för mig
+251	Vill se
+252	Sedd
+253	Bestäm senare ›
+254	inte för mig ·
+255	vill se ·
+256	sedd & betygsätt
+257	Tryck = detaljer · håll inne = trailer
+258	Sök film eller serie …
+259	Börja bara skriva – resultaten visas automatiskt.
+260	📌 Bevakningslista
+261	📚 Mina listor
+262	📖 Dagbok
+263	🖼️ Rutnät
+264	📊 Statistik
+265	🎬 Filmer
+266	Film- och seriedata: TMDB · Streamingdata: JustWatch
+267	Upptäck
+268	Sök
+269	Vänner
+270	Profil
+271	Klar
+272	🌍 Land
+273	För streamingutbud och dina tjänster.
+274	Land för streamingutbud
+275	🗣️ Språk
+276	Språk
+277	Automatiskt (efter land)
+278	📺 Mina tjänster
+279	Tryck på dina streamingabonnemang. Sofaclub visar då först vad du kan se utan extra kostnad.
+280	👤 Profil & integritet
+281	🔐 Konto & data
+282	Logga ut
+283	⬇️ Ladda ner mina data
+284	🗑️ Radera konto
+285	ℹ️ Om Sofaclub
+286	Integritet & juridisk information
+287	Den här produkten använder TMDB:s API men stöds eller certifieras inte av TMDB.
+288	Streamingutbud: JustWatch · Trailers: YouTube
+289	‹ Tillbaka
+290	Vad tyckte du?
+291	Halva stjärnor: tryck på vänstra delen av en stjärna
+292	Avbryt
+293	Utan betyg
+294	Eftersom du gav ”{titel}” {sterne}

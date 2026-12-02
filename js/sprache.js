@@ -1,353 +1,93 @@
-// 🗣️ Sofaclub – Sprachen (Deutsch, English, Türkçe)
-// Deutsch ist die Grundsprache: Die deutschen Texte sind gleichzeitig die Schlüssel.
-// Neue Texte im Code mit t('…') einpacken und hier die Übersetzung ergänzen: 'Deutsch': ['English', 'Türkçe'].
+// 🗣️ Sofaclub – Sprachen für ganz Europa
+// Deutsch ist die Grundsprache: Die deutschen Texte im Code sind gleichzeitig die Schlüssel.
+// Übersetzungen liegen in js/sprachen/<code>.js (erzeugt aus tests/../i18n-Tabellen) und werden nur für die gewählte Sprache geladen.
+// Neue Texte im Code mit t('…') einpacken und in jeder Sprachdatei ergänzen (fehlt eine Übersetzung, erscheint Deutsch).
 
-// Sprache: selbst gewählt (Einstellungen) oder automatisch nach Land
-function spracheFuerLand(land) {
-  if (['CH', 'DE', 'AT'].includes(land)) return 'de';
-  if (land === 'TR') return 'tr';
-  return 'en';
-}
+// Sprache → TMDB-Sprachcode (Filmtitel, Beschreibungen, Trailer)
+const SPRACHEN = {
+  de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', nl: 'nl-NL', pl: 'pl-PL',
+  tr: 'tr-TR', sv: 'sv-SE', da: 'da-DK', nb: 'nb-NO', fi: 'fi-FI', is: 'is-IS', cs: 'cs-CZ', sk: 'sk-SK',
+  hu: 'hu-HU', ro: 'ro-RO', bg: 'bg-BG', el: 'el-GR', hr: 'hr-HR', sl: 'sl-SI', sr: 'sr-RS', bs: 'bs-BA',
+  mk: 'mk-MK', sq: 'sq-AL', uk: 'uk-UA', ru: 'ru-RU', et: 'et-EE', lv: 'lv-LV', lt: 'lt-LT',
+};
+// Name jeder Sprache in der Sprache selbst (für die Auswahl)
+const SPRACHNAMEN = {
+  de: 'Deutsch', en: 'English', fr: 'Français', it: 'Italiano', es: 'Español', pt: 'Português', nl: 'Nederlands',
+  pl: 'Polski', tr: 'Türkçe', sv: 'Svenska', da: 'Dansk', nb: 'Norsk', fi: 'Suomi', is: 'Íslenska', cs: 'Čeština',
+  sk: 'Slovenčina', hu: 'Magyar', ro: 'Română', bg: 'Български', el: 'Ελληνικά', hr: 'Hrvatski', sl: 'Slovenščina',
+  sr: 'Српски', bs: 'Bosanski', mk: 'Македонски', sq: 'Shqip', uk: 'Українська', ru: 'Русский', et: 'Eesti',
+  lv: 'Latviešu', lt: 'Lietuvių',
+};
+// Land → Standardsprache (alle europäischen Länder mit Streaming-Daten + USA)
+const LAENDER = {
+  AD: 'es', AL: 'sq', AT: 'de', BA: 'bs', BE: 'nl', BG: 'bg', CH: 'de', CY: 'el', CZ: 'cs', DE: 'de',
+  DK: 'da', EE: 'et', ES: 'es', FI: 'fi', FR: 'fr', GB: 'en', GI: 'en', GR: 'el', HR: 'hr', HU: 'hu',
+  IE: 'en', IS: 'is', IT: 'it', LI: 'de', LT: 'lt', LU: 'fr', LV: 'lv', MC: 'fr', MD: 'ro', ME: 'sr',
+  MK: 'mk', MT: 'en', NL: 'nl', NO: 'nb', PL: 'pl', PT: 'pt', RO: 'ro', RS: 'sr', RU: 'ru', SE: 'sv',
+  SI: 'sl', SK: 'sk', SM: 'it', TR: 'tr', UA: 'uk', VA: 'it', XK: 'sq', US: 'en',
+};
+
+const spracheFuerLand = (land) => LAENDER[land] || 'en';
 function aktuelleSprache() {
-  const gewaehlt = localStorage.getItem('sprache');
-  if (['de', 'en', 'tr'].includes(gewaehlt)) return gewaehlt;
-  return spracheFuerLand(localStorage.getItem('land') || 'CH');
+  let gewaehlt = null;
+  try { gewaehlt = localStorage.getItem('sprache'); } catch (e) { /* privat */ }
+  if (SPRACHEN[gewaehlt]) return gewaehlt;
+  let land = 'CH';
+  try { land = localStorage.getItem('land') || 'CH'; } catch (e) { /* privat */ }
+  return spracheFuerLand(land);
 }
 const SPRACHE = aktuelleSprache();
-const LOCALE = { de: 'de-CH', en: 'en-GB', tr: 'tr-TR' }[SPRACHE];
-const TMDB_SPRACHE = { de: 'de-DE', en: 'en-GB', tr: 'tr-TR' }[SPRACHE];
+const TMDB_SPRACHE = SPRACHEN[SPRACHE];
+const LOCALE = SPRACHE === 'de' ? 'de-CH' : TMDB_SPRACHE;
 const spracheVeraltet = () => aktuelleSprache() !== SPRACHE;   // z.B. Land gewechselt
 document.documentElement.lang = SPRACHE;
 
-const WOERTER = {
-  "📺 Serie": ["📺 Series", "📺 Dizi"],
-  "🎬 Film": ["🎬 Movie", "🎬 Film"],
-  "{n} Folgen": ["{n} episodes", "{n} bölüm"],
-  "ca. {n} Min./Folge": ["approx. {n} min/episode", "bölüm başı yakl. {n} dk."],
-  "Originaltitel:": ["Original title:", "Orijinal adı:"],
-  "Deine Bewertung:": ["Your rating:", "Puanın:"],
-  "Worum geht es?": ["What's it about?", "Konusu ne?"],
-  "Keine deutsche Beschreibung vorhanden.": ["No description available.", "Açıklama mevcut değil."],
-  "🎞️ Trailer": ["🎞️ Trailer", "🎞️ Fragman"],
-  "📺 Wo streamen?": ["📺 Where to stream?", "📺 Nerede izlenir?"],
-  "Aktuell bei keinem Streaming-Dienst in diesem Land.": ["Currently not on any streaming service in this country.", "Şu anda bu ülkede hiçbir yayın hizmetinde yok."],
-  "Alle Angebote ansehen ↗": ["See all offers ↗", "Tüm seçenekleri gör ↗"],
-  "🎵 Soundtrack": ["🎵 Soundtrack", "🎵 Film müziği"],
-  "▶ Soundtrack auf Spotify": ["▶ Soundtrack on Spotify", "▶ Spotify'da film müziği"],
-  "Daten: TMDB · Streaming: JustWatch": ["Data: TMDB · Streaming: JustWatch", "Veriler: TMDB · Yayın: JustWatch"],
-  "{n} Std.": ["{n} h", "{n} sa."],
-  "{n} Min.": ["{n} min", "{n} dk."],
-  "{n} Staffel": ["{n} season", "{n} sezon"],
-  "{n} Staffeln": ["{n} seasons", "{n} sezon"],
-  "Keine Empfehlungen mehr. Wische mehr Titel nach rechts und bewerte sie – dann findet Sofaclub mehr für dich.": ["No more recommendations. Swipe more titles right and rate them – then Sofaclub will find more for you.", "Başka öneri kalmadı. Daha fazla yapımı sağa kaydırıp puanla – Sofaclub sana daha fazlasını bulsun."],
-  "Du hast alles in dieser Kategorie durch! 🎉 Wähl oben eine andere.": ["You've gone through everything in this category! 🎉 Pick another one above.", "Bu kategorideki her şeye baktın! 🎉 Yukarıdan başka birini seç."],
-  "GESEHEN": ["SEEN", "İZLENDİ"],
-  "NICHT FÜR MICH": ["NOT FOR ME", "BANA GÖRE DEĞİL"],
-  "WILL ICH SEHEN": ["WANT TO WATCH", "İZLEMEK İSTİYORUM"],
-  "📌 Will ich sehen": ["📌 Want to watch", "📌 İzlemek istiyorum"],
-  "🙅 Nicht für mich": ["🙅 Not for me", "🙅 Bana göre değil"],
-  "⏭ Später": ["⏭ Later", "⏭ Sonra"],
-  "👁 Gesehen": ["👁 Seen", "👁 İzlendi"],
-  "Wie fandest du „{titel}“?": ["How did you like “{titel}”?", "“{titel}” nasıldı?"],
-  "Nichts zum Rückgängigmachen": ["Nothing to undo", "Geri alınacak bir şey yok"],
-  "↩️ Zurückgenommen:": ["↩️ Undone:", "↩️ Geri alındı:"],
-  "✕ Schliessen": ["✕ Close", "✕ Kapat"],
-  "Kein Trailer gefunden 🤷": ["No trailer found 🤷", "Fragman bulunamadı 🤷"],
-  "Schliessen": ["Close", "Kapat"],
-  "📚 Zu Liste": ["📚 Add to list", "📚 Listeye ekle"],
-  "🎬 Mehr Videos": ["🎬 More videos", "🎬 Diğer videolar"],
-  "📖 Dein Tagebuch": ["📖 Your diary", "📖 Günlüğün"],
-  "Gesehen am": ["Watched on", "İzlenme tarihi"],
-  "Deine Gedanken / Review (optional) …": ["Your thoughts / review (optional) …", "Düşüncelerin / yorumun (isteğe bağlı) …"],
-  "Enthält Spoiler (wird für andere verschwommen)": ["Contains spoilers (blurred for others)", "Spoiler içerir (başkaları için bulanık)"],
-  "Speichern": ["Save", "Kaydet"],
-  "📖 Tagebuch gespeichert": ["📖 Diary saved", "📖 Günlük kaydedildi"],
-  "🔒 Nur du siehst das.": ["🔒 Only you can see this.", "🔒 Bunu sadece sen görürsün."],
-  "🌍 Deine Follower sehen Bewertung und Review.": ["🌍 Your followers see your rating and review.", "🌍 Takipçilerin puanını ve yorumunu görür."],
-  "📺 Dein Fortschritt": ["📺 Your progress", "📺 İlerlemen"],
-  "Staffel {n}": ["Season {n}", "Sezon {n}"],
-  "✓ Bis Staffel {n} gesehen": ["✓ Watched up to season {n}", "✓ {n}. sezona kadar izlendi"],
-  "Fortschritt zurückgesetzt": ["Progress reset", "İlerleme sıfırlandı"],
-  "Tippe auf die letzte Staffel, die du fertig geschaut hast.": ["Tap the last season you finished.", "Bitirdiğin son sezona dokun."],
-  "📅 Nächste Folge: {datum}": ["📅 Next episode: {datum}", "📅 Sonraki bölüm: {datum}"],
-  "⬇️ Deine Daten wurden heruntergeladen": ["⬇️ Your data has been downloaded", "⬇️ Verilerin indirildi"],
-  "Konto wirklich löschen?\n\nAlle deine Bewertungen, Listen und Einstellungen werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.": ["Really delete your account?\n\nAll your ratings, lists and settings will be permanently deleted. This cannot be undone.", "Hesabın gerçekten silinsin mi?\n\nTüm puanların, listelerin ve ayarların kalıcı olarak silinecek. Bu işlem geri alınamaz."],
-  "Zur Sicherheit: Tippe {wort} ein": ["To be safe, type {wort}", "Güvenlik için {wort} yaz"],
-  "LÖSCHEN": ["DELETE", "SIL"],
-  "Abgebrochen": ["Cancelled", "İptal edildi"],
-  "Dein Konto und alle Daten wurden gelöscht.": ["Your account and all data have been deleted.", "Hesabın ve tüm verilerin silindi."],
-  "🎉 Gemeinsam wischen": ["🎉 Swipe together", "🎉 Birlikte kaydır"],
-  "Filmabend? Alle wischen dieselben Karten – sobald alle 👍 sagen, habt ihr einen Match!": ["Movie night? Everyone swipes the same cards – once everyone says 👍, you have a match!", "Film gecesi mi? Herkes aynı kartları kaydırır – herkes 👍 deyince eşleşme olur!"],
-  "Runde starten": ["Start a round", "Tur başlat"],
-  "Mit Code beitreten": ["Join with code", "Kodla katıl"],
-  "Wähle einen Benutzernamen, damit Freunde dich finden können.": ["Choose a username so friends can find you.", "Arkadaşlarının seni bulabilmesi için bir kullanıcı adı seç."],
-  "＋ Benutzername wählen": ["＋ Choose username", "＋ Kullanıcı adı seç"],
-  "🔍 Freunde finden": ["🔍 Find friends", "🔍 Arkadaş bul"],
-  "Benutzername suchen …": ["Search username …", "Kullanıcı adı ara …"],
-  "Niemand gefunden.": ["Nobody found.", "Kimse bulunamadı."],
-  "⏳ Lade Neuigkeiten …": ["⏳ Loading news …", "⏳ Haberler yükleniyor …"],
-  "👥 Du folgst ({n})": ["👥 Following ({n})", "👥 Takip ettiklerin ({n})"],
-  "Noch niemandem. Suche oben nach dem Benutzernamen deiner Freunde.": ["Nobody yet. Search for your friends' usernames above.", "Henüz kimse yok. Yukarıda arkadaşlarının kullanıcı adını ara."],
-  "📰 Neuigkeiten": ["📰 News", "📰 Haberler"],
-  "Noch keine Aktivität.": ["No activity yet.", "Henüz etkinlik yok."],
-  "hat": ["rated", ""],
-  "bewertet:": [":", "puan verdi:"],
-  "⏳ Lade Profil …": ["⏳ Loading profile …", "⏳ Profil yükleniyor …"],
-  "Profil nicht gefunden": ["Profile not found", "Profil bulunamadı"],
-  "✓ Du folgst": ["✓ Following", "✓ Takip ediliyor"],
-  "＋ Folgen": ["＋ Follow", "＋ Takip et"],
-  "🔒 Dieses Profil ist privat.": ["🔒 This profile is private.", "🔒 Bu profil gizli."],
-  "{n} % Match": ["{n}% match", "%{n} uyum"],
-  "Geschmacks-Übereinstimmung bei {n} gemeinsam bewerteten Titeln": ["Taste match based on {n} titles you both rated", "İkinizin de puanladığı {n} yapıma göre zevk uyumu"],
-  "Geschmacks-Match": ["Taste match", "Zevk uyumu"],
-  "Bewertet mindestens 3 gleiche Titel, dann seht ihr, wie gut euer Geschmack passt (bisher {n}).": ["Rate at least 3 of the same titles to see how well your tastes match (so far {n}).", "Zevklerinizin ne kadar uyduğunu görmek için en az 3 ortak yapımı puanlayın (şu ana kadar {n})."],
-  "💡 Tipps von @{name}": ["💡 Tips from @{name}", "💡 @{name} öneriyor"],
-  "📚 Listen": ["📚 Lists", "📚 Listeler"],
-  "📖 Zuletzt gesehen": ["📖 Recently watched", "📖 Son izlenenler"],
-  "Code der Runde (6 Zeichen):": ["Round code (6 characters):", "Tur kodu (6 karakter):"],
-  "Code nicht gefunden": ["Code not found", "Kod bulunamadı"],
-  "Teile diesen Code mit deinen Freunden:": ["Share this code with your friends:", "Bu kodu arkadaşlarınla paylaş:"],
-  "📤 Code teilen": ["📤 Share code", "📤 Kodu paylaş"],
-  "🎬 Gemeinsam Film aussuchen in Sofaclub! Code: {code}": ["🎬 Let's pick a movie together on Sofaclub! Code: {code}", "🎬 Sofaclub'da birlikte film seçelim! Kod: {code}"],
-  "📋 Kopiert": ["📋 Copied", "📋 Kopyalandı"],
-  "👥 {n} dabei:": ["👥 {n} joined:", "👥 {n} kişi katıldı:"],
-  "du": ["you", "sen"],
-  "Gast": ["guest", "misafir"],
-  "warte auf Freunde …": ["waiting for friends …", "arkadaşlar bekleniyor …"],
-  "🎉 MATCH! Alle wollen:": ["🎉 MATCH! Everyone wants:", "🎉 EŞLEŞME! Herkes istiyor:"],
-  "🎉 Match:": ["🎉 Match:", "🎉 Eşleşme:"],
-  "Bitte E-Mail und ein Passwort mit mind. 8 Zeichen eingeben.": ["Please enter your email and a password with at least 8 characters.", "Lütfen e-posta adresini ve en az 8 karakterli bir şifre gir."],
-  "⏳ Melde an …": ["⏳ Signing in …", "⏳ Giriş yapılıyor …"],
-  "Bitte bestätige zuerst deine E-Mail (Link im Posteingang, evtl. Spam).": ["Please confirm your email first (link in your inbox, maybe spam).", "Lütfen önce e-postanı onayla (gelen kutusundaki bağlantı, belki spam)."],
-  "Anmelden fehlgeschlagen: E-Mail oder Passwort falsch.": ["Sign-in failed: wrong email or password.", "Giriş başarısız: e-posta veya şifre yanlış."],
-  "⏳ Erstelle Konto …": ["⏳ Creating account …", "⏳ Hesap oluşturuluyor …"],
-  "📧 Fast geschafft! Öffne den Bestätigungs-Link in deiner E-Mail (evtl. im Spam). Danach hier anmelden.": ["📧 Almost done! Open the confirmation link in your email (maybe in spam). Then sign in here.", "📧 Neredeyse bitti! E-postandaki onay bağlantısını aç (belki spam klasöründe). Sonra buradan giriş yap."],
-  "Gib oben zuerst deine E-Mail ein.": ["Enter your email above first.", "Önce yukarıya e-postanı gir."],
-  "📧 Falls ein Konto existiert, kommt gleich eine E-Mail zum Zurücksetzen.": ["📧 If an account exists, a reset email is on its way.", "📧 Bir hesap varsa, birazdan sıfırlama e-postası gelecek."],
-  "Mindestens 8 Zeichen.": ["At least 8 characters.", "En az 8 karakter."],
-  "✅ Passwort geändert": ["✅ Password changed", "✅ Şifre değiştirildi"],
-  "Wirklich abmelden?": ["Really sign out?", "Gerçekten çıkış yapılsın mı?"],
-  "Angemeldet als {email}": ["Signed in as {email}", "{email} olarak giriş yapıldı"],
-  "⏳ Lade Anbieter …": ["⏳ Loading services …", "⏳ Hizmetler yükleniyor …"],
-  "✅ {n} Dienst(e) gespeichert": ["✅ {n} service(s) saved", "✅ {n} hizmet kaydedildi"],
-  "✅ Gespeichert": ["✅ Saved", "✅ Kaydedildi"],
-  "❌ Nicht gespeichert:": ["❌ Not saved:", "❌ Kaydedilmedi:"],
-  "👋 Wähle deine Abos": ["👋 Choose your subscriptions", "👋 Aboneliklerini seç"],
-  "Filme aus der alten Version übernehmen?": ["Import movies from the old version?", "Eski sürümdeki filmler aktarılsın mı?"],
-  "Gib dein ALTES App-Passwort ein (oder „Abbrechen“).": ["Enter your OLD app password (or “Cancel”).", "ESKİ uygulama şifreni gir (veya “İptal”)."],
-  "⏳ Übertrage deine Filme aus der alten Version …": ["⏳ Transferring your movies from the old version …", "⏳ Eski sürümdeki filmlerin aktarılıyor …"],
-  "Alte Daten:": ["Old data:", "Eski veriler:"],
-  "App neu öffnen und nochmals versuchen": ["Reopen the app and try again", "Uygulamayı yeniden açıp tekrar dene"],
-  "✅ {g} gesehene Titel und {m} auf der Merkliste übernommen": ["✅ Imported {g} watched titles and {m} on the watchlist", "✅ {g} izlenen yapım ve izleme listesindeki {m} yapım aktarıldı"],
-  "Listen": ["Lists", "Listeler"],
-  "⏳ Suche …": ["⏳ Searching …", "⏳ Aranıyor …"],
-  "Nichts gefunden 🤷": ["Nothing found 🤷", "Hiçbir şey bulunamadı 🤷"],
-  "Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.": ["Nothing saved yet. Swipe a card up in the 🃏 Discover tab or tap “📌 Save”.", "Henüz bir şey kaydedilmedi. 🃏 Keşfet sekmesinde bir kartı yukarı kaydır veya “📌 Kaydet”e dokun."],
-  "Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.": ["Already watched? Just rate it with ⭐ – it then moves to “Seen”.", "Zaten izledin mi? ⭐ ile puanla – yapım “İzlendi”ye taşınır."],
-  "▶ Jetzt in deinen Abos ({n})": ["▶ Now on your subscriptions ({n})", "▶ Şimdi aboneliklerinde ({n})"],
-  "Weitere": ["More", "Diğerleri"],
-  "Hier ist noch nichts. Am schnellsten geht es im 🃏 Entdecken-Tab: einfach wischen!": ["Nothing here yet. The fastest way is the 🃏 Discover tab: just swipe!", "Burada henüz bir şey yok. En hızlısı 🃏 Keşfet sekmesi: kaydırmaya başla!"],
-  "{sterne} für „{titel}“ gespeichert": ["{sterne} saved for “{titel}”", "“{titel}” için {sterne} kaydedildi"],
-  "„{titel}“ aus deiner Liste entfernen?": ["Remove “{titel}” from your list?", "“{titel}” listenden kaldırılsın mı?"],
-  "📌 Gemerkt:": ["📌 Saved:", "📌 Kaydedildi:"],
-  "Von der Merkliste entfernt": ["Removed from watchlist", "İzleme listesinden kaldırıldı"],
-  "📌 Gemerkt ✓": ["📌 Saved ✓", "📌 Kaydedildi ✓"],
-  "📌 Merken": ["📌 Save", "📌 Kaydet"],
-  "▶ Im Abo:": ["▶ Included in:", "▶ Abonelikte:"],
-  "✕ Entfernen": ["✕ Remove", "✕ Kaldır"],
-  "🎭 Besetzung & Regie": ["🎭 Cast & director", "🎭 Oyuncular ve yönetmen"],
-  "als sich selbst": ["as themselves", "kendisi"],
-  "🍿 Ähnliche Titel": ["🍿 Similar titles", "🍿 Benzer yapımlar"],
-  "mit {n}": ["at {n}", "{n} yaşında"],
-  "Du hast {a} von {b} Titeln gesehen": ["You've seen {a} of {b} titles", "{b} yapımdan {a} tanesini izledin"],
-  "Deine Ø-Bewertung: {n} ★": ["Your avg. rating: {n} ★", "Ortalama puanın: {n} ★"],
-  "⭐ Bekannt für": ["⭐ Known for", "⭐ Bilinen yapımları"],
-  "🎬 Alle Titel ({n})": ["🎬 All titles ({n})", "🎬 Tüm yapımlar ({n})"],
-  "Noch keinen gesehen.": ["None watched yet.", "Henüz hiçbirini izlemedin."],
-  "Du kennst alle! 🏆": ["You've seen them all! 🏆", "Hepsini izledin! 🏆"],
-  "Daten: TMDB": ["Data: TMDB", "Veriler: TMDB"],
-  "＋ Neue Liste": ["＋ New list", "＋ Yeni liste"],
-  "⏳ Lade Listen …": ["⏳ Loading lists …", "⏳ Listeler yükleniyor …"],
-  "Noch keine Listen. Erstelle z.B. „Beste Horrorfilme“ oder „Mit Freunden schauen“.": ["No lists yet. Create e.g. “Best horror movies” or “Watch with friends”.", "Henüz liste yok. Örneğin “En iyi korku filmleri” veya “Arkadaşlarla izle” oluştur."],
-  "{n} Titel": ["{n} titles", "{n} yapım"],
-  "🌍 öffentlich": ["🌍 public", "🌍 herkese açık"],
-  "🔒 privat": ["🔒 private", "🔒 gizli"],
-  "Name der neuen Liste:": ["Name of the new list:", "Yeni listenin adı:"],
-  "📚 Liste „{name}“ erstellt": ["📚 List “{name}” created", "📚 “{name}” listesi oluşturuldu"],
-  "⏳ Lade Liste …": ["⏳ Loading list …", "⏳ Liste yükleniyor …"],
-  "Liste nicht gefunden": ["List not found", "Liste bulunamadı"],
-  "von @{name}": ["by @{name}", "@{name} tarafından"],
-  "🌍 Öffentlich": ["🌍 Public", "🌍 Herkese açık"],
-  "🔒 Privat": ["🔒 Private", "🔒 Gizli"],
-  "✏️ Umbenennen": ["✏️ Rename", "✏️ Yeniden adlandır"],
-  "Neuer Name:": ["New name:", "Yeni ad:"],
-  "Liste „{name}“ löschen?": ["Delete list “{name}”?", "“{name}” listesi silinsin mi?"],
-  "Liste gelöscht": ["List deleted", "Liste silindi"],
-  "Titel hinzufügen: auf der Detailseite eines Films auf „📚 Zu Liste“ tippen.": ["To add titles: tap “📚 Add to list” on a movie's detail page.", "Yapım eklemek için: bir filmin detay sayfasında “📚 Listeye ekle”ye dokun."],
-  "📚 Zu Liste hinzufügen": ["📚 Add to list", "📚 Listeye ekle"],
-  "Aus „{name}“ entfernt": ["Removed from “{name}”", "“{name}” listesinden kaldırıldı"],
-  "📚 Zu „{name}“ hinzugefügt": ["📚 Added to “{name}”", "📚 “{name}” listesine eklendi"],
-  "Noch nichts gesehen – wische im 🃏 Entdecken-Tab!": ["Nothing watched yet – swipe in the 🃏 Discover tab!", "Henüz bir şey izlenmedi – 🃏 Keşfet sekmesinde kaydır!"],
-  "Bewerte ein paar Titel, dann siehst du hier deine Statistik.": ["Rate a few titles to see your stats here.", "Birkaç yapımı puanla, istatistiklerin burada görünsün."],
-  "⏳ Berechne Laufzeiten & Genres …": ["⏳ Calculating runtimes & genres …", "⏳ Süreler ve türler hesaplanıyor …"],
-  "Titel gesehen": ["titles watched", "yapım izlendi"],
-  "{n} h": ["{n} h", "{n} sa."],
-  "geschaut (Serien geschätzt)": ["watched (series estimated)", "izlendi (diziler tahmini)"],
-  "Ø deine Bewertung": ["your avg. rating", "ortalama puanın"],
-  "Titel in {jahr}": ["titles in {jahr}", "{jahr} yılında yapım"],
-  "🎭 Lieblingsgenres": ["🎭 Favourite genres", "🎭 Favori türler"],
-  "⭐ Deine Bewertungen": ["⭐ Your ratings", "⭐ Puanların"],
-  "🏆 Deine 5-Sterne-Titel": ["🏆 Your 5-star titles", "🏆 5 yıldızlı yapımların"],
-  "📤 Jahresrückblick {jahr} teilen": ["📤 Share your {jahr} year in review", "📤 {jahr} yıl özetini paylaş"],
-  "🎬 Mein Sofaclub-Jahr {jahr}: {n} Titel, {h} Stunden insgesamt": ["🎬 My Sofaclub year {jahr}: {n} titles, {h} hours in total", "🎬 Sofaclub'da {jahr} yılım: {n} yapım, toplam {h} saat"],
-  "Lieblingsgenre: {g}": ["favourite genre: {g}", "favori tür: {g}"],
-  "Top-Titel: {liste}": ["Top titles: {liste}", "En iyiler: {liste}"],
-  "📋 Text kopiert": ["📋 Text copied", "📋 Metin kopyalandı"],
-  "Noch keine Serien. Bewerte oder merke dir Serien, dann siehst du hier deinen Fortschritt und neue Staffeln.": ["No series yet. Rate or save series to see your progress and new seasons here.", "Henüz dizi yok. Dizileri puanla veya kaydet, ilerlemen ve yeni sezonlar burada görünsün."],
-  "⏳ Prüfe neue Staffeln …": ["⏳ Checking for new seasons …", "⏳ Yeni sezonlar kontrol ediliyor …"],
-  "🆕 Neue Staffel!": ["🆕 New season!", "🆕 Yeni sezon!"],
-  "Staffel {a} von {b} gesehen": ["Watched season {a} of {b}", "{b} sezondan {a}. sezon izlendi"],
-  "✔ Serie abgeschlossen": ["✔ Series ended", "✔ Dizi tamamlandı"],
-  "Staffeln": ["Seasons", "Sezonlar"],
-  "🆕 Neue Staffeln für dich": ["🆕 New seasons for you", "🆕 Senin için yeni sezonlar"],
-  "📺 Alle deine Serien": ["📺 All your series", "📺 Tüm dizilerin"],
-  "Wähle deinen Benutzernamen (3–20 Zeichen: a–z, 0–9, _):": ["Choose your username (3–20 characters: a–z, 0–9, _):", "Kullanıcı adını seç (3–20 karakter: a–z, 0–9, _):"],
-  "Nur a–z, 0–9 und _ erlaubt, 3 bis 20 Zeichen.": ["Only a–z, 0–9 and _ allowed, 3 to 20 characters.", "Sadece a–z, 0–9 ve _ kullanılabilir, 3 ile 20 karakter."],
-  "„{name}“ ist leider schon vergeben.": ["Sorry, “{name}” is already taken.", "Maalesef “{name}” zaten alınmış."],
-  "👋 Hallo @{name}!": ["👋 Hi @{name}!", "👋 Merhaba @{name}!"],
-  "Ohne Benutzernamen ist alles privat. Mit Benutzernamen können Freunde dich finden.": ["Without a username everything is private. With a username, friends can find you.", "Kullanıcı adı olmadan her şey gizlidir. Kullanıcı adıyla arkadaşların seni bulabilir."],
-  "Benutzername: @{name}": ["Username: @{name}", "Kullanıcı adı: @{name}"],
-  "✏️ Ändern": ["✏️ Change", "✏️ Değiştir"],
-  "🔒 Privates Profil": ["🔒 Private profile", "🔒 Gizli profil"],
-  "Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": ["When on: nobody but you can see your ratings and lists.", "Açıkken: puanlarını ve listelerini senden başka kimse göremez."],
-  "🔒 Profil ist jetzt privat": ["🔒 Profile is now private", "🔒 Profil artık gizli"],
-  "🌍 Profil ist jetzt öffentlich": ["🌍 Profile is now public", "🌍 Profil artık herkese açık"],
-  "🍿 Was hast du schon gesehen?": ["🍿 What have you already watched?", "🍿 Neleri izledin?"],
-  "Tippe auf Titel, die du kennst, und gib Sterne. Ab {n} Bewertungen weiss Sofaclub, was dir gefällt.": ["Tap titles you know and give stars. After {n} ratings Sofaclub knows what you like.", "Bildiğin yapımlara dokun ve yıldız ver. {n} puandan sonra Sofaclub neyi sevdiğini bilir."],
-  "{a} von {b}": ["{a} of {b}", "{a} / {b}"],
-  "Überspringen": ["Skip", "Atla"],
-  "Weiter zu deinen Empfehlungen ›": ["On to your recommendations ›", "Önerilerine geç ›"],
-  "✨ Deine persönlichen Empfehlungen sind bereit": ["✨ Your personal recommendations are ready", "✨ Kişisel önerilerin hazır"],
-  "Im Abo": ["Subscription", "Abonelik"],
-  "Leihen": ["Rent", "Kirala"],
-  "Kaufen": ["Buy", "Satın al"],
-  "Regie": ["Director", "Yönetmen"],
-  "Idee": ["Creator", "Yaratıcı"],
-  "Drehbuch": ["Writer", "Senarist"],
-  "Schauspiel": ["Acting", "Oyuncu"],
-  "Alle": ["All", "Tümü"],
-  "✓ Gesehen": ["✓ Seen", "✓ İzlendi"],
-  "Noch nicht gesehen": ["Not seen yet", "Henüz izlenmedi"],
-  "gesehen": ["watched", "izlendi"],
-  "Follower": ["followers", "takipçi"],
-  "Filme": ["movies", "film"],
-  "Serien": ["series", "dizi"],
-  "Merkliste": ["watchlist", "izleme listesi"],
-  "Einstellungen": ["Settings", "Ayarlar"],
-  "Willkommen 🍿": ["Welcome 🍿", "Hoş geldin 🍿"],
-  "Logge Filme & Serien, entdecke Neues und finde heraus, wo es läuft.": ["Log movies & series, discover new ones and find out where they're streaming.", "Film ve dizileri kaydet, yenilerini keşfet ve nerede yayında olduklarını öğren."],
-  "E-Mail": ["Email", "E-posta"],
-  "Passwort (mind. 8 Zeichen)": ["Password (min. 8 characters)", "Şifre (en az 8 karakter)"],
-  "Anmelden": ["Sign in", "Giriş yap"],
-  "Neues Konto erstellen": ["Create new account", "Yeni hesap oluştur"],
-  "Passwort vergessen?": ["Forgot password?", "Şifreni mi unuttun?"],
-  "Neues Passwort": ["New password", "Yeni şifre"],
-  "Neues Passwort (mind. 8 Zeichen)": ["New password (min. 8 characters)", "Yeni şifre (en az 8 karakter)"],
-  "✨ Für dich": ["✨ For you", "✨ Senin için"],
-  "🔥 Beliebt": ["🔥 Popular", "🔥 Popüler"],
-  "🏆 Klassiker": ["🏆 Classics", "🏆 Klasikler"],
-  "📺 Serien": ["📺 Series", "📺 Diziler"],
-  "🏆 Top-Serien": ["🏆 Top series", "🏆 En iyi diziler"],
-  "💥 Action": ["💥 Action", "💥 Aksiyon"],
-  "😂 Komödie": ["😂 Comedy", "😂 Komedi"],
-  "🎭 Drama": ["🎭 Drama", "🎭 Dram"],
-  "🚀 Sci-Fi": ["🚀 Sci-fi", "🚀 Bilim kurgu"],
-  "🔪 Thriller": ["🔪 Thriller", "🔪 Gerilim"],
-  "🕵️ Krimi": ["🕵️ Crime", "🕵️ Suç"],
-  "👻 Horror": ["👻 Horror", "👻 Korku"],
-  "🧸 Animation": ["🧸 Animation", "🧸 Animasyon"],
-  "💕 Romantik": ["💕 Romance", "💕 Romantik"],
-  "🌍 Doku": ["🌍 Documentary", "🌍 Belgesel"],
-  "📺 Nur meine Dienste": ["📺 Only my services", "📺 Sadece hizmetlerim"],
-  "Rückgängig": ["Undo", "Geri al"],
-  "Nicht für mich": ["Not for me", "Bana göre değil"],
-  "Will ich sehen": ["Want to watch", "İzlemek istiyorum"],
-  "Gesehen": ["Seen", "İzlendi"],
-  "Später entscheiden ›": ["Decide later ›", "Sonra karar ver ›"],
-  "nicht für mich ·": ["not for me ·", "bana göre değil ·"],
-  "will ich sehen ·": ["want to watch ·", "izlemek istiyorum ·"],
-  "gesehen & bewerten": ["seen & rate", "izlendi ve puanla"],
-  "Antippen = Details · gedrückt halten = Trailer": ["Tap = details · press and hold = trailer", "Dokun = detaylar · basılı tut = fragman"],
-  "Film oder Serie suchen …": ["Search movie or series …", "Film veya dizi ara …"],
-  "Einfach lostippen – Ergebnisse erscheinen automatisch.": ["Just start typing – results appear automatically.", "Yazmaya başla – sonuçlar otomatik görünür."],
-  "📌 Merkliste": ["📌 Watchlist", "📌 İzleme listesi"],
-  "📚 Meine Listen": ["📚 My lists", "📚 Listelerim"],
-  "📖 Tagebuch": ["📖 Diary", "📖 Günlük"],
-  "🖼️ Raster": ["🖼️ Grid", "🖼️ Izgara"],
-  "📊 Statistik": ["📊 Stats", "📊 İstatistik"],
-  "🎬 Filme": ["🎬 Movies", "🎬 Filmler"],
-  "Film- und Seriendaten: TMDB · Streaming-Daten: JustWatch": ["Movie and series data: TMDB · Streaming data: JustWatch", "Film ve dizi verileri: TMDB · Yayın verileri: JustWatch"],
-  "Entdecken": ["Discover", "Keşfet"],
-  "Suche": ["Search", "Ara"],
-  "Freunde": ["Friends", "Arkadaşlar"],
-  "Profil": ["Profile", "Profil"],
-  "Fertig": ["Done", "Bitti"],
-  "🌍 Land": ["🌍 Country", "🌍 Ülke"],
-  "Für Streaming-Angebote und deine Dienste.": ["For streaming offers and your services.", "Yayın seçenekleri ve hizmetlerin için."],
-  "Land für Streaming-Angebote": ["Country for streaming offers", "Yayın seçenekleri için ülke"],
-  "🇨🇭 Schweiz": ["🇨🇭 Switzerland", "🇨🇭 İsviçre"],
-  "🇩🇪 Deutschland": ["🇩🇪 Germany", "🇩🇪 Almanya"],
-  "🇦🇹 Österreich": ["🇦🇹 Austria", "🇦🇹 Avusturya"],
-  "🇮🇹 Italien": ["🇮🇹 Italy", "🇮🇹 İtalya"],
-  "🇫🇷 Frankreich": ["🇫🇷 France", "🇫🇷 Fransa"],
-  "🇬🇧 Grossbritannien": ["🇬🇧 United Kingdom", "🇬🇧 Birleşik Krallık"],
-  "🇺🇸 USA": ["🇺🇸 USA", "🇺🇸 ABD"],
-  "🇹🇷 Türkei": ["🇹🇷 Turkey", "🇹🇷 Türkiye"],
-  "🗣️ Sprache": ["🗣️ Language", "🗣️ Dil"],
-  "Sprache": ["Language", "Dil"],
-  "Automatisch (nach Land)": ["Automatic (by country)", "Otomatik (ülkeye göre)"],
-  "📺 Meine Dienste": ["📺 My services", "📺 Hizmetlerim"],
-  "Tippe deine Streaming-Abos an. Sofaclub zeigt dir dann zuerst, was du ohne Zusatzkosten schauen kannst.": ["Tap your streaming subscriptions. Sofaclub will then show you first what you can watch at no extra cost.", "Yayın aboneliklerine dokun. Sofaclub sana önce ek ücret ödemeden izleyebileceklerini gösterir."],
-  "👤 Profil & Privatsphäre": ["👤 Profile & privacy", "👤 Profil ve gizlilik"],
-  "🔐 Konto & Daten": ["🔐 Account & data", "🔐 Hesap ve veriler"],
-  "Abmelden": ["Sign out", "Çıkış yap"],
-  "⬇️ Meine Daten herunterladen": ["⬇️ Download my data", "⬇️ Verilerimi indir"],
-  "🗑️ Konto löschen": ["🗑️ Delete account", "🗑️ Hesabı sil"],
-  "ℹ️ Über Sofaclub": ["ℹ️ About Sofaclub", "ℹ️ Sofaclub hakkında"],
-  "Datenschutz & Impressum": ["Privacy & legal notice", "Gizlilik ve künye"],
-  "Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.": ["This product uses the TMDB API but is not endorsed or certified by TMDB.", "Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır."],
-  "Streaming-Angebote: JustWatch · Trailer: YouTube": ["Streaming offers: JustWatch · Trailers: YouTube", "Yayın seçenekleri: JustWatch · Fragmanlar: YouTube"],
-  "‹ Zurück": ["‹ Back", "‹ Geri"],
-  "Wie fandest du ihn?": ["How did you like it?", "Nasıldı?"],
-  "Halbe Sterne: links auf den Stern tippen": ["Half stars: tap the left side of a star", "Yarım yıldız: yıldızın soluna dokun"],
-  "Abbrechen": ["Cancel", "İptal"],
-  "Ohne Bewertung": ["Without rating", "Puansız"]
-};
+let WOERTER = {};
+function spracheGeladen(woerter) {
+  WOERTER = woerter;
+  seiteUebersetzen(document.body);
+}
+// Nur die gewählte Sprache laden (blockierend, damit alle Texte von Anfang an stimmen)
+if (SPRACHE !== 'de') document.write('<script src="js/sprachen/' + SPRACHE + '.js"><\/script>');
 
 // Text übersetzen und {platzhalter} füllen: t('Hallo @{name}!', { name: 'mia' })
 function t(text, werte) {
-  const eintrag = WOERTER[text];
-  let s = SPRACHE !== 'de' && eintrag ? eintrag[SPRACHE === 'en' ? 0 : 1] : text;
+  let s = (SPRACHE !== 'de' && WOERTER[text] !== undefined) ? WOERTER[text] : text;
   if (werte) s = s.replace(/\{(\w+)\}/g, (ganz, name) => (name in werte ? String(werte[name]) : ganz));
   return s;
 }
 
 // Feste Texte in index.html übersetzen (Textknoten + placeholder/aria-label/title)
 function seiteUebersetzen(wurzel) {
-  if (SPRACHE === 'de') return;
   const gang = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT);
   const knoten = [];
   while (gang.nextNode()) knoten.push(gang.currentNode);
   knoten.forEach((k) => {
     if (k.parentNode && /^(SCRIPT|STYLE)$/.test(k.parentNode.nodeName)) return;
     const roh = k.nodeValue; const text = roh.trim();
-    if (text && WOERTER[text]) k.nodeValue = roh.replace(text, t(text));
+    if (text && WOERTER[text] !== undefined) k.nodeValue = roh.replace(text, WOERTER[text]);
   });
   wurzel.querySelectorAll('[placeholder], [aria-label], [title]').forEach((el) => {
     ['placeholder', 'aria-label', 'title'].forEach((a) => {
       const wert = el.getAttribute(a);
-      if (wert && WOERTER[wert]) el.setAttribute(a, t(wert));
+      if (wert && WOERTER[wert] !== undefined) el.setAttribute(a, WOERTER[wert]);
     });
   });
 }
-seiteUebersetzen(document.body);
+
+// Auswahllisten für Land und Sprache (Namen automatisch in der eigenen Sprache)
+function namenVon(typ, code, sprache) {
+  try { return new Intl.DisplayNames([sprache], { type: typ }).of(code); } catch (e) { return code; }
+}
+const flagge = (land) => String.fromCodePoint(...[...land].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65));
+(function auswahlFuellen() {
+  const land = document.getElementById('land');
+  Object.keys(LAENDER)
+    .map((code) => [code, namenVon('region', code, LOCALE)])
+    .sort((a, b) => a[1].localeCompare(b[1], LOCALE))
+    .forEach(([code, name]) => land.append(new Option(flagge(code) + ' ' + name, code)));
+  const sprache = document.getElementById('sprache');
+  Object.entries(SPRACHNAMEN)
+    .sort((a, b) => a[1].localeCompare(b[1]))
+    .forEach(([code, name]) => sprache.append(new Option(name, code)));
+})();

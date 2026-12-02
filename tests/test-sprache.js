@@ -39,6 +39,27 @@ const { chromium, seite, pruefe, fertig, text } = require('./hilfe');
     await p.tap('[data-tab="Entdecken"]');
     await p.waitForSelector('.swipeKarte:not(.dahinter):not(.skelett) .kartenTitel', { timeout: 30000 });
     pruefe((await text(p, '.swipeKarte:not(.dahinter) .kartenInfo')).length > 20, 'Entdecken-Karten laden in der Türkei');
+
+    // Alle Sprachen: Seite lädt übersetzt, ohne Fehler
+    const sprachen = await p.evaluate(() => Object.keys(SPRACHEN));
+    const kaputt = [];
+    for (const code of sprachen) {
+      await p.evaluate((c) => localStorage.setItem('sprache', c), code);
+      await p.reload(); await p.waitForSelector('[data-tab="Entdecken"]'); await p.waitForTimeout(300);
+      const [lang, tab, erwartet] = await p.evaluate(() => [document.documentElement.lang,
+        document.querySelector('[data-tab="Entdecken"]').textContent.trim(), t('Entdecken')]);
+      if (lang !== code || tab !== erwartet || (code !== 'de' && tab === 'Entdecken')) kaputt.push(code + ':' + tab);
+    }
+    pruefe(kaputt.length === 0 && sprachen.length >= 31, 'Alle ' + sprachen.length + ' Sprachen laden übersetzt', kaputt);
+
+    // Alle Länder: Streaming-Anbieter kommen vom Server
+    const laender = await p.evaluate(() => Object.keys(LAENDER));
+    const ohne = [];
+    for (const land of laender) {
+      const n = await p.evaluate(async (l) => { try { return (await server({ aktion: 'anbieter', land: l })).anbieter.length; } catch (e) { return -1; } }, land);
+      if (n <= 0) ohne.push(land + ':' + n);
+    }
+    pruefe(ohne.length === 0, 'Streaming-Anbieter für alle ' + laender.length + ' Länder', ohne);
     pruefe(p.fehler.length === 0, 'Keine JS-Fehler', p.fehler);
   } catch (e) { pruefe(false, 'Test abgebrochen: ' + e.message.split('\n')[0]); if (process.env.BILD) await b.contexts()[0].pages()[0].screenshot({ path: process.env.BILD }); }
   await b.close();

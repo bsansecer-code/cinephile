@@ -1,0 +1,295 @@
+0	📺 Serie	📺 Series
+1	🎬 Film	🎬 Movie
+2	{n} Folgen	{n} episodes
+3	ca. {n} Min./Folge	approx. {n} min/episode
+4	Originaltitel:	Original title:
+5	Deine Bewertung:	Your rating:
+6	Worum geht es?	What's it about?
+7	Keine deutsche Beschreibung vorhanden.	No description available.
+8	🎞️ Trailer	🎞️ Trailer
+9	📺 Wo streamen?	📺 Where to stream?
+10	Aktuell bei keinem Streaming-Dienst in diesem Land.	Currently not on any streaming service in this country.
+11	Alle Angebote ansehen ↗	See all offers ↗
+12	🎵 Soundtrack	🎵 Soundtrack
+13	▶ Soundtrack auf Spotify	▶ Soundtrack on Spotify
+14	Daten: TMDB · Streaming: JustWatch	Data: TMDB · Streaming: JustWatch
+15	{n} Std.	{n} h
+16	{n} Min.	{n} min
+17	{n} Staffel	{n} season
+18	{n} Staffeln	{n} seasons
+19	Keine Empfehlungen mehr. Wische mehr Titel nach rechts und bewerte sie – dann findet Sofaclub mehr für dich.	No more recommendations. Swipe more titles right and rate them – then Sofaclub will find more for you.
+20	Du hast alles in dieser Kategorie durch! 🎉 Wähl oben eine andere.	You've gone through everything in this category! 🎉 Pick another one above.
+21	GESEHEN	SEEN
+22	NICHT FÜR MICH	NOT FOR ME
+23	WILL ICH SEHEN	WANT TO WATCH
+24	📌 Will ich sehen	📌 Want to watch
+25	🙅 Nicht für mich	🙅 Not for me
+26	⏭ Später	⏭ Later
+27	👁 Gesehen	👁 Seen
+28	Wie fandest du „{titel}“?	How did you like “{titel}”?
+29	Nichts zum Rückgängigmachen	Nothing to undo
+30	↩️ Zurückgenommen:	↩️ Undone:
+31	✕ Schliessen	✕ Close
+32	Kein Trailer gefunden 🤷	No trailer found 🤷
+33	Schliessen	Close
+34	📚 Zu Liste	📚 Add to list
+35	🎬 Mehr Videos	🎬 More videos
+36	📖 Dein Tagebuch	📖 Your diary
+37	Gesehen am	Watched on
+38	Deine Gedanken / Review (optional) …	Your thoughts / review (optional) …
+39	Enthält Spoiler (wird für andere verschwommen)	Contains spoilers (blurred for others)
+40	Speichern	Save
+41	📖 Tagebuch gespeichert	📖 Diary saved
+42	🔒 Nur du siehst das.	🔒 Only you can see this.
+43	🌍 Deine Follower sehen Bewertung und Review.	🌍 Your followers see your rating and review.
+44	📺 Dein Fortschritt	📺 Your progress
+45	Staffel {n}	Season {n}
+46	✓ Bis Staffel {n} gesehen	✓ Watched up to season {n}
+47	Fortschritt zurückgesetzt	Progress reset
+48	Tippe auf die letzte Staffel, die du fertig geschaut hast.	Tap the last season you finished.
+49	📅 Nächste Folge: {datum}	📅 Next episode: {datum}
+50	⬇️ Deine Daten wurden heruntergeladen	⬇️ Your data has been downloaded
+51	Konto wirklich löschen?\n\nAlle deine Bewertungen, Listen und Einstellungen werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.	Really delete your account?\n\nAll your ratings, lists and settings will be permanently deleted. This cannot be undone.
+52	Zur Sicherheit: Tippe {wort} ein	To be safe, type {wort}
+53	LÖSCHEN	DELETE
+54	Abgebrochen	Cancelled
+55	Dein Konto und alle Daten wurden gelöscht.	Your account and all data have been deleted.
+56	🎉 Gemeinsam wischen	🎉 Swipe together
+57	Filmabend? Alle wischen dieselben Karten – sobald alle 👍 sagen, habt ihr einen Match!	Movie night? Everyone swipes the same cards – once everyone says 👍, you have a match!
+58	Runde starten	Start a round
+59	Mit Code beitreten	Join with code
+60	Wähle einen Benutzernamen, damit Freunde dich finden können.	Choose a username so friends can find you.
+61	＋ Benutzername wählen	＋ Choose username
+62	🔍 Freunde finden	🔍 Find friends
+63	Benutzername suchen …	Search username …
+64	Niemand gefunden.	Nobody found.
+65	⏳ Lade Neuigkeiten …	⏳ Loading news …
+66	👥 Du folgst ({n})	👥 Following ({n})
+67	Noch niemandem. Suche oben nach dem Benutzernamen deiner Freunde.	Nobody yet. Search for your friends' usernames above.
+68	📰 Neuigkeiten	📰 News
+69	Noch keine Aktivität.	No activity yet.
+70	hat	rated
+71	bewertet:	:
+72	⏳ Lade Profil …	⏳ Loading profile …
+73	Profil nicht gefunden	Profile not found
+74	✓ Du folgst	✓ Following
+75	＋ Folgen	＋ Follow
+76	🔒 Dieses Profil ist privat.	🔒 This profile is private.
+77	{n} % Match	{n}% match
+78	Geschmacks-Übereinstimmung bei {n} gemeinsam bewerteten Titeln	Taste match based on {n} titles you both rated
+79	Geschmacks-Match	Taste match
+80	Bewertet mindestens 3 gleiche Titel, dann seht ihr, wie gut euer Geschmack passt (bisher {n}).	Rate at least 3 of the same titles to see how well your tastes match (so far {n}).
+81	💡 Tipps von @{name}	💡 Tips from @{name}
+82	📚 Listen	📚 Lists
+83	📖 Zuletzt gesehen	📖 Recently watched
+84	Code der Runde (6 Zeichen):	Round code (6 characters):
+85	Code nicht gefunden	Code not found
+86	Teile diesen Code mit deinen Freunden:	Share this code with your friends:
+87	📤 Code teilen	📤 Share code
+88	🎬 Gemeinsam Film aussuchen in Sofaclub! Code: {code}	🎬 Let's pick a movie together on Sofaclub! Code: {code}
+89	📋 Kopiert	📋 Copied
+90	👥 {n} dabei:	👥 {n} joined:
+91	du	you
+92	Gast	guest
+93	warte auf Freunde …	waiting for friends …
+94	🎉 MATCH! Alle wollen:	🎉 MATCH! Everyone wants:
+95	🎉 Match:	🎉 Match:
+96	Bitte E-Mail und ein Passwort mit mind. 8 Zeichen eingeben.	Please enter your email and a password with at least 8 characters.
+97	⏳ Melde an …	⏳ Signing in …
+98	Bitte bestätige zuerst deine E-Mail (Link im Posteingang, evtl. Spam).	Please confirm your email first (link in your inbox, maybe spam).
+99	Anmelden fehlgeschlagen: E-Mail oder Passwort falsch.	Sign-in failed: wrong email or password.
+100	⏳ Erstelle Konto …	⏳ Creating account …
+101	📧 Fast geschafft! Öffne den Bestätigungs-Link in deiner E-Mail (evtl. im Spam). Danach hier anmelden.	📧 Almost done! Open the confirmation link in your email (maybe in spam). Then sign in here.
+102	Gib oben zuerst deine E-Mail ein.	Enter your email above first.
+103	📧 Falls ein Konto existiert, kommt gleich eine E-Mail zum Zurücksetzen.	📧 If an account exists, a reset email is on its way.
+104	Mindestens 8 Zeichen.	At least 8 characters.
+105	✅ Passwort geändert	✅ Password changed
+106	Wirklich abmelden?	Really sign out?
+107	Angemeldet als {email}	Signed in as {email}
+108	⏳ Lade Anbieter …	⏳ Loading services …
+109	✅ {n} Dienst(e) gespeichert	✅ {n} service(s) saved
+110	✅ Gespeichert	✅ Saved
+111	❌ Nicht gespeichert:	❌ Not saved:
+112	👋 Wähle deine Abos	👋 Choose your subscriptions
+113	Filme aus der alten Version übernehmen?	Import movies from the old version?
+114	Gib dein ALTES App-Passwort ein (oder „Abbrechen“).	Enter your OLD app password (or “Cancel”).
+115	⏳ Übertrage deine Filme aus der alten Version …	⏳ Transferring your movies from the old version …
+116	Alte Daten:	Old data:
+117	App neu öffnen und nochmals versuchen	Reopen the app and try again
+118	✅ {g} gesehene Titel und {m} auf der Merkliste übernommen	✅ Imported {g} watched titles and {m} on the watchlist
+119	Listen	Lists
+120	⏳ Suche …	⏳ Searching …
+121	Nichts gefunden 🤷	Nothing found 🤷
+122	Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.	Nothing saved yet. Swipe a card up in the 🃏 Discover tab or tap “📌 Save”.
+123	Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.	Already watched? Just rate it with ⭐ – it then moves to “Seen”.
+124	▶ Jetzt in deinen Abos ({n})	▶ Now on your subscriptions ({n})
+125	Weitere	More
+126	Hier ist noch nichts. Am schnellsten geht es im 🃏 Entdecken-Tab: einfach wischen!	Nothing here yet. The fastest way is the 🃏 Discover tab: just swipe!
+127	{sterne} für „{titel}“ gespeichert	{sterne} saved for “{titel}”
+128	„{titel}“ aus deiner Liste entfernen?	Remove “{titel}” from your list?
+129	📌 Gemerkt:	📌 Saved:
+130	Von der Merkliste entfernt	Removed from watchlist
+131	📌 Gemerkt ✓	📌 Saved ✓
+132	📌 Merken	📌 Save
+133	▶ Im Abo:	▶ Included in:
+134	✕ Entfernen	✕ Remove
+135	🎭 Besetzung & Regie	🎭 Cast & director
+136	als sich selbst	as themselves
+137	🍿 Ähnliche Titel	🍿 Similar titles
+138	mit {n}	at {n}
+139	Du hast {a} von {b} Titeln gesehen	You've seen {a} of {b} titles
+140	Deine Ø-Bewertung: {n} ★	Your avg. rating: {n} ★
+141	⭐ Bekannt für	⭐ Known for
+142	🎬 Alle Titel ({n})	🎬 All titles ({n})
+143	Noch keinen gesehen.	None watched yet.
+144	Du kennst alle! 🏆	You've seen them all! 🏆
+145	Daten: TMDB	Data: TMDB
+146	＋ Neue Liste	＋ New list
+147	⏳ Lade Listen …	⏳ Loading lists …
+148	Noch keine Listen. Erstelle z.B. „Beste Horrorfilme“ oder „Mit Freunden schauen“.	No lists yet. Create e.g. “Best horror movies” or “Watch with friends”.
+149	{n} Titel	{n} titles
+150	🌍 öffentlich	🌍 public
+151	🔒 privat	🔒 private
+152	Name der neuen Liste:	Name of the new list:
+153	📚 Liste „{name}“ erstellt	📚 List “{name}” created
+154	⏳ Lade Liste …	⏳ Loading list …
+155	Liste nicht gefunden	List not found
+156	von @{name}	by @{name}
+157	🌍 Öffentlich	🌍 Public
+158	🔒 Privat	🔒 Private
+159	✏️ Umbenennen	✏️ Rename
+160	Neuer Name:	New name:
+161	Liste „{name}“ löschen?	Delete list “{name}”?
+162	Liste gelöscht	List deleted
+163	Titel hinzufügen: auf der Detailseite eines Films auf „📚 Zu Liste“ tippen.	To add titles: tap “📚 Add to list” on a movie's detail page.
+164	📚 Zu Liste hinzufügen	📚 Add to list
+165	Aus „{name}“ entfernt	Removed from “{name}”
+166	📚 Zu „{name}“ hinzugefügt	📚 Added to “{name}”
+167	Noch nichts gesehen – wische im 🃏 Entdecken-Tab!	Nothing watched yet – swipe in the 🃏 Discover tab!
+168	Bewerte ein paar Titel, dann siehst du hier deine Statistik.	Rate a few titles to see your stats here.
+169	⏳ Berechne Laufzeiten & Genres …	⏳ Calculating runtimes & genres …
+170	Titel gesehen	titles watched
+171	{n} h	{n} h
+172	geschaut (Serien geschätzt)	watched (series estimated)
+173	Ø deine Bewertung	your avg. rating
+174	Titel in {jahr}	titles in {jahr}
+175	🎭 Lieblingsgenres	🎭 Favourite genres
+176	⭐ Deine Bewertungen	⭐ Your ratings
+177	🏆 Deine 5-Sterne-Titel	🏆 Your 5-star titles
+178	📤 Jahresrückblick {jahr} teilen	📤 Share your {jahr} year in review
+179	🎬 Mein Sofaclub-Jahr {jahr}: {n} Titel, {h} Stunden insgesamt	🎬 My Sofaclub year {jahr}: {n} titles, {h} hours in total
+180	Lieblingsgenre: {g}	favourite genre: {g}
+181	Top-Titel: {liste}	Top titles: {liste}
+182	📋 Text kopiert	📋 Text copied
+183	Noch keine Serien. Bewerte oder merke dir Serien, dann siehst du hier deinen Fortschritt und neue Staffeln.	No series yet. Rate or save series to see your progress and new seasons here.
+184	⏳ Prüfe neue Staffeln …	⏳ Checking for new seasons …
+185	🆕 Neue Staffel!	🆕 New season!
+186	Staffel {a} von {b} gesehen	Watched season {a} of {b}
+187	✔ Serie abgeschlossen	✔ Series ended
+188	Staffeln	Seasons
+189	🆕 Neue Staffeln für dich	🆕 New seasons for you
+190	📺 Alle deine Serien	📺 All your series
+191	Wähle deinen Benutzernamen (3–20 Zeichen: a–z, 0–9, _):	Choose your username (3–20 characters: a–z, 0–9, _):
+192	Nur a–z, 0–9 und _ erlaubt, 3 bis 20 Zeichen.	Only a–z, 0–9 and _ allowed, 3 to 20 characters.
+193	„{name}“ ist leider schon vergeben.	Sorry, “{name}” is already taken.
+194	👋 Hallo @{name}!	👋 Hi @{name}!
+195	Ohne Benutzernamen ist alles privat. Mit Benutzernamen können Freunde dich finden.	Without a username everything is private. With a username, friends can find you.
+196	Benutzername: @{name}	Username: @{name}
+197	✏️ Ändern	✏️ Change
+198	🔒 Privates Profil	🔒 Private profile
+199	Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.	When on: nobody but you can see your ratings and lists.
+200	🔒 Profil ist jetzt privat	🔒 Profile is now private
+201	🌍 Profil ist jetzt öffentlich	🌍 Profile is now public
+202	🍿 Was hast du schon gesehen?	🍿 What have you already watched?
+203	Tippe auf Titel, die du kennst, und gib Sterne. Ab {n} Bewertungen weiss Sofaclub, was dir gefällt.	Tap titles you know and give stars. After {n} ratings Sofaclub knows what you like.
+204	{a} von {b}	{a} of {b}
+205	Überspringen	Skip
+206	Weiter zu deinen Empfehlungen ›	On to your recommendations ›
+207	✨ Deine persönlichen Empfehlungen sind bereit	✨ Your personal recommendations are ready
+208	Im Abo	Subscription
+209	Leihen	Rent
+210	Kaufen	Buy
+211	Regie	Director
+212	Idee	Creator
+213	Drehbuch	Writer
+214	Schauspiel	Acting
+215	Alle	All
+216	✓ Gesehen	✓ Seen
+217	Noch nicht gesehen	Not seen yet
+218	gesehen	watched
+219	Follower	followers
+220	Filme	movies
+221	Serien	series
+222	Merkliste	watchlist
+223	Einstellungen	Settings
+224	Willkommen 🍿	Welcome 🍿
+225	Logge Filme & Serien, entdecke Neues und finde heraus, wo es läuft.	Log movies & series, discover new ones and find out where they're streaming.
+226	E-Mail	Email
+227	Passwort (mind. 8 Zeichen)	Password (min. 8 characters)
+228	Anmelden	Sign in
+229	Neues Konto erstellen	Create new account
+230	Passwort vergessen?	Forgot password?
+231	Neues Passwort	New password
+232	Neues Passwort (mind. 8 Zeichen)	New password (min. 8 characters)
+233	✨ Für dich	✨ For you
+234	🔥 Beliebt	🔥 Popular
+235	🏆 Klassiker	🏆 Classics
+236	📺 Serien	📺 Series
+237	🏆 Top-Serien	🏆 Top series
+238	💥 Action	💥 Action
+239	😂 Komödie	😂 Comedy
+240	🎭 Drama	🎭 Drama
+241	🚀 Sci-Fi	🚀 Sci-fi
+242	🔪 Thriller	🔪 Thriller
+243	🕵️ Krimi	🕵️ Crime
+244	👻 Horror	👻 Horror
+245	🧸 Animation	🧸 Animation
+246	💕 Romantik	💕 Romance
+247	🌍 Doku	🌍 Documentary
+248	📺 Nur meine Dienste	📺 Only my services
+249	Rückgängig	Undo
+250	Nicht für mich	Not for me
+251	Will ich sehen	Want to watch
+252	Gesehen	Seen
+253	Später entscheiden ›	Decide later ›
+254	nicht für mich ·	not for me ·
+255	will ich sehen ·	want to watch ·
+256	gesehen & bewerten	seen & rate
+257	Antippen = Details · gedrückt halten = Trailer	Tap = details · press and hold = trailer
+258	Film oder Serie suchen …	Search movie or series …
+259	Einfach lostippen – Ergebnisse erscheinen automatisch.	Just start typing – results appear automatically.
+260	📌 Merkliste	📌 Watchlist
+261	📚 Meine Listen	📚 My lists
+262	📖 Tagebuch	📖 Diary
+263	🖼️ Raster	🖼️ Grid
+264	📊 Statistik	📊 Stats
+265	🎬 Filme	🎬 Movies
+266	Film- und Seriendaten: TMDB · Streaming-Daten: JustWatch	Movie and series data: TMDB · Streaming data: JustWatch
+267	Entdecken	Discover
+268	Suche	Search
+269	Freunde	Friends
+270	Profil	Profile
+271	Fertig	Done
+272	🌍 Land	🌍 Country
+273	Für Streaming-Angebote und deine Dienste.	For streaming offers and your services.
+274	Land für Streaming-Angebote	Country for streaming offers
+275	🗣️ Sprache	🗣️ Language
+276	Sprache	Language
+277	Automatisch (nach Land)	Automatic (by country)
+278	📺 Meine Dienste	📺 My services
+279	Tippe deine Streaming-Abos an. Sofaclub zeigt dir dann zuerst, was du ohne Zusatzkosten schauen kannst.	Tap your streaming subscriptions. Sofaclub will then show you first what you can watch at no extra cost.
+280	👤 Profil & Privatsphäre	👤 Profile & privacy
+281	🔐 Konto & Daten	🔐 Account & data
+282	Abmelden	Sign out
+283	⬇️ Meine Daten herunterladen	⬇️ Download my data
+284	🗑️ Konto löschen	🗑️ Delete account
+285	ℹ️ Über Sofaclub	ℹ️ About Sofaclub
+286	Datenschutz & Impressum	Privacy & legal notice
+287	Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.	This product uses the TMDB API but is not endorsed or certified by TMDB.
+288	Streaming-Angebote: JustWatch · Trailer: YouTube	Streaming offers: JustWatch · Trailers: YouTube
+289	‹ Zurück	‹ Back
+290	Wie fandest du ihn?	How did you like it?
+291	Halbe Sterne: links auf den Stern tippen	Half stars: tap the left side of a star
+292	Abbrechen	Cancel
+293	Ohne Bewertung	Without rating
+294	Weil du „{titel}“ {sterne} gegeben hast	Because you gave “{titel}” {sterne}

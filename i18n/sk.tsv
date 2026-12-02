@@ -1,0 +1,295 @@
+0	📺 Seriál
+1	🎬 Film
+2	Diely: {n}
+3	cca {n} min/diel
+4	Pôvodný názov:
+5	Tvoje hodnotenie:
+6	O čom to je?
+7	Popis nie je k dispozícii.
+8	🎞️ Trailer
+9	📺 Kde streamovať?
+10	Momentálne nie je v žiadnej streamovacej službe v tejto krajine.
+11	Zobraziť všetky ponuky ↗
+12	🎵 Soundtrack
+13	▶ Soundtrack na Spotify
+14	Údaje: TMDB · Streamovanie: JustWatch
+15	{n} h
+16	{n} min
+17	Série: {n}
+18	Série: {n}
+19	Žiadne ďalšie odporúčania. Posuň viac titulov doprava a ohodnoť ich – Sofaclub ti potom nájde ďalšie.
+20	V tejto kategórii si prešiel všetko! 🎉 Vyber hore inú.
+21	VIDENÉ
+22	NIČ PRE MŇA
+23	CHCEM VIDIEŤ
+24	📌 Chcem vidieť
+25	🙅 Nič pre mňa
+26	⏭ Neskôr
+27	👁 Videné
+28	Ako sa ti páčilo „{titel}“?
+29	Nie je čo vrátiť
+30	↩️ Vrátené:
+31	✕ Zavrieť
+32	Trailer sa nenašiel 🤷
+33	Zavrieť
+34	📚 Pridať do zoznamu
+35	🎬 Ďalšie videá
+36	📖 Tvoj denník
+37	Videné dňa
+38	Tvoje myšlienky / recenzia (voliteľné) …
+39	Obsahuje spoilery (pre ostatných rozmazané)
+40	Uložiť
+41	📖 Denník uložený
+42	🔒 Vidíš to len ty.
+43	🌍 Tvoji sledovatelia vidia hodnotenie a recenziu.
+44	📺 Tvoj postup
+45	Séria {n}
+46	✓ Videné po sériu {n}
+47	Postup vynulovaný
+48	Ťukni na poslednú sériu, ktorú si dopozeral.
+49	📅 Ďalší diel: {datum}
+50	⬇️ Tvoje údaje boli stiahnuté
+51	Naozaj zmazať účet?\n\nVšetky tvoje hodnotenia, zoznamy a nastavenia budú natrvalo zmazané. Túto akciu nemožno vrátiť.
+52	Pre istotu napíš {wort}
+53	ZMAZAŤ
+54	Zrušené
+55	Tvoj účet a všetky údaje boli zmazané.
+56	🎉 Swipujte spolu
+57	Filmový večer? Všetci swipujú rovnaké karty – keď všetci dajú 👍, máte zhodu!
+58	Spustiť kolo
+59	Pripojiť sa kódom
+60	Vyber si používateľské meno, aby ťa priatelia našli.
+61	＋ Vybrať používateľské meno
+62	🔍 Nájsť priateľov
+63	Hľadať používateľské meno …
+64	Nikto sa nenašiel.
+65	⏳ Načítavam novinky …
+66	👥 Sleduješ ({n})
+67	Zatiaľ nikoho. Vyhľadaj hore používateľské mená priateľov.
+68	📰 Novinky
+69	Zatiaľ žiadna aktivita.
+70	ohodnotil(a)
+71	:
+72	⏳ Načítavam profil …
+73	Profil sa nenašiel
+74	✓ Sleduješ
+75	＋ Sledovať
+76	🔒 Tento profil je súkromný.
+77	Zhoda {n} %
+78	Zhoda vkusu podľa {n} titulov, ktoré ste obaja ohodnotili
+79	Zhoda vkusu
+80	Ohodnoťte aspoň 3 rovnaké tituly, aby ste videli, ako sa váš vkus zhoduje (zatiaľ {n}).
+81	💡 Tipy od @{name}
+82	📚 Zoznamy
+83	📖 Naposledy videné
+84	Kód kola (6 znakov):
+85	Kód sa nenašiel
+86	Zdieľaj tento kód s priateľmi:
+87	📤 Zdieľať kód
+88	🎬 Vyberme spolu film v Sofaclube! Kód: {code}
+89	📋 Skopírované
+90	👥 Účastníci ({n}):
+91	ty
+92	hosť
+93	čakám na priateľov …
+94	🎉 ZHODA! Všetci chcú:
+95	🎉 Zhoda:
+96	Zadaj e-mail a heslo s aspoň 8 znakmi.
+97	⏳ Prihlasujem …
+98	Najprv potvrď e-mail (odkaz v doručenej pošte, možno v spame).
+99	Prihlásenie zlyhalo: nesprávny e-mail alebo heslo.
+100	⏳ Vytváram účet …
+101	📧 Takmer hotovo! Otvor potvrdzovací odkaz v e-maile (možno v spame). Potom sa tu prihlás.
+102	Najprv hore zadaj e-mail.
+103	📧 Ak účet existuje, čoskoro ti príde e-mail na obnovenie hesla.
+104	Aspoň 8 znakov.
+105	✅ Heslo zmenené
+106	Naozaj sa odhlásiť?
+107	Prihlásený(á) ako {email}
+108	⏳ Načítavam služby …
+109	✅ Uložené služby: {n}
+110	✅ Uložené
+111	❌ Neuložené:
+112	👋 Vyber svoje predplatné
+113	Prevziať filmy zo starej verzie?
+114	Zadaj STARÉ heslo do aplikácie (alebo „Zrušiť“).
+115	⏳ Prenášam tvoje filmy zo starej verzie …
+116	Staré údaje:
+117	Otvor aplikáciu znova a skús to ešte raz
+118	✅ Prevzaté: {g} videných titulov a {m} v zozname na pozretie
+119	Zoznamy
+120	⏳ Hľadám …
+121	Nič sa nenašlo 🤷
+122	Zatiaľ nič uložené. Posuň kartu nahor v záložke 🃏 Objavovať alebo ťukni na „📌 Uložiť“.
+123	Už videné? Ohodnoť ⭐ – titul sa presunie do „Videné“.
+124	▶ Teraz v tvojich predplatných ({n})
+125	Ďalšie
+126	Zatiaľ tu nič nie je. Najrýchlejšie to ide v záložke 🃏 Objavovať: jednoducho swipuj!
+127	{sterne} uložené pre „{titel}“
+128	Odstrániť „{titel}“ zo zoznamu?
+129	📌 Uložené:
+130	Odstránené zo zoznamu na pozretie
+131	📌 Uložené ✓
+132	📌 Uložiť
+133	▶ V predplatnom:
+134	✕ Odstrániť
+135	🎭 Obsadenie a réžia
+136	ako on sám
+137	🍿 Podobné tituly
+138	v {n} rokoch
+139	Videl(a) si {a} z {b} titulov
+140	Tvoje priemerné hodnotenie: {n} ★
+141	⭐ Známy vďaka
+142	🎬 Všetky tituly ({n})
+143	Zatiaľ žiadny nevidený.
+144	Poznáš všetky! 🏆
+145	Údaje: TMDB
+146	＋ Nový zoznam
+147	⏳ Načítavam zoznamy …
+148	Zatiaľ žiadne zoznamy. Vytvor napr. „Najlepšie horory“ alebo „Na pozeranie s priateľmi“.
+149	Titulov: {n}
+150	🌍 verejný
+151	🔒 súkromný
+152	Názov nového zoznamu:
+153	📚 Zoznam „{name}“ vytvorený
+154	⏳ Načítavam zoznam …
+155	Zoznam sa nenašiel
+156	od @{name}
+157	🌍 Verejný
+158	🔒 Súkromný
+159	✏️ Premenovať
+160	Nový názov:
+161	Zmazať zoznam „{name}“?
+162	Zoznam zmazaný
+163	Pridanie titulov: na stránke filmu ťukni na „📚 Pridať do zoznamu“.
+164	📚 Pridať do zoznamu
+165	Odstránené z „{name}“
+166	📚 Pridané do „{name}“
+167	Zatiaľ nič videné – swipuj v záložke 🃏 Objavovať!
+168	Ohodnoť pár titulov a uvidíš tu svoje štatistiky.
+169	⏳ Počítam dĺžky a žánre …
+170	videných titulov
+171	{n} h
+172	pozerané (seriály odhadom)
+173	tvoje priemerné hodnotenie
+174	titulov v roku {jahr}
+175	🎭 Obľúbené žánre
+176	⭐ Tvoje hodnotenia
+177	🏆 Tvoje tituly s 5 hviezdičkami
+178	📤 Zdieľať rok {jahr}
+179	🎬 Môj rok v Sofaclube {jahr}: titulov {n}, spolu {h} hodín
+180	obľúbený žáner: {g}
+181	Top tituly: {liste}
+182	📋 Text skopírovaný
+183	Zatiaľ žiadne seriály. Ohodnoť alebo ulož seriály a uvidíš tu svoj postup a nové série.
+184	⏳ Kontrolujem nové série …
+185	🆕 Nová séria!
+186	Videná séria {a} z {b}
+187	✔ Seriál ukončený
+188	Série
+189	🆕 Nové série pre teba
+190	📺 Všetky tvoje seriály
+191	Vyber si používateľské meno (3–20 znakov: a–z, 0–9, _):
+192	Povolené len a–z, 0–9 a _, 3 až 20 znakov.
+193	Žiaľ, „{name}“ je už obsadené.
+194	👋 Ahoj @{name}!
+195	Bez používateľského mena je všetko súkromné. S používateľským menom ťa priatelia nájdu.
+196	Používateľské meno: @{name}
+197	✏️ Zmeniť
+198	🔒 Súkromný profil
+199	Keď je zapnuté: nikto okrem teba nevidí tvoje hodnotenia a zoznamy.
+200	🔒 Profil je teraz súkromný
+201	🌍 Profil je teraz verejný
+202	🍿 Čo si už videl(a)?
+203	Ťukni na tituly, ktoré poznáš, a daj hviezdičky. Po {n} hodnoteniach Sofaclub vie, čo ťa baví.
+204	{a} z {b}
+205	Preskočiť
+206	Ďalej k tvojim odporúčaniam ›
+207	✨ Tvoje osobné odporúčania sú pripravené
+208	Predplatné
+209	Požičať
+210	Kúpiť
+211	Réžia
+212	Tvorca
+213	Scenár
+214	Herectvo
+215	Všetko
+216	✓ Videné
+217	Ešte nevidené
+218	videné
+219	sledovateľov
+220	filmy
+221	seriály
+222	na pozretie
+223	Nastavenia
+224	Vitaj 🍿
+225	Zapisuj filmy a seriály, objavuj nové a zisti, kde ich streamovať.
+226	E-mail
+227	Heslo (min. 8 znakov)
+228	Prihlásiť sa
+229	Vytvoriť nový účet
+230	Zabudnuté heslo?
+231	Nové heslo
+232	Nové heslo (min. 8 znakov)
+233	✨ Pre teba
+234	🔥 Populárne
+235	🏆 Klasika
+236	📺 Seriály
+237	🏆 Top seriály
+238	💥 Akčné
+239	😂 Komédia
+240	🎭 Dráma
+241	🚀 Sci-fi
+242	🔪 Thriller
+243	🕵️ Krimi
+244	👻 Horor
+245	🧸 Animované
+246	💕 Romantické
+247	🌍 Dokumenty
+248	📺 Len moje služby
+249	Vrátiť
+250	Nič pre mňa
+251	Chcem vidieť
+252	Videné
+253	Rozhodnúť neskôr ›
+254	nič pre mňa ·
+255	chcem vidieť ·
+256	videné a ohodnotiť
+257	Ťuknutie = detail · podržanie = trailer
+258	Hľadať film alebo seriál …
+259	Jednoducho začni písať – výsledky sa zobrazia samy.
+260	📌 Na pozretie
+261	📚 Moje zoznamy
+262	📖 Denník
+263	🖼️ Mriežka
+264	📊 Štatistiky
+265	🎬 Filmy
+266	Údaje o filmoch a seriáloch: TMDB · Údaje o streamovaní: JustWatch
+267	Objavovať
+268	Hľadať
+269	Priatelia
+270	Profil
+271	Hotovo
+272	🌍 Krajina
+273	Pre ponuky streamovania a tvoje služby.
+274	Krajina pre ponuky streamovania
+275	🗣️ Jazyk
+276	Jazyk
+277	Automaticky (podľa krajiny)
+278	📺 Moje služby
+279	Ťukni na svoje streamovacie predplatné. Sofaclub ti potom najprv ukáže, čo môžeš pozerať bez príplatku.
+280	👤 Profil a súkromie
+281	🔐 Účet a údaje
+282	Odhlásiť sa
+283	⬇️ Stiahnuť moje údaje
+284	🗑️ Zmazať účet
+285	ℹ️ O Sofaclube
+286	Ochrana súkromia a právne informácie
+287	Tento produkt používa API TMDB, ale nie je podporovaný ani certifikovaný TMDB.
+288	Ponuky streamovania: JustWatch · Trailery: YouTube
+289	‹ Späť
+290	Ako sa ti páčil?
+291	Polovičné hviezdičky: ťukni na ľavú časť hviezdičky
+292	Zrušiť
+293	Bez hodnotenia
+294	Pretože si dal(a) „{titel}“ {sterne}

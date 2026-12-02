@@ -1,0 +1,295 @@
+0	📺 Serija
+1	🎬 Film
+2	Epizode: {n}
+3	pribl. {n} min/epizodo
+4	Izvirni naslov:
+5	Tvoja ocena:
+6	O čem govori?
+7	Opis ni na voljo.
+8	🎞️ Napovednik
+9	📺 Kje gledati?
+10	Trenutno ni na nobeni pretočni storitvi v tej državi.
+11	Prikaži vse ponudbe ↗
+12	🎵 Filmska glasba
+13	▶ Filmska glasba na Spotifyju
+14	Podatki: TMDB · Pretakanje: JustWatch
+15	{n} h
+16	{n} min
+17	Sezone: {n}
+18	Sezone: {n}
+19	Ni več priporočil. Podrsaj več naslovov v desno in jih oceni – Sofaclub ti bo našel še več.
+20	V tej kategoriji si videl vse! 🎉 Zgoraj izberi drugo.
+21	OGLEDANO
+22	NI ZAME
+23	ŽELIM VIDETI
+24	📌 Želim videti
+25	🙅 Ni zame
+26	⏭ Pozneje
+27	👁 Ogledano
+28	Kako ti je bil všeč »{titel}«?
+29	Ni česa razveljaviti
+30	↩️ Razveljavljeno:
+31	✕ Zapri
+32	Napovednika ni bilo mogoče najti 🤷
+33	Zapri
+34	📚 Dodaj na seznam
+35	🎬 Več videoposnetkov
+36	📖 Tvoj dnevnik
+37	Ogledano dne
+38	Tvoje misli / ocena (neobvezno) …
+39	Vsebuje kvarnike (za druge zamegljeno)
+40	Shrani
+41	📖 Dnevnik shranjen
+42	🔒 To vidiš samo ti.
+43	🌍 Tvoji sledilci vidijo oceno in mnenje.
+44	📺 Tvoj napredek
+45	Sezona {n}
+46	✓ Ogledano do sezone {n}
+47	Napredek ponastavljen
+48	Tapni zadnjo sezono, ki si jo dokončal.
+49	📅 Naslednja epizoda: {datum}
+50	⬇️ Tvoji podatki so preneseni
+51	Res želiš izbrisati račun?\n\nVse tvoje ocene, seznami in nastavitve bodo trajno izbrisani. Tega ni mogoče razveljaviti.
+52	Za varnost vpiši {wort}
+53	IZBRIŠI
+54	Preklicano
+55	Tvoj račun in vsi podatki so izbrisani.
+56	🎉 Podrsajte skupaj
+57	Filmski večer? Vsi podrsajo iste kartice – ko vsi rečejo 👍, imate ujemanje!
+58	Začni krog
+59	Pridruži se s kodo
+60	Izberi uporabniško ime, da te prijatelji najdejo.
+61	＋ Izberi uporabniško ime
+62	🔍 Poišči prijatelje
+63	Išči uporabniško ime …
+64	Nihče ni bil najden.
+65	⏳ Nalaganje novic …
+66	👥 Slediš ({n})
+67	Še nikomur. Zgoraj poišči uporabniška imena prijateljev.
+68	📰 Novice
+69	Še ni dejavnosti.
+70	je ocenil/a
+71	:
+72	⏳ Nalaganje profila …
+73	Profila ni bilo mogoče najti
+74	✓ Slediš
+75	＋ Sledi
+76	🔒 Ta profil je zaseben.
+77	{n} % ujemanja
+78	Ujemanje okusov na podlagi {n} naslovov, ki sta jih ocenila oba
+79	Ujemanje okusov
+80	Ocenita vsaj 3 iste naslove, da vidita, kako se vajini okusi ujemajo (do zdaj {n}).
+81	💡 Priporočila od @{name}
+82	📚 Seznami
+83	📖 Nedavno ogledano
+84	Koda kroga (6 znakov):
+85	Kode ni bilo mogoče najti
+86	Deli to kodo s prijatelji:
+87	📤 Deli kodo
+88	🎬 Izberimo skupaj film na Sofaclubu! Koda: {code}
+89	📋 Kopirano
+90	👥 Udeleženci ({n}):
+91	ti
+92	gost
+93	čakamo prijatelje …
+94	🎉 UJEMANJE! Vsi želijo:
+95	🎉 Ujemanje:
+96	Vnesi e-pošto in geslo z vsaj 8 znaki.
+97	⏳ Prijava …
+98	Najprej potrdi e-pošto (povezava v nabiralniku, morda v vsiljeni pošti).
+99	Prijava ni uspela: napačna e-pošta ali geslo.
+100	⏳ Ustvarjanje računa …
+101	📧 Skoraj končano! Odpri potrditveno povezavo v e-pošti (morda v vsiljeni pošti). Nato se prijavi tukaj.
+102	Najprej zgoraj vnesi e-pošto.
+103	📧 Če račun obstaja, kmalu prejmeš e-pošto za ponastavitev.
+104	Vsaj 8 znakov.
+105	✅ Geslo spremenjeno
+106	Se res želiš odjaviti?
+107	Prijavljen/a kot {email}
+108	⏳ Nalaganje storitev …
+109	✅ Shranjene storitve: {n}
+110	✅ Shranjeno
+111	❌ Ni shranjeno:
+112	👋 Izberi svoje naročnine
+113	Prevzamem filme iz stare različice?
+114	Vnesi STARO geslo aplikacije (ali »Prekliči«).
+115	⏳ Prenašanje tvojih filmov iz stare različice …
+116	Stari podatki:
+117	Znova odpri aplikacijo in poskusi še enkrat
+118	✅ Prevzeto: {g} ogledanih naslovov in {m} na seznamu za ogled
+119	Seznami
+120	⏳ Iskanje …
+121	Nič ni bilo najdeno 🤷
+122	Še nič shranjenega. Podrsaj kartico navzgor v zavihku 🃏 Odkrivaj ali tapni »📌 Shrani«.
+123	Že ogledano? Oceni z ⭐ – naslov se premakne med »Ogledano«.
+124	▶ Zdaj v tvojih naročninah ({n})
+125	Drugo
+126	Tu še ni ničesar. Najhitreje gre v zavihku 🃏 Odkrivaj: kar podrsaj!
+127	{sterne} shranjeno za »{titel}«
+128	Odstranim »{titel}« s seznama?
+129	📌 Shranjeno:
+130	Odstranjeno s seznama za ogled
+131	📌 Shranjeno ✓
+132	📌 Shrani
+133	▶ V naročnini:
+134	✕ Odstrani
+135	🎭 Igralci in režija
+136	kot on sam
+137	🍿 Podobni naslovi
+138	pri {n} letih
+139	Videl/a si {a} od {b} naslovov
+140	Tvoja povprečna ocena: {n} ★
+141	⭐ Znan po
+142	🎬 Vsi naslovi ({n})
+143	Še nobenega nisi videl.
+144	Videl si vse! 🏆
+145	Podatki: TMDB
+146	＋ Nov seznam
+147	⏳ Nalaganje seznamov …
+148	Še ni seznamov. Ustvari npr. »Najboljše grozljivke« ali »Za ogled s prijatelji«.
+149	Naslovi: {n}
+150	🌍 javen
+151	🔒 zaseben
+152	Ime novega seznama:
+153	📚 Seznam »{name}« ustvarjen
+154	⏳ Nalaganje seznama …
+155	Seznama ni bilo mogoče najti
+156	od @{name}
+157	🌍 Javen
+158	🔒 Zaseben
+159	✏️ Preimenuj
+160	Novo ime:
+161	Izbrišem seznam »{name}«?
+162	Seznam izbrisan
+163	Dodajanje naslovov: na strani filma tapni »📚 Dodaj na seznam«.
+164	📚 Dodaj na seznam
+165	Odstranjeno iz »{name}«
+166	📚 Dodano v »{name}«
+167	Še nič ogledano – podrsaj v zavihku 🃏 Odkrivaj!
+168	Oceni nekaj naslovov in tukaj boš videl svojo statistiko.
+169	⏳ Izračun trajanja in žanrov …
+170	ogledanih naslovov
+171	{n} h
+172	gledanja (serije ocenjeno)
+173	tvoja povprečna ocena
+174	naslovov v letu {jahr}
+175	🎭 Najljubši žanri
+176	⭐ Tvoje ocene
+177	🏆 Tvoji naslovi s 5 zvezdicami
+178	📤 Deli svoje leto {jahr}
+179	🎬 Moje leto na Sofaclubu {jahr}: naslovi {n}, skupaj {h} ur
+180	najljubši žanr: {g}
+181	Najboljši: {liste}
+182	📋 Besedilo kopirano
+183	Še ni serij. Oceni ali shrani serije in tukaj boš videl napredek in nove sezone.
+184	⏳ Preverjanje novih sezon …
+185	🆕 Nova sezona!
+186	Ogledana sezona {a} od {b}
+187	✔ Serija končana
+188	Sezone
+189	🆕 Nove sezone zate
+190	📺 Vse tvoje serije
+191	Izberi uporabniško ime (3–20 znakov: a–z, 0–9, _):
+192	Dovoljeni so le a–z, 0–9 in _, od 3 do 20 znakov.
+193	Žal je »{name}« že zasedeno.
+194	👋 Živjo @{name}!
+195	Brez uporabniškega imena je vse zasebno. Z uporabniškim imenom te prijatelji lahko najdejo.
+196	Uporabniško ime: @{name}
+197	✏️ Spremeni
+198	🔒 Zasebni profil
+199	Ko je vklopljeno: nihče razen tebe ne vidi tvojih ocen in seznamov.
+200	🔒 Profil je zdaj zaseben
+201	🌍 Profil je zdaj javen
+202	🍿 Kaj si že videl?
+203	Tapni naslove, ki jih poznaš, in daj zvezdice. Po {n} ocenah Sofaclub ve, kaj ti je všeč.
+204	{a} od {b}
+205	Preskoči
+206	Naprej na tvoja priporočila ›
+207	✨ Tvoja osebna priporočila so pripravljena
+208	Naročnina
+209	Izposoja
+210	Nakup
+211	Režija
+212	Avtor
+213	Scenarij
+214	Igra
+215	Vse
+216	✓ Ogledano
+217	Še ne ogledano
+218	ogledano
+219	sledilcev
+220	filmi
+221	serije
+222	za ogled
+223	Nastavitve
+224	Dobrodošli 🍿
+225	Beleži filme in serije, odkrivaj nove in izvedi, kje jih predvajajo.
+226	E-pošta
+227	Geslo (vsaj 8 znakov)
+228	Prijava
+229	Ustvari nov račun
+230	Pozabljeno geslo?
+231	Novo geslo
+232	Novo geslo (vsaj 8 znakov)
+233	✨ Zate
+234	🔥 Priljubljeno
+235	🏆 Klasika
+236	📺 Serije
+237	🏆 Najboljše serije
+238	💥 Akcija
+239	😂 Komedija
+240	🎭 Drama
+241	🚀 Znanstvena fantastika
+242	🔪 Triler
+243	🕵️ Kriminalka
+244	👻 Grozljivka
+245	🧸 Animirani
+246	💕 Romantika
+247	🌍 Dokumentarni
+248	📺 Samo moje storitve
+249	Razveljavi
+250	Ni zame
+251	Želim videti
+252	Ogledano
+253	Odloči se pozneje ›
+254	ni zame ·
+255	želim videti ·
+256	ogledano in oceni
+257	Tap = podrobnosti · dolg pritisk = napovednik
+258	Išči film ali serijo …
+259	Kar začni tipkati – rezultati se prikažejo sami.
+260	📌 Za ogled
+261	📚 Moji seznami
+262	📖 Dnevnik
+263	🖼️ Mreža
+264	📊 Statistika
+265	🎬 Filmi
+266	Podatki o filmih in serijah: TMDB · Podatki o pretakanju: JustWatch
+267	Odkrivaj
+268	Iskanje
+269	Prijatelji
+270	Profil
+271	Končano
+272	🌍 Država
+273	Za ponudbe pretakanja in tvoje storitve.
+274	Država za ponudbe pretakanja
+275	🗣️ Jezik
+276	Jezik
+277	Samodejno (glede na državo)
+278	📺 Moje storitve
+279	Tapni svoje naročnine na pretakanje. Sofaclub ti bo nato najprej pokazal, kaj lahko gledaš brez doplačila.
+280	👤 Profil in zasebnost
+281	🔐 Račun in podatki
+282	Odjava
+283	⬇️ Prenesi moje podatke
+284	🗑️ Izbriši račun
+285	ℹ️ O Sofaclubu
+286	Zasebnost in pravno obvestilo
+287	Ta izdelek uporablja API TMDB, vendar ga TMDB ne podpira ali certificira.
+288	Ponudbe pretakanja: JustWatch · Napovedniki: YouTube
+289	‹ Nazaj
+290	Kako ti je bil všeč?
+291	Pol zvezdice: tapni levo stran zvezdice
+292	Prekliči
+293	Brez ocene
+294	Ker si dal/a »{titel}« {sterne}

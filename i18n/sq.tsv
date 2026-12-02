@@ -1,0 +1,295 @@
+0	📺 Serial
+1	🎬 Film
+2	{n} episode
+3	rreth {n} min/episod
+4	Titulli origjinal:
+5	Vlerësimi yt:
+6	Për çfarë bën fjalë?
+7	Nuk ka përshkrim.
+8	🎞️ Trailer
+9	📺 Ku ta shoh?
+10	Aktualisht nuk është në asnjë shërbim streaming në këtë vend.
+11	Shiko të gjitha ofertat ↗
+12	🎵 Kolona zanore
+13	▶ Kolona zanore në Spotify
+14	Të dhëna: TMDB · Streaming: JustWatch
+15	{n} orë
+16	{n} min
+17	{n} sezon
+18	{n} sezone
+19	S'ka më rekomandime. Rrëshqit më shumë tituj djathtas dhe vlerësoji – kështu Sofaclub gjen më shumë për ty.
+20	E ke parë gjithçka në këtë kategori! 🎉 Zgjidh një tjetër lart.
+21	E PARË
+22	JO PËR MUA
+23	DUA TA SHOH
+24	📌 Dua ta shoh
+25	🙅 Jo për mua
+26	⏭ Më vonë
+27	👁 E parë
+28	Si të duket «{titel}»?
+29	S'ka asgjë për të anuluar
+30	↩️ U anulua:
+31	✕ Mbyll
+32	Nuk u gjet trailer 🤷
+33	Mbyll
+34	📚 Shto në listë
+35	🎬 Më shumë video
+36	📖 Ditari yt
+37	Parë më
+38	Mendimet e tua / recensioni (opsionale) …
+39	Përmban spoilerë (turbullohet për të tjerët)
+40	Ruaj
+41	📖 Ditari u ruajt
+42	🔒 Këtë e sheh vetëm ti.
+43	🌍 Ndjekësit e tu shohin vlerësimin dhe recensionin.
+44	📺 Përparimi yt
+45	Sezoni {n}
+46	✓ Parë deri në sezonin {n}
+47	Përparimi u rivendos
+48	Prek sezonin e fundit që ke mbaruar.
+49	📅 Episodi i radhës: {datum}
+50	⬇️ Të dhënat e tua u shkarkuan
+51	Vërtet ta fshijmë llogarinë?\n\nTë gjitha vlerësimet, listat dhe cilësimet e tua do të fshihen përgjithmonë. Kjo nuk mund të zhbëhet.
+52	Për siguri, shkruaj {wort}
+53	FSHIJ
+54	U anulua
+55	Llogaria jote dhe të gjitha të dhënat u fshinë.
+56	🎉 Rrëshqitni bashkë
+57	Mbrëmje filmi? Të gjithë rrëshqasin të njëjtat karta – kur të gjithë thonë 👍, keni një përputhje!
+58	Nis një raund
+59	Bashkohu me kod
+60	Zgjidh një emër përdoruesi që miqtë të të gjejnë.
+61	＋ Zgjidh emër përdoruesi
+62	🔍 Gjej miq
+63	Kërko emër përdoruesi …
+64	Nuk u gjet askush.
+65	⏳ Po ngarkohen të rejat …
+66	👥 Ndjek ({n})
+67	Askënd ende. Kërko lart emrat e përdoruesve të miqve.
+68	📰 Të rejat
+69	Ende asnjë aktivitet.
+70	vlerësoi
+71	:
+72	⏳ Po ngarkohet profili …
+73	Profili nuk u gjet
+74	✓ E ndjek
+75	＋ Ndiq
+76	🔒 Ky profil është privat.
+77	{n}% përputhje
+78	Përputhje shijesh bazuar në {n} tituj që i keni vlerësuar të dy
+79	Përputhje shijesh
+80	Vlerësoni të paktën 3 tituj të njëjtë për të parë sa përputhen shijet tuaja (deri tani {n}).
+81	💡 Këshilla nga @{name}
+82	📚 Lista
+83	📖 Parë së fundi
+84	Kodi i raundit (6 karaktere):
+85	Kodi nuk u gjet
+86	Ndaje këtë kod me miqtë:
+87	📤 Ndaj kodin
+88	🎬 Të zgjedhim bashkë një film në Sofaclub! Kodi: {code}
+89	📋 U kopjua
+90	👥 {n} pjesëmarrës:
+91	ti
+92	mysafir
+93	po presim miqtë …
+94	🎉 PËRPUTHJE! Të gjithë duan:
+95	🎉 Përputhje:
+96	Shkruaj email-in dhe një fjalëkalim me të paktën 8 karaktere.
+97	⏳ Po hyn …
+98	Konfirmo fillimisht email-in (lidhja në kutinë hyrëse, ndoshta te spam).
+99	Hyrja dështoi: email ose fjalëkalim i gabuar.
+100	⏳ Po krijohet llogaria …
+101	📧 Gati! Hap lidhjen e konfirmimit në email (ndoshta te spam). Pastaj hyr këtu.
+102	Shkruaj fillimisht email-in lart.
+103	📧 Nëse ekziston një llogari, së shpejti vjen një email për rivendosje.
+104	Të paktën 8 karaktere.
+105	✅ Fjalëkalimi u ndryshua
+106	Vërtet të dalësh?
+107	Hyrë si {email}
+108	⏳ Po ngarkohen shërbimet …
+109	✅ U ruajtën {n} shërbime
+110	✅ U ruajt
+111	❌ Nuk u ruajt:
+112	👋 Zgjidh abonimet e tua
+113	Të marrim filmat nga versioni i vjetër?
+114	Shkruaj fjalëkalimin e VJETËR të aplikacionit (ose «Anulo»).
+115	⏳ Po transferohen filmat nga versioni i vjetër …
+116	Të dhëna të vjetra:
+117	Rihap aplikacionin dhe provo sërish
+118	✅ U morën {g} tituj të parë dhe {m} në listën për t'u parë
+119	Lista
+120	⏳ Po kërkohet …
+121	Nuk u gjet asgjë 🤷
+122	Ende asgjë e ruajtur. Rrëshqit një kartë lart te skeda 🃏 Zbulo ose prek «📌 Ruaj».
+123	E ke parë? Vlerësoje me ⭐ – titulli kalon te «E parë».
+124	▶ Tani në abonimet e tua ({n})
+125	Të tjera
+126	Këtu s'ka ende asgjë. Më shpejt është te skeda 🃏 Zbulo: thjesht rrëshqit!
+127	{sterne} u ruajt për «{titel}»
+128	Ta heqim «{titel}» nga lista?
+129	📌 U ruajt:
+130	U hoq nga lista për t'u parë
+131	📌 U ruajt ✓
+132	📌 Ruaj
+133	▶ Përfshihet në:
+134	✕ Hiq
+135	🎭 Aktorët dhe regjia
+136	si vetvetja
+137	🍿 Tituj të ngjashëm
+138	në moshën {n}
+139	Ke parë {a} nga {b} tituj
+140	Vlerësimi yt mesatar: {n} ★
+141	⭐ I njohur për
+142	🎬 Të gjithë titujt ({n})
+143	Ende asnjë i parë.
+144	I ke parë të gjithë! 🏆
+145	Të dhëna: TMDB
+146	＋ Listë e re
+147	⏳ Po ngarkohen listat …
+148	Ende pa lista. Krijo p.sh. «Filmat më të mirë horror» ose «Për t'u parë me miqtë».
+149	{n} tituj
+150	🌍 publike
+151	🔒 private
+152	Emri i listës së re:
+153	📚 Lista «{name}» u krijua
+154	⏳ Po ngarkohet lista …
+155	Lista nuk u gjet
+156	nga @{name}
+157	🌍 Publike
+158	🔒 Private
+159	✏️ Riemërto
+160	Emri i ri:
+161	Ta fshijmë listën «{name}»?
+162	Lista u fshi
+163	Për të shtuar tituj: prek «📚 Shto në listë» në faqen e një filmi.
+164	📚 Shto në listë
+165	U hoq nga «{name}»
+166	📚 U shtua te «{name}»
+167	Ende asgjë e parë – rrëshqit te skeda 🃏 Zbulo!
+168	Vlerëso disa tituj dhe këtu do të shohësh statistikat.
+169	⏳ Po llogariten kohëzgjatjet dhe zhanret …
+170	tituj të parë
+171	{n} orë
+172	parë (serialet të përafërta)
+173	vlerësimi yt mesatar
+174	tituj në {jahr}
+175	🎭 Zhanret e preferuara
+176	⭐ Vlerësimet e tua
+177	🏆 Titujt e tu me 5 yje
+178	📤 Ndaj përmbledhjen e {jahr}
+179	🎬 Viti im në Sofaclub {jahr}: {n} tituj, gjithsej {h} orë
+180	zhanri i preferuar: {g}
+181	Më të mirët: {liste}
+182	📋 Teksti u kopjua
+183	Ende pa seriale. Vlerëso ose ruaj seriale për të parë këtu përparimin dhe sezonet e reja.
+184	⏳ Po kontrollohen sezonet e reja …
+185	🆕 Sezon i ri!
+186	Parë sezoni {a} nga {b}
+187	✔ Seriali përfundoi
+188	Sezone
+189	🆕 Sezone të reja për ty
+190	📺 Të gjitha serialet e tua
+191	Zgjidh emrin e përdoruesit (3–20 karaktere: a–z, 0–9, _):
+192	Lejohen vetëm a–z, 0–9 dhe _, 3 deri në 20 karaktere.
+193	Na vjen keq, «{name}» është i zënë.
+194	👋 Përshëndetje @{name}!
+195	Pa emër përdoruesi gjithçka është private. Me emër përdoruesi miqtë mund të të gjejnë.
+196	Emri i përdoruesit: @{name}
+197	✏️ Ndrysho
+198	🔒 Profil privat
+199	Kur është aktiv: askush përveç teje nuk sheh vlerësimet dhe listat e tua.
+200	🔒 Profili tani është privat
+201	🌍 Profili tani është publik
+202	🍿 Çfarë ke parë tashmë?
+203	Prek titujt që njeh dhe jep yje. Pas {n} vlerësimesh Sofaclub e di çfarë të pëlqen.
+204	{a} nga {b}
+205	Kapërce
+206	Te rekomandimet e tua ›
+207	✨ Rekomandimet e tua personale janë gati
+208	Abonim
+209	Me qira
+210	Blerje
+211	Regjia
+212	Krijuesi
+213	Skenari
+214	Aktrimi
+215	Të gjitha
+216	✓ Të parë
+217	Ende pa parë
+218	parë
+219	ndjekës
+220	filma
+221	seriale
+222	për t'u parë
+223	Cilësimet
+224	Mirë se erdhe 🍿
+225	Regjistro filma dhe seriale, zbulo të reja dhe gjej ku shfaqen.
+226	Email
+227	Fjalëkalimi (min. 8 karaktere)
+228	Hyr
+229	Krijo llogari të re
+230	Harrove fjalëkalimin?
+231	Fjalëkalim i ri
+232	Fjalëkalim i ri (min. 8 karaktere)
+233	✨ Për ty
+234	🔥 Të njohura
+235	🏆 Klasikë
+236	📺 Seriale
+237	🏆 Serialet më të mira
+238	💥 Aksion
+239	😂 Komedi
+240	🎭 Dramë
+241	🚀 Fantastiko-shkencor
+242	🔪 Triller
+243	🕵️ Krim
+244	👻 Horror
+245	🧸 Animacion
+246	💕 Romancë
+247	🌍 Dokumentar
+248	📺 Vetëm shërbimet e mia
+249	Zhbëj
+250	Jo për mua
+251	Dua ta shoh
+252	E parë
+253	Vendos më vonë ›
+254	jo për mua ·
+255	dua ta shoh ·
+256	e parë dhe vlerëso
+257	Prek = detaje · mbaj shtypur = trailer
+258	Kërko film ose serial …
+259	Thjesht fillo të shkruash – rezultatet shfaqen vetë.
+260	📌 Për t'u parë
+261	📚 Listat e mia
+262	📖 Ditar
+263	🖼️ Rrjetë
+264	📊 Statistika
+265	🎬 Filma
+266	Të dhëna për filma dhe seriale: TMDB · Të dhëna streaming: JustWatch
+267	Zbulo
+268	Kërko
+269	Miqtë
+270	Profili
+271	Gati
+272	🌍 Vendi
+273	Për ofertat e streaming dhe shërbimet e tua.
+274	Vendi për ofertat e streaming
+275	🗣️ Gjuha
+276	Gjuha
+277	Automatike (sipas vendit)
+278	📺 Shërbimet e mia
+279	Prek abonimet e tua të streaming. Sofaclub do të të tregojë fillimisht çfarë mund të shohësh pa kosto shtesë.
+280	👤 Profili dhe privatësia
+281	🔐 Llogaria dhe të dhënat
+282	Dil
+283	⬇️ Shkarko të dhënat e mia
+284	🗑️ Fshi llogarinë
+285	ℹ️ Rreth Sofaclub
+286	Privatësia dhe informacioni ligjor
+287	Ky produkt përdor API-në e TMDB, por nuk mbështetet ose certifikohet nga TMDB.
+288	Ofertat e streaming: JustWatch · Trailerat: YouTube
+289	‹ Prapa
+290	Si të duket?
+291	Gjysmë ylli: prek anën e majtë të yllit
+292	Anulo
+293	Pa vlerësim
+294	Sepse i dhe {sterne} «{titel}»

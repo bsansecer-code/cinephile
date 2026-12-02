@@ -1,0 +1,295 @@
+0	📺 Seriál
+1	🎬 Film
+2	Díly: {n}
+3	cca {n} min/díl
+4	Původní název:
+5	Tvoje hodnocení:
+6	O čem to je?
+7	Popis není k dispozici.
+8	🎞️ Trailer
+9	📺 Kde streamovat?
+10	Momentálně není v žádné streamovací službě v této zemi.
+11	Zobrazit všechny nabídky ↗
+12	🎵 Soundtrack
+13	▶ Soundtrack na Spotify
+14	Data: TMDB · Streamování: JustWatch
+15	{n} h
+16	{n} min
+17	Řady: {n}
+18	Řady: {n}
+19	Žádná další doporučení. Posuň víc titulů doprava a ohodnoť je – Sofaclub ti pak najde další.
+20	V této kategorii jsi prošel vše! 🎉 Vyber nahoře jinou.
+21	VIDĚNO
+22	NIC PRO MĚ
+23	CHCI VIDĚT
+24	📌 Chci vidět
+25	🙅 Nic pro mě
+26	⏭ Později
+27	👁 Viděno
+28	Jak se ti líbilo „{titel}“?
+29	Není co vrátit
+30	↩️ Vráceno:
+31	✕ Zavřít
+32	Trailer nenalezen 🤷
+33	Zavřít
+34	📚 Přidat do seznamu
+35	🎬 Další videa
+36	📖 Tvůj deník
+37	Viděno dne
+38	Tvoje myšlenky / recenze (volitelné) …
+39	Obsahuje spoilery (pro ostatní rozmazané)
+40	Uložit
+41	📖 Deník uložen
+42	🔒 Vidíš to jen ty.
+43	🌍 Tví sledující vidí hodnocení a recenzi.
+44	📺 Tvůj postup
+45	Řada {n}
+46	✓ Viděno do řady {n}
+47	Postup vynulován
+48	Klepni na poslední řadu, kterou jsi dokoukal.
+49	📅 Další díl: {datum}
+50	⬇️ Tvoje data byla stažena
+51	Opravdu smazat účet?\n\nVšechna tvoje hodnocení, seznamy a nastavení budou trvale smazány. Tuto akci nelze vrátit.
+52	Pro jistotu napiš {wort}
+53	SMAZAT
+54	Zrušeno
+55	Tvůj účet a všechna data byla smazána.
+56	🎉 Swipujte spolu
+57	Filmový večer? Všichni swipují stejné karty – jakmile všichni dají 👍, máte shodu!
+58	Spustit kolo
+59	Připojit se kódem
+60	Vyber si uživatelské jméno, aby tě přátelé našli.
+61	＋ Vybrat uživatelské jméno
+62	🔍 Najít přátele
+63	Hledat uživatelské jméno …
+64	Nikdo nenalezen.
+65	⏳ Načítám novinky …
+66	👥 Sleduješ ({n})
+67	Zatím nikoho. Vyhledej nahoře uživatelská jména svých přátel.
+68	📰 Novinky
+69	Zatím žádná aktivita.
+70	ohodnotil(a)
+71	:
+72	⏳ Načítám profil …
+73	Profil nenalezen
+74	✓ Sleduješ
+75	＋ Sledovat
+76	🔒 Tento profil je soukromý.
+77	Shoda {n} %
+78	Shoda vkusu podle {n} titulů, které jste oba ohodnotili
+79	Shoda vkusu
+80	Ohodnoťte aspoň 3 stejné tituly, ať vidíte, jak moc se váš vkus shoduje (zatím {n}).
+81	💡 Tipy od @{name}
+82	📚 Seznamy
+83	📖 Naposledy viděno
+84	Kód kola (6 znaků):
+85	Kód nenalezen
+86	Sdílej tento kód s přáteli:
+87	📤 Sdílet kód
+88	🎬 Vyberme spolu film v Sofaclubu! Kód: {code}
+89	📋 Zkopírováno
+90	👥 Účastníci ({n}):
+91	ty
+92	host
+93	čekám na přátele …
+94	🎉 SHODA! Všichni chtějí:
+95	🎉 Shoda:
+96	Zadej e-mail a heslo o délce aspoň 8 znaků.
+97	⏳ Přihlašuji …
+98	Nejdřív potvrď e-mail (odkaz v doručené poště, možná ve spamu).
+99	Přihlášení selhalo: špatný e-mail nebo heslo.
+100	⏳ Vytvářím účet …
+101	📧 Skoro hotovo! Otevři potvrzovací odkaz v e-mailu (možná ve spamu). Pak se tady přihlas.
+102	Nejdřív nahoře zadej e-mail.
+103	📧 Pokud účet existuje, brzy ti přijde e-mail pro obnovení hesla.
+104	Aspoň 8 znaků.
+105	✅ Heslo změněno
+106	Opravdu se odhlásit?
+107	Přihlášen(a) jako {email}
+108	⏳ Načítám služby …
+109	✅ Uloženo služeb: {n}
+110	✅ Uloženo
+111	❌ Neuloženo:
+112	👋 Vyber svá předplatná
+113	Převzít filmy ze staré verze?
+114	Zadej STARÉ heslo do aplikace (nebo „Zrušit“).
+115	⏳ Převádím tvé filmy ze staré verze …
+116	Stará data:
+117	Otevři aplikaci znovu a zkus to ještě jednou
+118	✅ Převzato: {g} viděných titulů a {m} v seznamu k vidění
+119	Seznamy
+120	⏳ Hledám …
+121	Nic nenalezeno 🤷
+122	Zatím nic uloženo. Posuň kartu nahoru v záložce 🃏 Objevovat nebo klepni na „📌 Uložit“.
+123	Už viděno? Ohodnoť ⭐ – titul se přesune do „Viděno“.
+124	▶ Teď v tvých předplatných ({n})
+125	Další
+126	Zatím tu nic není. Nejrychleji to jde v záložce 🃏 Objevovat: prostě swipuj!
+127	{sterne} uloženo pro „{titel}“
+128	Odebrat „{titel}“ ze seznamu?
+129	📌 Uloženo:
+130	Odebráno ze seznamu k vidění
+131	📌 Uloženo ✓
+132	📌 Uložit
+133	▶ V předplatném:
+134	✕ Odebrat
+135	🎭 Obsazení a režie
+136	jako sám sebe
+137	🍿 Podobné tituly
+138	ve {n} letech
+139	Viděl(a) jsi {a} z {b} titulů
+140	Tvoje průměrné hodnocení: {n} ★
+141	⭐ Známý z
+142	🎬 Všechny tituly ({n})
+143	Zatím žádný neviděn.
+144	Znáš všechny! 🏆
+145	Data: TMDB
+146	＋ Nový seznam
+147	⏳ Načítám seznamy …
+148	Zatím žádné seznamy. Vytvoř třeba „Nejlepší horory“ nebo „Na koukání s přáteli“.
+149	Titulů: {n}
+150	🌍 veřejný
+151	🔒 soukromý
+152	Název nového seznamu:
+153	📚 Seznam „{name}“ vytvořen
+154	⏳ Načítám seznam …
+155	Seznam nenalezen
+156	od @{name}
+157	🌍 Veřejný
+158	🔒 Soukromý
+159	✏️ Přejmenovat
+160	Nový název:
+161	Smazat seznam „{name}“?
+162	Seznam smazán
+163	Přidání titulů: na stránce filmu klepni na „📚 Přidat do seznamu“.
+164	📚 Přidat do seznamu
+165	Odebráno z „{name}“
+166	📚 Přidáno do „{name}“
+167	Zatím nic viděno – swipuj v záložce 🃏 Objevovat!
+168	Ohodnoť pár titulů a uvidíš tu svoje statistiky.
+169	⏳ Počítám délky a žánry …
+170	viděných titulů
+171	{n} h
+172	zhlédnuto (seriály odhadem)
+173	tvoje průměrné hodnocení
+174	titulů v roce {jahr}
+175	🎭 Oblíbené žánry
+176	⭐ Tvoje hodnocení
+177	🏆 Tvoje tituly s 5 hvězdami
+178	📤 Sdílet rok {jahr}
+179	🎬 Můj rok v Sofaclubu {jahr}: titulů {n}, celkem {h} hodin
+180	oblíbený žánr: {g}
+181	Top tituly: {liste}
+182	📋 Text zkopírován
+183	Zatím žádné seriály. Ohodnoť nebo ulož seriály a uvidíš tu svůj postup a nové řady.
+184	⏳ Kontroluji nové řady …
+185	🆕 Nová řada!
+186	Viděna řada {a} z {b}
+187	✔ Seriál ukončen
+188	Řady
+189	🆕 Nové řady pro tebe
+190	📺 Všechny tvé seriály
+191	Vyber si uživatelské jméno (3–20 znaků: a–z, 0–9, _):
+192	Povoleno jen a–z, 0–9 a _, 3 až 20 znaků.
+193	Bohužel, „{name}“ je už obsazené.
+194	👋 Ahoj @{name}!
+195	Bez uživatelského jména je vše soukromé. S uživatelským jménem tě přátelé najdou.
+196	Uživatelské jméno: @{name}
+197	✏️ Změnit
+198	🔒 Soukromý profil
+199	Když je zapnuto: nikdo kromě tebe nevidí tvá hodnocení a seznamy.
+200	🔒 Profil je teď soukromý
+201	🌍 Profil je teď veřejný
+202	🍿 Co už jsi viděl(a)?
+203	Klepni na tituly, které znáš, a dej hvězdy. Po {n} hodnoceních Sofaclub ví, co tě baví.
+204	{a} z {b}
+205	Přeskočit
+206	Dál k tvým doporučením ›
+207	✨ Tvá osobní doporučení jsou připravena
+208	Předplatné
+209	Půjčit
+210	Koupit
+211	Režie
+212	Tvůrce
+213	Scénář
+214	Herectví
+215	Vše
+216	✓ Viděno
+217	Ještě neviděno
+218	viděno
+219	sledujících
+220	filmy
+221	seriály
+222	k vidění
+223	Nastavení
+224	Vítej 🍿
+225	Zapisuj filmy a seriály, objevuj nové a zjisti, kde je streamovat.
+226	E-mail
+227	Heslo (min. 8 znaků)
+228	Přihlásit se
+229	Vytvořit nový účet
+230	Zapomenuté heslo?
+231	Nové heslo
+232	Nové heslo (min. 8 znaků)
+233	✨ Pro tebe
+234	🔥 Oblíbené
+235	🏆 Klasika
+236	📺 Seriály
+237	🏆 Top seriály
+238	💥 Akční
+239	😂 Komedie
+240	🎭 Drama
+241	🚀 Sci-fi
+242	🔪 Thriller
+243	🕵️ Krimi
+244	👻 Horor
+245	🧸 Animované
+246	💕 Romantické
+247	🌍 Dokumenty
+248	📺 Jen moje služby
+249	Vrátit
+250	Nic pro mě
+251	Chci vidět
+252	Viděno
+253	Rozhodnout později ›
+254	nic pro mě ·
+255	chci vidět ·
+256	viděno a ohodnotit
+257	Klepnutí = detail · podržení = trailer
+258	Hledat film nebo seriál …
+259	Prostě začni psát – výsledky se zobrazí samy.
+260	📌 K vidění
+261	📚 Moje seznamy
+262	📖 Deník
+263	🖼️ Mřížka
+264	📊 Statistiky
+265	🎬 Filmy
+266	Data o filmech a seriálech: TMDB · Data o streamování: JustWatch
+267	Objevovat
+268	Hledat
+269	Přátelé
+270	Profil
+271	Hotovo
+272	🌍 Země
+273	Pro nabídky streamování a tvé služby.
+274	Země pro nabídky streamování
+275	🗣️ Jazyk
+276	Jazyk
+277	Automaticky (podle země)
+278	📺 Moje služby
+279	Klepni na svá streamovací předplatná. Sofaclub ti pak nejdřív ukáže, co můžeš sledovat bez příplatku.
+280	👤 Profil a soukromí
+281	🔐 Účet a data
+282	Odhlásit se
+283	⬇️ Stáhnout moje data
+284	🗑️ Smazat účet
+285	ℹ️ O Sofaclubu
+286	Ochrana soukromí a právní informace
+287	Tento produkt používá API TMDB, ale není podporován ani certifikován TMDB.
+288	Nabídky streamování: JustWatch · Trailery: YouTube
+289	‹ Zpět
+290	Jak se ti líbil?
+291	Poloviční hvězdy: klepni na levou část hvězdy
+292	Zrušit
+293	Bez hodnocení
+294	Protože jsi dal(a) „{titel}“ {sterne}

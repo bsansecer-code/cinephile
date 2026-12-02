@@ -1,0 +1,295 @@
+0	📺 Serialas
+1	🎬 Filmas
+2	Serijos: {n}
+3	apie {n} min/serija
+4	Originalus pavadinimas:
+5	Tavo įvertinimas:
+6	Apie ką tai?
+7	Aprašymo nėra.
+8	🎞️ Anonsas
+9	📺 Kur žiūrėti?
+10	Šiuo metu nėra jokioje transliacijų paslaugoje šioje šalyje.
+11	Žiūrėti visus pasiūlymus ↗
+12	🎵 Garso takelis
+13	▶ Garso takelis „Spotify“
+14	Duomenys: TMDB · Transliacijos: JustWatch
+15	{n} val.
+16	{n} min.
+17	Sezonai: {n}
+18	Sezonai: {n}
+19	Daugiau rekomendacijų nėra. Perbrauk daugiau pavadinimų į dešinę ir įvertink juos – tada Sofaclub ras daugiau.
+20	Peržiūrėjai viską šioje kategorijoje! 🎉 Viršuje pasirink kitą.
+21	MATYTA
+22	NE MAN
+23	NORIU PAMATYTI
+24	📌 Noriu pamatyti
+25	🙅 Ne man
+26	⏭ Vėliau
+27	👁 Matyta
+28	Kaip patiko „{titel}“?
+29	Nėra ką atšaukti
+30	↩️ Atšaukta:
+31	✕ Uždaryti
+32	Anonsas nerastas 🤷
+33	Uždaryti
+34	📚 Įtraukti į sąrašą
+35	🎬 Daugiau vaizdo įrašų
+36	📖 Tavo dienoraštis
+37	Matyta
+38	Tavo mintys / recenzija (nebūtina) …
+39	Yra atskleidimų (kitiems sulieta)
+40	Išsaugoti
+41	📖 Dienoraštis išsaugotas
+42	🔒 Tai matai tik tu.
+43	🌍 Tavo sekėjai mato įvertinimą ir recenziją.
+44	📺 Tavo pažanga
+45	{n} sezonas
+46	✓ Matyta iki {n} sezono
+47	Pažanga atstatyta
+48	Paliesk paskutinį sezoną, kurį pažiūrėjai iki galo.
+49	📅 Kita serija: {datum}
+50	⬇️ Tavo duomenys atsisiųsti
+51	Tikrai ištrinti paskyrą?\n\nVisi tavo įvertinimai, sąrašai ir nustatymai bus ištrinti visam laikui. To negalima atšaukti.
+52	Saugumo dėlei įvesk {wort}
+53	IŠTRINTI
+54	Atšaukta
+55	Tavo paskyra ir visi duomenys ištrinti.
+56	🎉 Braukite kartu
+57	Filmų vakaras? Visi braukia tas pačias korteles – kai visi sako 👍, turite atitikmenį!
+58	Pradėti raundą
+59	Prisijungti su kodu
+60	Pasirink naudotojo vardą, kad draugai tave rastų.
+61	＋ Pasirinkti naudotojo vardą
+62	🔍 Rasti draugų
+63	Ieškoti naudotojo vardo …
+64	Nieko nerasta.
+65	⏳ Įkeliamos naujienos …
+66	👥 Seki ({n})
+67	Dar nieko. Viršuje ieškok draugų naudotojų vardų.
+68	📰 Naujienos
+69	Dar nėra veiklos.
+70	įvertino
+71	:
+72	⏳ Įkeliamas profilis …
+73	Profilis nerastas
+74	✓ Seki
+75	＋ Sekti
+76	🔒 Šis profilis privatus.
+77	{n} % atitikmuo
+78	Skonio atitikmuo pagal {n} pavadinimus, kuriuos abu įvertinote
+79	Skonio atitikmuo
+80	Įvertinkite bent 3 tuos pačius pavadinimus, kad pamatytumėte, kiek sutampa jūsų skonis (kol kas {n}).
+81	💡 Patarimai nuo @{name}
+82	📚 Sąrašai
+83	📖 Neseniai matyta
+84	Raundo kodas (6 simboliai):
+85	Kodas nerastas
+86	Pasidalyk šiuo kodu su draugais:
+87	📤 Dalytis kodu
+88	🎬 Išsirinkime filmą kartu Sofaclub! Kodas: {code}
+89	📋 Nukopijuota
+90	👥 Dalyviai ({n}):
+91	tu
+92	svečias
+93	laukiame draugų …
+94	🎉 ATITIKMUO! Visi nori:
+95	🎉 Atitikmuo:
+96	Įvesk el. paštą ir bent 8 simbolių slaptažodį.
+97	⏳ Prisijungiama …
+98	Pirmiausia patvirtink el. paštą (nuoroda gautuosiuose, gal šlamšte).
+99	Nepavyko prisijungti: neteisingas el. paštas arba slaptažodis.
+100	⏳ Kuriama paskyra …
+101	📧 Beveik baigta! Atidaryk patvirtinimo nuorodą el. laiške (gal šlamšte). Tada prisijunk čia.
+102	Pirmiausia viršuje įvesk el. paštą.
+103	📧 Jei paskyra yra, netrukus gausi laišką slaptažodžiui atkurti.
+104	Bent 8 simboliai.
+105	✅ Slaptažodis pakeistas
+106	Tikrai atsijungti?
+107	Prisijungta kaip {email}
+108	⏳ Įkeliamos paslaugos …
+109	✅ Išsaugota paslaugų: {n}
+110	✅ Išsaugota
+111	❌ Neišsaugota:
+112	👋 Pasirink savo prenumeratas
+113	Perkelti filmus iš senos versijos?
+114	Įvesk SENĄ programėlės slaptažodį (arba „Atšaukti“).
+115	⏳ Perkeliami tavo filmai iš senos versijos …
+116	Seni duomenys:
+117	Atidaryk programėlę iš naujo ir bandyk dar kartą
+118	✅ Perkelta: {g} matytų pavadinimų ir {m} žiūrėjimo sąraše
+119	Sąrašai
+120	⏳ Ieškoma …
+121	Nieko nerasta 🤷
+122	Dar nieko neišsaugota. Skiltyje 🃏 Atrask perbrauk kortelę aukštyn arba paliesk „📌 Išsaugoti“.
+123	Jau matei? Įvertink ⭐ – pavadinimas pereis į „Matyta“.
+124	▶ Dabar tavo prenumeratose ({n})
+125	Kiti
+126	Čia dar nieko nėra. Greičiausia – skiltyje 🃏 Atrask: tiesiog brauk!
+127	{sterne} išsaugota: „{titel}“
+128	Pašalinti „{titel}“ iš sąrašo?
+129	📌 Išsaugota:
+130	Pašalinta iš žiūrėjimo sąrašo
+131	📌 Išsaugota ✓
+132	📌 Išsaugoti
+133	▶ Prenumeratoje:
+134	✕ Pašalinti
+135	🎭 Aktoriai ir režisūra
+136	kaip pats save
+137	🍿 Panašūs pavadinimai
+138	{n} m.
+139	Matei {a} iš {b} pavadinimų
+140	Tavo vidutinis įvertinimas: {n} ★
+141	⭐ Žinomas iš
+142	🎬 Visi pavadinimai ({n})
+143	Dar nė vieno nematei.
+144	Matei visus! 🏆
+145	Duomenys: TMDB
+146	＋ Naujas sąrašas
+147	⏳ Įkeliami sąrašai …
+148	Dar nėra sąrašų. Sukurk, pvz., „Geriausi siaubo filmai“ arba „Žiūrėti su draugais“.
+149	Pavadinimai: {n}
+150	🌍 viešas
+151	🔒 privatus
+152	Naujo sąrašo pavadinimas:
+153	📚 Sąrašas „{name}“ sukurtas
+154	⏳ Įkeliamas sąrašas …
+155	Sąrašas nerastas
+156	sukūrė @{name}
+157	🌍 Viešas
+158	🔒 Privatus
+159	✏️ Pervadinti
+160	Naujas pavadinimas:
+161	Ištrinti sąrašą „{name}“?
+162	Sąrašas ištrintas
+163	Pavadinimų įtraukimas: filmo puslapyje paliesk „📚 Įtraukti į sąrašą“.
+164	📚 Įtraukti į sąrašą
+165	Pašalinta iš „{name}“
+166	📚 Įtraukta į „{name}“
+167	Dar nieko nematyta – brauk skiltyje 🃏 Atrask!
+168	Įvertink kelis pavadinimus ir čia matysi savo statistiką.
+169	⏳ Skaičiuojama trukmė ir žanrai …
+170	matyti pavadinimai
+171	{n} val.
+172	žiūrėta (serialai apytiksliai)
+173	tavo vidutinis įvertinimas
+174	pavadinimai {jahr} m.
+175	🎭 Mėgstamiausi žanrai
+176	⭐ Tavo įvertinimai
+177	🏆 Tavo 5 žvaigždučių pavadinimai
+178	📤 Dalytis {jahr} m. apžvalga
+179	🎬 Mano Sofaclub metai {jahr}: pavadinimų {n}, iš viso {h} val.
+180	mėgstamiausias žanras: {g}
+181	Geriausi: {liste}
+182	📋 Tekstas nukopijuotas
+183	Dar nėra serialų. Įvertink arba išsaugok serialus ir čia matysi pažangą bei naujus sezonus.
+184	⏳ Tikrinami nauji sezonai …
+185	🆕 Naujas sezonas!
+186	Matytas {a} sezonas iš {b}
+187	✔ Serialas baigtas
+188	Sezonai
+189	🆕 Nauji sezonai tau
+190	📺 Visi tavo serialai
+191	Pasirink naudotojo vardą (3–20 simbolių: a–z, 0–9, _):
+192	Leidžiama tik a–z, 0–9 ir _, nuo 3 iki 20 simbolių.
+193	Deja, „{name}“ jau užimtas.
+194	👋 Labas, @{name}!
+195	Be naudotojo vardo viskas privatu. Su naudotojo vardu draugai gali tave rasti.
+196	Naudotojo vardas: @{name}
+197	✏️ Keisti
+198	🔒 Privatus profilis
+199	Kai įjungta: niekas, išskyrus tave, nemato tavo įvertinimų ir sąrašų.
+200	🔒 Profilis dabar privatus
+201	🌍 Profilis dabar viešas
+202	🍿 Ką jau matei?
+203	Paliesk žinomus pavadinimus ir duok žvaigždučių. Po {n} įvertinimų Sofaclub žinos, kas tau patinka.
+204	{a} iš {b}
+205	Praleisti
+206	Į tavo rekomendacijas ›
+207	✨ Tavo asmeninės rekomendacijos paruoštos
+208	Prenumerata
+209	Nuoma
+210	Pirkimas
+211	Režisūra
+212	Kūrėjas
+213	Scenarijus
+214	Vaidyba
+215	Visi
+216	✓ Matyti
+217	Dar nematyti
+218	matyta
+219	sekėjų
+220	filmai
+221	serialai
+222	žiūrėjimo sąrašas
+223	Nustatymai
+224	Sveiki 🍿
+225	Žymėk filmus ir serialus, atrask naujų ir sužinok, kur juos rodo.
+226	El. paštas
+227	Slaptažodis (bent 8 simboliai)
+228	Prisijungti
+229	Kurti naują paskyrą
+230	Pamiršai slaptažodį?
+231	Naujas slaptažodis
+232	Naujas slaptažodis (bent 8 simboliai)
+233	✨ Tau
+234	🔥 Populiaru
+235	🏆 Klasika
+236	📺 Serialai
+237	🏆 Geriausi serialai
+238	💥 Veiksmo
+239	😂 Komedija
+240	🎭 Drama
+241	🚀 Mokslinė fantastika
+242	🔪 Trileris
+243	🕵️ Kriminalinis
+244	👻 Siaubo
+245	🧸 Animacija
+246	💕 Romantika
+247	🌍 Dokumentika
+248	📺 Tik mano paslaugos
+249	Atšaukti
+250	Ne man
+251	Noriu pamatyti
+252	Matyta
+253	Nuspręsti vėliau ›
+254	ne man ·
+255	noriu pamatyti ·
+256	matyta ir įvertinti
+257	Palietimas = išsami informacija · laikymas = anonsas
+258	Ieškoti filmo ar serialo …
+259	Tiesiog pradėk rašyti – rezultatai pasirodys patys.
+260	📌 Žiūrėjimo sąrašas
+261	📚 Mano sąrašai
+262	📖 Dienoraštis
+263	🖼️ Tinklelis
+264	📊 Statistika
+265	🎬 Filmai
+266	Filmų ir serialų duomenys: TMDB · Transliacijų duomenys: JustWatch
+267	Atrask
+268	Paieška
+269	Draugai
+270	Profilis
+271	Atlikta
+272	🌍 Šalis
+273	Transliacijų pasiūlymams ir tavo paslaugoms.
+274	Šalis transliacijų pasiūlymams
+275	🗣️ Kalba
+276	Kalba
+277	Automatiškai (pagal šalį)
+278	📺 Mano paslaugos
+279	Paliesk savo transliacijų prenumeratas. Sofaclub pirmiausia rodys, ką gali žiūrėti be papildomų išlaidų.
+280	👤 Profilis ir privatumas
+281	🔐 Paskyra ir duomenys
+282	Atsijungti
+283	⬇️ Atsisiųsti mano duomenis
+284	🗑️ Ištrinti paskyrą
+285	ℹ️ Apie Sofaclub
+286	Privatumas ir teisinė informacija
+287	Šis produktas naudoja TMDB API, tačiau TMDB jo nepalaiko ir nesertifikavo.
+288	Transliacijų pasiūlymai: JustWatch · Anonsai: YouTube
+289	‹ Atgal
+290	Kaip patiko?
+291	Pusė žvaigždutės: paliesk kairę žvaigždutės pusę
+292	Atšaukti
+293	Be įvertinimo
+294	Nes davei „{titel}“ {sterne}

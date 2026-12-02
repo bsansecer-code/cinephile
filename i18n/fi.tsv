@@ -1,0 +1,295 @@
+0	📺 Sarja
+1	🎬 Elokuva
+2	{n} jaksoa
+3	n. {n} min/jakso
+4	Alkuperäinen nimi:
+5	Arviosi:
+6	Mistä se kertoo?
+7	Kuvausta ei ole saatavilla.
+8	🎞️ Traileri
+9	📺 Missä katsoa?
+10	Ei tällä hetkellä missään suoratoistopalvelussa tässä maassa.
+11	Näytä kaikki tarjoukset ↗
+12	🎵 Soundtrack
+13	▶ Soundtrack Spotifyssa
+14	Tiedot: TMDB · Suoratoisto: JustWatch
+15	{n} t
+16	{n} min
+17	{n} kausi
+18	{n} kautta
+19	Ei enempää suosituksia. Pyyhkäise lisää nimikkeitä oikealle ja arvioi ne – niin Sofaclub löytää sinulle lisää.
+20	Olet käynyt läpi kaiken tässä kategoriassa! 🎉 Valitse yläpuolelta toinen.
+21	NÄHTY
+22	EI MINULLE
+23	HALUAN NÄHDÄ
+24	📌 Haluan nähdä
+25	🙅 Ei minulle
+26	⏭ Myöhemmin
+27	👁 Nähty
+28	Millainen oli ”{titel}”?
+29	Ei mitään kumottavaa
+30	↩️ Kumottu:
+31	✕ Sulje
+32	Traileria ei löytynyt 🤷
+33	Sulje
+34	📚 Lisää listaan
+35	🎬 Lisää videoita
+36	📖 Päiväkirjasi
+37	Nähty
+38	Ajatuksesi / arvostelu (valinnainen) …
+39	Sisältää juonipaljastuksia (sumennetaan muilta)
+40	Tallenna
+41	📖 Päiväkirja tallennettu
+42	🔒 Vain sinä näet tämän.
+43	🌍 Seuraajasi näkevät arvion ja arvostelun.
+44	📺 Edistymisesi
+45	Kausi {n}
+46	✓ Nähty kauteen {n} asti
+47	Edistyminen nollattu
+48	Napauta viimeistä kautta, jonka olet katsonut loppuun.
+49	📅 Seuraava jakso: {datum}
+50	⬇️ Tietosi on ladattu
+51	Poistetaanko tili varmasti?\n\nKaikki arviosi, listasi ja asetuksesi poistetaan pysyvästi. Tätä ei voi perua.
+52	Varmuuden vuoksi kirjoita {wort}
+53	POISTA
+54	Peruttu
+55	Tilisi ja kaikki tiedot on poistettu.
+56	🎉 Pyyhkäiskää yhdessä
+57	Leffailta? Kaikki pyyhkäisevät samoja kortteja – kun kaikki sanovat 👍, teillä on osuma!
+58	Aloita kierros
+59	Liity koodilla
+60	Valitse käyttäjänimi, jotta ystävät löytävät sinut.
+61	＋ Valitse käyttäjänimi
+62	🔍 Etsi ystäviä
+63	Hae käyttäjänimeä …
+64	Ketään ei löytynyt.
+65	⏳ Ladataan uutisia …
+66	👥 Seuraat ({n})
+67	Ei vielä ketään. Hae ystäviesi käyttäjänimiä yllä.
+68	📰 Uutiset
+69	Ei vielä toimintaa.
+70	arvioi
+71	:
+72	⏳ Ladataan profiilia …
+73	Profiilia ei löytynyt
+74	✓ Seuraat
+75	＋ Seuraa
+76	🔒 Tämä profiili on yksityinen.
+77	{n} % osuma
+78	Makuosuma {n} yhteisesti arvioidun nimikkeen perusteella
+79	Makuosuma
+80	Arvioikaa vähintään 3 samaa nimikettä nähdäksenne, kuinka hyvin makunne sopivat yhteen (tähän mennessä {n}).
+81	💡 Vinkit käyttäjältä @{name}
+82	📚 Listat
+83	📖 Viimeksi nähdyt
+84	Kierroksen koodi (6 merkkiä):
+85	Koodia ei löytynyt
+86	Jaa tämä koodi ystävillesi:
+87	📤 Jaa koodi
+88	🎬 Valitaan elokuva yhdessä Sofaclubissa! Koodi: {code}
+89	📋 Kopioitu
+90	👥 Mukana {n}:
+91	sinä
+92	vieras
+93	odotetaan ystäviä …
+94	🎉 OSUMA! Kaikki haluavat:
+95	🎉 Osuma:
+96	Anna sähköposti ja vähintään 8 merkin salasana.
+97	⏳ Kirjaudutaan …
+98	Vahvista ensin sähköpostisi (linkki postilaatikossa, ehkä roskapostissa).
+99	Kirjautuminen epäonnistui: väärä sähköposti tai salasana.
+100	⏳ Luodaan tiliä …
+101	📧 Melkein valmista! Avaa vahvistuslinkki sähköpostistasi (ehkä roskapostissa). Kirjaudu sitten tästä.
+102	Anna ensin sähköpostisi yllä.
+103	📧 Jos tili on olemassa, saat pian sähköpostin salasanan vaihtamiseksi.
+104	Vähintään 8 merkkiä.
+105	✅ Salasana vaihdettu
+106	Kirjaudutaanko varmasti ulos?
+107	Kirjautuneena: {email}
+108	⏳ Ladataan palveluita …
+109	✅ {n} palvelu(a) tallennettu
+110	✅ Tallennettu
+111	❌ Ei tallennettu:
+112	👋 Valitse tilauksesi
+113	Siirretäänkö elokuvat vanhasta versiosta?
+114	Anna VANHA sovelluksen salasana (tai ”Peruuta”).
+115	⏳ Siirretään elokuviasi vanhasta versiosta …
+116	Vanhat tiedot:
+117	Avaa sovellus uudelleen ja yritä uudestaan
+118	✅ Siirretty {g} nähtyä nimikettä ja {m} katselulistalta
+119	Listat
+120	⏳ Haetaan …
+121	Mitään ei löytynyt 🤷
+122	Ei vielä mitään tallennettuna. Pyyhkäise kortti ylös 🃏 Löydä-välilehdellä tai napauta ”📌 Tallenna”.
+123	Jo nähty? Arvioi ⭐ – nimike siirtyy kohtaan ”Nähty”.
+124	▶ Nyt tilauksissasi ({n})
+125	Muut
+126	Täällä ei ole vielä mitään. Nopeimmin onnistuu 🃏 Löydä-välilehdellä: ala pyyhkäistä!
+127	{sterne} tallennettu: ”{titel}”
+128	Poistetaanko ”{titel}” listalta?
+129	📌 Tallennettu:
+130	Poistettu katselulistalta
+131	📌 Tallennettu ✓
+132	📌 Tallenna
+133	▶ Sisältyy:
+134	✕ Poista
+135	🎭 Näyttelijät ja ohjaus
+136	itsenään
+137	🍿 Samankaltaisia
+138	{n}-vuotiaana
+139	Olet nähnyt {a}/{b} nimikettä
+140	Keskiarviosi: {n} ★
+141	⭐ Tunnettu teoksista
+142	🎬 Kaikki nimikkeet ({n})
+143	Ei vielä yhtään nähty.
+144	Olet nähnyt kaikki! 🏆
+145	Tiedot: TMDB
+146	＋ Uusi lista
+147	⏳ Ladataan listoja …
+148	Ei vielä listoja. Luo esim. ”Parhaat kauhuelokuvat” tai ”Katsottavaa ystävien kanssa”.
+149	{n} nimikettä
+150	🌍 julkinen
+151	🔒 yksityinen
+152	Uuden listan nimi:
+153	📚 Lista ”{name}” luotu
+154	⏳ Ladataan listaa …
+155	Listaa ei löytynyt
+156	tekijä @{name}
+157	🌍 Julkinen
+158	🔒 Yksityinen
+159	✏️ Nimeä uudelleen
+160	Uusi nimi:
+161	Poistetaanko lista ”{name}”?
+162	Lista poistettu
+163	Nimikkeiden lisääminen: napauta elokuvan tietosivulla ”📚 Lisää listaan”.
+164	📚 Lisää listaan
+165	Poistettu listalta ”{name}”
+166	📚 Lisätty listaan ”{name}”
+167	Ei vielä mitään nähty – pyyhkäise 🃏 Löydä-välilehdellä!
+168	Arvioi muutama nimike, niin näet tilastosi täällä.
+169	⏳ Lasketaan kestoja ja lajityyppejä …
+170	nimikettä nähty
+171	{n} t
+172	katsottu (sarjat arvioitu)
+173	keskiarviosi
+174	nimikettä vuonna {jahr}
+175	🎭 Lempilajityypit
+176	⭐ Arviosi
+177	🏆 5 tähden nimikkeesi
+178	📤 Jaa vuosikatsaus {jahr}
+179	🎬 Sofaclub-vuoteni {jahr}: {n} nimikettä, yhteensä {h} tuntia
+180	lempilajityyppi: {g}
+181	Parhaat: {liste}
+182	📋 Teksti kopioitu
+183	Ei vielä sarjoja. Arvioi tai tallenna sarjoja, niin näet täällä edistymisesi ja uudet kaudet.
+184	⏳ Tarkistetaan uusia kausia …
+185	🆕 Uusi kausi!
+186	Kausi {a}/{b} nähty
+187	✔ Sarja päättynyt
+188	Kaudet
+189	🆕 Uusia kausia sinulle
+190	📺 Kaikki sarjasi
+191	Valitse käyttäjänimi (3–20 merkkiä: a–z, 0–9, _):
+192	Vain a–z, 0–9 ja _ sallittu, 3–20 merkkiä.
+193	Valitettavasti ”{name}” on jo varattu.
+194	👋 Hei @{name}!
+195	Ilman käyttäjänimeä kaikki on yksityistä. Käyttäjänimen avulla ystävät löytävät sinut.
+196	Käyttäjänimi: @{name}
+197	✏️ Muuta
+198	🔒 Yksityinen profiili
+199	Kun päällä: kukaan muu kuin sinä ei näe arvioitasi ja listojasi.
+200	🔒 Profiili on nyt yksityinen
+201	🌍 Profiili on nyt julkinen
+202	🍿 Mitä olet jo nähnyt?
+203	Napauta tuntemiasi nimikkeitä ja anna tähtiä. {n} arvion jälkeen Sofaclub tietää, mistä pidät.
+204	{a}/{b}
+205	Ohita
+206	Suosituksiisi ›
+207	✨ Henkilökohtaiset suosituksesi ovat valmiina
+208	Tilaus
+209	Vuokraa
+210	Osta
+211	Ohjaus
+212	Luoja
+213	Käsikirjoitus
+214	Näyttelijä
+215	Kaikki
+216	✓ Nähty
+217	Ei vielä nähty
+218	nähty
+219	seuraajaa
+220	elokuvaa
+221	sarjaa
+222	katselulista
+223	Asetukset
+224	Tervetuloa 🍿
+225	Kirjaa elokuvat ja sarjat, löydä uutta ja katso, missä niitä voi katsoa.
+226	Sähköposti
+227	Salasana (väh. 8 merkkiä)
+228	Kirjaudu sisään
+229	Luo uusi tili
+230	Unohditko salasanan?
+231	Uusi salasana
+232	Uusi salasana (väh. 8 merkkiä)
+233	✨ Sinulle
+234	🔥 Suositut
+235	🏆 Klassikot
+236	📺 Sarjat
+237	🏆 Huippusarjat
+238	💥 Toiminta
+239	😂 Komedia
+240	🎭 Draama
+241	🚀 Scifi
+242	🔪 Trilleri
+243	🕵️ Rikos
+244	👻 Kauhu
+245	🧸 Animaatio
+246	💕 Romantiikka
+247	🌍 Dokumentti
+248	📺 Vain omat palveluni
+249	Kumoa
+250	Ei minulle
+251	Haluan nähdä
+252	Nähty
+253	Päätä myöhemmin ›
+254	ei minulle ·
+255	haluan nähdä ·
+256	nähty ja arvioi
+257	Napauta = tiedot · pidä painettuna = traileri
+258	Hae elokuvaa tai sarjaa …
+259	Ala vain kirjoittaa – tulokset näkyvät automaattisesti.
+260	📌 Katselulista
+261	📚 Omat listat
+262	📖 Päiväkirja
+263	🖼️ Ruudukko
+264	📊 Tilastot
+265	🎬 Elokuvat
+266	Elokuva- ja sarjatiedot: TMDB · Suoratoistotiedot: JustWatch
+267	Löydä
+268	Haku
+269	Ystävät
+270	Profiili
+271	Valmis
+272	🌍 Maa
+273	Suoratoistotarjontaa ja palveluitasi varten.
+274	Maa suoratoistotarjontaa varten
+275	🗣️ Kieli
+276	Kieli
+277	Automaattinen (maan mukaan)
+278	📺 Omat palvelut
+279	Napauta suoratoistotilauksiasi. Sofaclub näyttää sitten ensin, mitä voit katsoa ilman lisämaksua.
+280	👤 Profiili ja yksityisyys
+281	🔐 Tili ja tiedot
+282	Kirjaudu ulos
+283	⬇️ Lataa tietoni
+284	🗑️ Poista tili
+285	ℹ️ Tietoa Sofaclubista
+286	Tietosuoja ja oikeudelliset tiedot
+287	Tämä tuote käyttää TMDB:n rajapintaa, mutta TMDB ei ole hyväksynyt tai sertifioinut sitä.
+288	Suoratoistotarjonta: JustWatch · Trailerit: YouTube
+289	‹ Takaisin
+290	Millainen se oli?
+291	Puolikkaat tähdet: napauta tähden vasenta puolta
+292	Peruuta
+293	Ilman arviota
+294	Koska annoit ”{titel}”-nimikkeelle {sterne}

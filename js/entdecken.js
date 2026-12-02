@@ -111,7 +111,7 @@ function swipeKarte(film, dahinter) {
     karte.append(w);
   }
   if (film.meineDienste && film.meineDienste.length) karte.append(dienstLogos(film.meineDienste));
-  if (film.grund) info.append(element('div', 'grund', '💡 ' + film.grund));
+  if (film.grund) info.append(element('div', 'grund', '💡 ' + (film.grundTitel ? t('Weil du „{titel}“ {sterne} gegeben hast', { titel: film.grundTitel, sterne: film.grundSterne }) : film.grund)));
   else if (film.beschreibung) info.append(element('div', 'kartenText', film.beschreibung));
   karte.append(info);
   if (!dahinter) wischenEinrichten(karte, film);

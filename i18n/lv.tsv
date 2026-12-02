@@ -1,0 +1,295 @@
+0	📺 Seriāls
+1	🎬 Filma
+2	Sērijas: {n}
+3	ap. {n} min/sērija
+4	Oriģinālais nosaukums:
+5	Tavs vērtējums:
+6	Par ko tas ir?
+7	Apraksts nav pieejams.
+8	🎞️ Treileris
+9	📺 Kur skatīties?
+10	Pašlaik nav pieejams nevienā straumēšanas pakalpojumā šajā valstī.
+11	Skatīt visus piedāvājumus ↗
+12	🎵 Skaņu celiņš
+13	▶ Skaņu celiņš Spotify
+14	Dati: TMDB · Straumēšana: JustWatch
+15	{n} h
+16	{n} min
+17	Sezonas: {n}
+18	Sezonas: {n}
+19	Vairāk ieteikumu nav. Pavelc vairāk nosaukumu pa labi un novērtē tos – tad Sofaclub atradīs vēl.
+20	Tu esi apskatījis visu šajā kategorijā! 🎉 Izvēlies citu augšā.
+21	REDZĒTS
+22	NAV MAN
+23	GRIBU REDZĒT
+24	📌 Gribu redzēt
+25	🙅 Nav man
+26	⏭ Vēlāk
+27	👁 Redzēts
+28	Kā tev patika „{titel}”?
+29	Nav ko atsaukt
+30	↩️ Atsaukts:
+31	✕ Aizvērt
+32	Treileris nav atrasts 🤷
+33	Aizvērt
+34	📚 Pievienot sarakstam
+35	🎬 Vairāk video
+36	📖 Tava dienasgrāmata
+37	Redzēts
+38	Tavas domas / recenzija (pēc izvēles) …
+39	Satur spoilerus (citiem izpludināts)
+40	Saglabāt
+41	📖 Dienasgrāmata saglabāta
+42	🔒 To redzi tikai tu.
+43	🌍 Tavi sekotāji redz vērtējumu un recenziju.
+44	📺 Tavs progress
+45	Sezona {n}
+46	✓ Redzēts līdz {n}. sezonai
+47	Progress atiestatīts
+48	Pieskaries pēdējai sezonai, ko noskatījies līdz galam.
+49	📅 Nākamā sērija: {datum}
+50	⬇️ Tavi dati ir lejupielādēti
+51	Tiešām dzēst kontu?\n\nVisi tavi vērtējumi, saraksti un iestatījumi tiks neatgriezeniski dzēsti. To nevar atsaukt.
+52	Drošības labad ieraksti {wort}
+53	DZĒST
+54	Atcelts
+55	Tavs konts un visi dati ir dzēsti.
+56	🎉 Velciet kopā
+57	Filmu vakars? Visi velk tās pašas kartītes – kad visi saka 👍, jums ir sakritība!
+58	Sākt kārtu
+59	Pievienoties ar kodu
+60	Izvēlies lietotājvārdu, lai draugi tevi atrastu.
+61	＋ Izvēlēties lietotājvārdu
+62	🔍 Atrast draugus
+63	Meklēt lietotājvārdu …
+64	Neviens netika atrasts.
+65	⏳ Ielādē jaunumus …
+66	👥 Tu seko ({n})
+67	Vēl nevienam. Augšā meklē draugu lietotājvārdus.
+68	📰 Jaunumi
+69	Vēl nav aktivitātes.
+70	novērtēja
+71	:
+72	⏳ Ielādē profilu …
+73	Profils nav atrasts
+74	✓ Tu seko
+75	＋ Sekot
+76	🔒 Šis profils ir privāts.
+77	{n}% sakritība
+78	Gaumes sakritība pēc {n} nosaukumiem, ko abi esat novērtējuši
+79	Gaumes sakritība
+80	Novērtējiet vismaz 3 vienādus nosaukumus, lai redzētu, cik labi sakrīt jūsu gaume (līdz šim {n}).
+81	💡 Ieteikumi no @{name}
+82	📚 Saraksti
+83	📖 Nesen redzēts
+84	Kārtas kods (6 rakstzīmes):
+85	Kods nav atrasts
+86	Kopīgo šo kodu ar draugiem:
+87	📤 Kopīgot kodu
+88	🎬 Izvēlēsimies filmu kopā Sofaclub! Kods: {code}
+89	📋 Nokopēts
+90	👥 Dalībnieki ({n}):
+91	tu
+92	viesis
+93	gaidām draugus …
+94	🎉 SAKRITĪBA! Visi grib:
+95	🎉 Sakritība:
+96	Ievadi e-pastu un paroli ar vismaz 8 rakstzīmēm.
+97	⏳ Piesakās …
+98	Vispirms apstiprini e-pastu (saite iesūtnē, varbūt surogātpastā).
+99	Pieteikšanās neizdevās: nepareizs e-pasts vai parole.
+100	⏳ Veido kontu …
+101	📧 Gandrīz gatavs! Atver apstiprinājuma saiti e-pastā (varbūt surogātpastā). Pēc tam piesakies šeit.
+102	Vispirms augšā ievadi e-pastu.
+103	📧 Ja konts pastāv, drīz saņemsi e-pastu atiestatīšanai.
+104	Vismaz 8 rakstzīmes.
+105	✅ Parole nomainīta
+106	Tiešām izrakstīties?
+107	Pieteicies kā {email}
+108	⏳ Ielādē pakalpojumus …
+109	✅ Saglabāti pakalpojumi: {n}
+110	✅ Saglabāts
+111	❌ Nav saglabāts:
+112	👋 Izvēlies savus abonementus
+113	Pārņemt filmas no vecās versijas?
+114	Ievadi VECO lietotnes paroli (vai „Atcelt”).
+115	⏳ Pārnes tavas filmas no vecās versijas …
+116	Vecie dati:
+117	Atver lietotni vēlreiz un mēģini atkal
+118	✅ Pārņemti {g} redzēti nosaukumi un {m} skatīšanās sarakstā
+119	Saraksti
+120	⏳ Meklē …
+121	Nekas netika atrasts 🤷
+122	Vēl nekas nav saglabāts. Cilnē 🃏 Atklāj pavelc kartīti uz augšu vai pieskaries „📌 Saglabāt”.
+123	Jau redzēts? Novērtē ar ⭐ – nosaukums pāriet uz „Redzēts”.
+124	▶ Tagad tavos abonementos ({n})
+125	Citi
+126	Šeit vēl nekā nav. Visātrāk – cilnē 🃏 Atklāj: vienkārši velc!
+127	{sterne} saglabāts: „{titel}”
+128	Noņemt „{titel}” no saraksta?
+129	📌 Saglabāts:
+130	Noņemts no skatīšanās saraksta
+131	📌 Saglabāts ✓
+132	📌 Saglabāt
+133	▶ Abonementā:
+134	✕ Noņemt
+135	🎭 Aktieri un režija
+136	kā viņš pats
+137	🍿 Līdzīgi nosaukumi
+138	{n} gadu vecumā
+139	Tu esi redzējis {a} no {b} nosaukumiem
+140	Tavs vidējais vērtējums: {n} ★
+141	⭐ Pazīstams ar
+142	🎬 Visi nosaukumi ({n})
+143	Vēl neviens nav redzēts.
+144	Tu esi redzējis visus! 🏆
+145	Dati: TMDB
+146	＋ Jauns saraksts
+147	⏳ Ielādē sarakstus …
+148	Vēl nav sarakstu. Izveido, piem., „Labākās šausmu filmas” vai „Skatīties ar draugiem”.
+149	Nosaukumi: {n}
+150	🌍 publisks
+151	🔒 privāts
+152	Jaunā saraksta nosaukums:
+153	📚 Saraksts „{name}” izveidots
+154	⏳ Ielādē sarakstu …
+155	Saraksts nav atrasts
+156	no @{name}
+157	🌍 Publisks
+158	🔒 Privāts
+159	✏️ Pārdēvēt
+160	Jauns nosaukums:
+161	Dzēst sarakstu „{name}”?
+162	Saraksts dzēsts
+163	Nosaukumu pievienošana: filmas lapā pieskaries „📚 Pievienot sarakstam”.
+164	📚 Pievienot sarakstam
+165	Noņemts no „{name}”
+166	📚 Pievienots „{name}”
+167	Vēl nekas nav redzēts – velc cilnē 🃏 Atklāj!
+168	Novērtē dažus nosaukumus, un šeit redzēsi savu statistiku.
+169	⏳ Aprēķina ilgumu un žanrus …
+170	redzēti nosaukumi
+171	{n} h
+172	skatīts (seriāli aptuveni)
+173	tavs vidējais vērtējums
+174	nosaukumi {jahr}. gadā
+175	🎭 Mīļākie žanri
+176	⭐ Tavi vērtējumi
+177	🏆 Tavi 5 zvaigžņu nosaukumi
+178	📤 Kopīgot {jahr}. gada kopsavilkumu
+179	🎬 Mans Sofaclub gads {jahr}: nosaukumi {n}, kopā {h} stundas
+180	mīļākais žanrs: {g}
+181	Labākie: {liste}
+182	📋 Teksts nokopēts
+183	Vēl nav seriālu. Novērtē vai saglabā seriālus, un šeit redzēsi progresu un jaunās sezonas.
+184	⏳ Pārbauda jaunas sezonas …
+185	🆕 Jauna sezona!
+186	Redzēta {a}. sezona no {b}
+187	✔ Seriāls beidzies
+188	Sezonas
+189	🆕 Jaunas sezonas tev
+190	📺 Visi tavi seriāli
+191	Izvēlies lietotājvārdu (3–20 rakstzīmes: a–z, 0–9, _):
+192	Atļauts tikai a–z, 0–9 un _, no 3 līdz 20 rakstzīmēm.
+193	Diemžēl „{name}” jau ir aizņemts.
+194	👋 Sveiks, @{name}!
+195	Bez lietotājvārda viss ir privāts. Ar lietotājvārdu draugi var tevi atrast.
+196	Lietotājvārds: @{name}
+197	✏️ Mainīt
+198	🔒 Privāts profils
+199	Kad ieslēgts: neviens, izņemot tevi, neredz tavus vērtējumus un sarakstus.
+200	🔒 Profils tagad ir privāts
+201	🌍 Profils tagad ir publisks
+202	🍿 Ko tu jau esi redzējis?
+203	Pieskaries nosaukumiem, ko zini, un dod zvaigznes. Pēc {n} vērtējumiem Sofaclub zina, kas tev patīk.
+204	{a} no {b}
+205	Izlaist
+206	Uz taviem ieteikumiem ›
+207	✨ Tavi personīgie ieteikumi ir gatavi
+208	Abonements
+209	Īrēt
+210	Pirkt
+211	Režija
+212	Autors
+213	Scenārijs
+214	Aktierspēle
+215	Visi
+216	✓ Redzēti
+217	Vēl nav redzēti
+218	redzēti
+219	sekotāji
+220	filmas
+221	seriāli
+222	skatīšanās saraksts
+223	Iestatījumi
+224	Laipni lūdzam 🍿
+225	Piefiksē filmas un seriālus, atklāj jaunus un uzzini, kur tos rāda.
+226	E-pasts
+227	Parole (vismaz 8 rakstzīmes)
+228	Pieteikties
+229	Izveidot jaunu kontu
+230	Aizmirsi paroli?
+231	Jauna parole
+232	Jauna parole (vismaz 8 rakstzīmes)
+233	✨ Tev
+234	🔥 Populāri
+235	🏆 Klasika
+236	📺 Seriāli
+237	🏆 Labākie seriāli
+238	💥 Spraigs sižets
+239	😂 Komēdija
+240	🎭 Drāma
+241	🚀 Zinātniskā fantastika
+242	🔪 Trilleris
+243	🕵️ Kriminālfilmas
+244	👻 Šausmas
+245	🧸 Animācija
+246	💕 Romantika
+247	🌍 Dokumentālās
+248	📺 Tikai mani pakalpojumi
+249	Atsaukt
+250	Nav man
+251	Gribu redzēt
+252	Redzēts
+253	Izlemt vēlāk ›
+254	nav man ·
+255	gribu redzēt ·
+256	redzēts un novērtēt
+257	Pieskāriens = informācija · turēt = treileris
+258	Meklēt filmu vai seriālu …
+259	Vienkārši sāc rakstīt – rezultāti parādās paši.
+260	📌 Skatīšanās saraksts
+261	📚 Mani saraksti
+262	📖 Dienasgrāmata
+263	🖼️ Režģis
+264	📊 Statistika
+265	🎬 Filmas
+266	Filmu un seriālu dati: TMDB · Straumēšanas dati: JustWatch
+267	Atklāj
+268	Meklēt
+269	Draugi
+270	Profils
+271	Gatavs
+272	🌍 Valsts
+273	Straumēšanas piedāvājumiem un taviem pakalpojumiem.
+274	Valsts straumēšanas piedāvājumiem
+275	🗣️ Valoda
+276	Valoda
+277	Automātiski (pēc valsts)
+278	📺 Mani pakalpojumi
+279	Pieskaries saviem straumēšanas abonementiem. Sofaclub vispirms rādīs, ko vari skatīties bez papildu maksas.
+280	👤 Profils un privātums
+281	🔐 Konts un dati
+282	Izrakstīties
+283	⬇️ Lejupielādēt manus datus
+284	🗑️ Dzēst kontu
+285	ℹ️ Par Sofaclub
+286	Privātums un juridiskā informācija
+287	Šis produkts izmanto TMDB API, bet TMDB to neatbalsta un nesertificē.
+288	Straumēšanas piedāvājumi: JustWatch · Treileri: YouTube
+289	‹ Atpakaļ
+290	Kā tev patika?
+291	Pusīte zvaigznes: pieskaries zvaigznes kreisajai pusei
+292	Atcelt
+293	Bez vērtējuma
+294	Jo tu devi „{titel}” {sterne}

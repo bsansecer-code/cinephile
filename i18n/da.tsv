@@ -1,0 +1,295 @@
+0	📺 Serie
+1	🎬 Film
+2	{n} afsnit
+3	ca. {n} min/afsnit
+4	Originaltitel:
+5	Din bedømmelse:
+6	Hvad handler den om?
+7	Ingen beskrivelse tilgængelig.
+8	🎞️ Trailer
+9	📺 Hvor kan den streames?
+10	Lige nu ikke på nogen streamingtjeneste i dette land.
+11	Se alle tilbud ↗
+12	🎵 Soundtrack
+13	▶ Soundtrack på Spotify
+14	Data: TMDB · Streaming: JustWatch
+15	{n} t
+16	{n} min
+17	{n} sæson
+18	{n} sæsoner
+19	Ikke flere anbefalinger. Swipe flere titler til højre og bedøm dem – så finder Sofaclub mere til dig.
+20	Du har været det hele igennem i denne kategori! 🎉 Vælg en anden ovenfor.
+21	SET
+22	IKKE NOGET FOR MIG
+23	VIL SE
+24	📌 Vil se
+25	🙅 Ikke noget for mig
+26	⏭ Senere
+27	👁 Set
+28	Hvad syntes du om “{titel}”?
+29	Intet at fortryde
+30	↩️ Fortrudt:
+31	✕ Luk
+32	Ingen trailer fundet 🤷
+33	Luk
+34	📚 Føj til liste
+35	🎬 Flere videoer
+36	📖 Din dagbog
+37	Set den
+38	Dine tanker / anmeldelse (valgfrit) …
+39	Indeholder spoilere (sløres for andre)
+40	Gem
+41	📖 Dagbog gemt
+42	🔒 Kun du kan se dette.
+43	🌍 Dine følgere ser bedømmelse og anmeldelse.
+44	📺 Dine fremskridt
+45	Sæson {n}
+46	✓ Set til og med sæson {n}
+47	Fremskridt nulstillet
+48	Tryk på den sidste sæson, du har set færdig.
+49	📅 Næste afsnit: {datum}
+50	⬇️ Dine data er downloadet
+51	Vil du virkelig slette kontoen?\n\nAlle dine bedømmelser, lister og indstillinger slettes permanent. Det kan ikke fortrydes.
+52	Skriv {wort} for en sikkerheds skyld
+53	SLET
+54	Annulleret
+55	Din konto og alle data er slettet.
+56	🎉 Swipe sammen
+57	Filmaften? Alle swiper de samme kort – når alle siger 👍, har I et match!
+58	Start en runde
+59	Deltag med kode
+60	Vælg et brugernavn, så venner kan finde dig.
+61	＋ Vælg brugernavn
+62	🔍 Find venner
+63	Søg brugernavn …
+64	Ingen fundet.
+65	⏳ Indlæser nyheder …
+66	👥 Du følger ({n})
+67	Ingen endnu. Søg efter dine venners brugernavn ovenfor.
+68	📰 Nyheder
+69	Ingen aktivitet endnu.
+70	bedømte
+71	:
+72	⏳ Indlæser profil …
+73	Profil ikke fundet
+74	✓ Du følger
+75	＋ Følg
+76	🔒 Denne profil er privat.
+77	{n} % match
+78	Smagsmatch ud fra {n} titler, I begge har bedømt
+79	Smagsmatch
+80	Bedøm mindst 3 af de samme titler for at se, hvor godt jeres smag passer (indtil nu {n}).
+81	💡 Tips fra @{name}
+82	📚 Lister
+83	📖 Senest set
+84	Rundens kode (6 tegn):
+85	Koden blev ikke fundet
+86	Del denne kode med dine venner:
+87	📤 Del kode
+88	🎬 Vælg en film sammen i Sofaclub! Kode: {code}
+89	📋 Kopieret
+90	👥 {n} med:
+91	dig
+92	gæst
+93	venter på venner …
+94	🎉 MATCH! Alle vil se:
+95	🎉 Match:
+96	Indtast e-mail og en adgangskode på mindst 8 tegn.
+97	⏳ Logger ind …
+98	Bekræft først din e-mail (link i indbakken, måske i spam).
+99	Login mislykkedes: forkert e-mail eller adgangskode.
+100	⏳ Opretter konto …
+101	📧 Næsten færdig! Åbn bekræftelseslinket i din e-mail (måske i spam). Log derefter ind her.
+102	Indtast først din e-mail ovenfor.
+103	📧 Hvis der findes en konto, kommer der snart en e-mail til nulstilling.
+104	Mindst 8 tegn.
+105	✅ Adgangskode ændret
+106	Vil du virkelig logge ud?
+107	Logget ind som {email}
+108	⏳ Indlæser tjenester …
+109	✅ {n} tjeneste(r) gemt
+110	✅ Gemt
+111	❌ Ikke gemt:
+112	👋 Vælg dine abonnementer
+113	Overføre film fra den gamle version?
+114	Indtast din GAMLE app-adgangskode (eller “Annuller”).
+115	⏳ Overfører dine film fra den gamle version …
+116	Gamle data:
+117	Åbn appen igen, og prøv igen
+118	✅ {g} sete titler og {m} på se-listen overført
+119	Lister
+120	⏳ Søger …
+121	Intet fundet 🤷
+122	Intet gemt endnu. Swipe et kort op under fanen 🃏 Opdag, eller tryk på “📌 Gem”.
+123	Allerede set? Bedøm med ⭐ – så flytter titlen til “Set”.
+124	▶ Nu i dine abonnementer ({n})
+125	Andre
+126	Her er intet endnu. Hurtigst går det under fanen 🃏 Opdag: bare swipe!
+127	{sterne} gemt for “{titel}”
+128	Fjerne “{titel}” fra din liste?
+129	📌 Gemt:
+130	Fjernet fra se-listen
+131	📌 Gemt ✓
+132	📌 Gem
+133	▶ Inkluderet i:
+134	✕ Fjern
+135	🎭 Medvirkende & instruktion
+136	som sig selv
+137	🍿 Lignende titler
+138	som {n}-årig
+139	Du har set {a} af {b} titler
+140	Din gns. bedømmelse: {n} ★
+141	⭐ Kendt for
+142	🎬 Alle titler ({n})
+143	Ingen set endnu.
+144	Du har set dem alle! 🏆
+145	Data: TMDB
+146	＋ Ny liste
+147	⏳ Indlæser lister …
+148	Ingen lister endnu. Opret f.eks. “Bedste gyserfilm” eller “Se med venner”.
+149	{n} titler
+150	🌍 offentlig
+151	🔒 privat
+152	Navn på den nye liste:
+153	📚 Listen “{name}” er oprettet
+154	⏳ Indlæser liste …
+155	Listen blev ikke fundet
+156	af @{name}
+157	🌍 Offentlig
+158	🔒 Privat
+159	✏️ Omdøb
+160	Nyt navn:
+161	Slette listen “{name}”?
+162	Listen er slettet
+163	Tilføj titler: tryk på “📚 Føj til liste” på en films detaljeside.
+164	📚 Føj til liste
+165	Fjernet fra “{name}”
+166	📚 Føjet til “{name}”
+167	Intet set endnu – swipe under fanen 🃏 Opdag!
+168	Bedøm et par titler, så ser du din statistik her.
+169	⏳ Beregner spilletid & genrer …
+170	titler set
+171	{n} t
+172	set (serier anslået)
+173	din gns. bedømmelse
+174	titler i {jahr}
+175	🎭 Yndlingsgenrer
+176	⭐ Dine bedømmelser
+177	🏆 Dine 5-stjernede titler
+178	📤 Del dit år {jahr}
+179	🎬 Mit Sofaclub-år {jahr}: {n} titler, {h} timer i alt
+180	yndlingsgenre: {g}
+181	Toptitler: {liste}
+182	📋 Tekst kopieret
+183	Ingen serier endnu. Bedøm eller gem serier, så ser du dine fremskridt og nye sæsoner her.
+184	⏳ Tjekker nye sæsoner …
+185	🆕 Ny sæson!
+186	Sæson {a} af {b} set
+187	✔ Serien er afsluttet
+188	Sæsoner
+189	🆕 Nye sæsoner til dig
+190	📺 Alle dine serier
+191	Vælg dit brugernavn (3–20 tegn: a–z, 0–9, _):
+192	Kun a–z, 0–9 og _ tilladt, 3 til 20 tegn.
+193	Desværre, “{name}” er allerede taget.
+194	👋 Hej @{name}!
+195	Uden brugernavn er alt privat. Med brugernavn kan venner finde dig.
+196	Brugernavn: @{name}
+197	✏️ Skift
+198	🔒 Privat profil
+199	Når slået til: ingen andre end dig ser dine bedømmelser og lister.
+200	🔒 Profilen er nu privat
+201	🌍 Profilen er nu offentlig
+202	🍿 Hvad har du allerede set?
+203	Tryk på titler, du kender, og giv stjerner. Efter {n} bedømmelser ved Sofaclub, hvad du kan lide.
+204	{a} af {b}
+205	Spring over
+206	Videre til dine anbefalinger ›
+207	✨ Dine personlige anbefalinger er klar
+208	Abonnement
+209	Lej
+210	Køb
+211	Instruktion
+212	Skaber
+213	Manuskript
+214	Skuespil
+215	Alle
+216	✓ Set
+217	Ikke set endnu
+218	set
+219	følgere
+220	film
+221	serier
+222	se-liste
+223	Indstillinger
+224	Velkommen 🍿
+225	Log film & serier, opdag nyt og find ud af, hvor det kan streames.
+226	E-mail
+227	Adgangskode (mindst 8 tegn)
+228	Log ind
+229	Opret ny konto
+230	Glemt adgangskode?
+231	Ny adgangskode
+232	Ny adgangskode (mindst 8 tegn)
+233	✨ Til dig
+234	🔥 Populære
+235	🏆 Klassikere
+236	📺 Serier
+237	🏆 Topserier
+238	💥 Action
+239	😂 Komedie
+240	🎭 Drama
+241	🚀 Sci-fi
+242	🔪 Thriller
+243	🕵️ Krimi
+244	👻 Gyser
+245	🧸 Animation
+246	💕 Romantik
+247	🌍 Dokumentar
+248	📺 Kun mine tjenester
+249	Fortryd
+250	Ikke noget for mig
+251	Vil se
+252	Set
+253	Beslut senere ›
+254	ikke noget for mig ·
+255	vil se ·
+256	set & bedøm
+257	Tryk = detaljer · hold nede = trailer
+258	Søg film eller serie …
+259	Begynd bare at skrive – resultaterne vises automatisk.
+260	📌 Se-liste
+261	📚 Mine lister
+262	📖 Dagbog
+263	🖼️ Gitter
+264	📊 Statistik
+265	🎬 Film
+266	Film- og seriedata: TMDB · Streamingdata: JustWatch
+267	Opdag
+268	Søg
+269	Venner
+270	Profil
+271	Færdig
+272	🌍 Land
+273	Til streamingtilbud og dine tjenester.
+274	Land for streamingtilbud
+275	🗣️ Sprog
+276	Sprog
+277	Automatisk (efter land)
+278	📺 Mine tjenester
+279	Tryk på dine streamingabonnementer. Sofaclub viser dig så først, hvad du kan se uden ekstra omkostninger.
+280	👤 Profil & privatliv
+281	🔐 Konto & data
+282	Log ud
+283	⬇️ Download mine data
+284	🗑️ Slet konto
+285	ℹ️ Om Sofaclub
+286	Privatliv & juridiske oplysninger
+287	Dette produkt bruger TMDB's API, men er ikke godkendt eller certificeret af TMDB.
+288	Streamingtilbud: JustWatch · Trailere: YouTube
+289	‹ Tilbage
+290	Hvad syntes du?
+291	Halve stjerner: tryk på venstre side af en stjerne
+292	Annuller
+293	Uden bedømmelse
+294	Fordi du gav “{titel}” {sterne}

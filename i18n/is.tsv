@@ -1,0 +1,295 @@
+0	📺 Þáttaröð
+1	🎬 Kvikmynd
+2	{n} þættir
+3	u.þ.b. {n} mín/þátt
+4	Upprunalegur titill:
+5	Þín einkunn:
+6	Um hvað fjallar hún?
+7	Engin lýsing tiltæk.
+8	🎞️ Stikla
+9	📺 Hvar á að streyma?
+10	Ekki á neinni streymisveitu í þessu landi eins og er.
+11	Sjá öll tilboð ↗
+12	🎵 Tónlist
+13	▶ Tónlist á Spotify
+14	Gögn: TMDB · Streymi: JustWatch
+15	{n} klst.
+16	{n} mín.
+17	{n} þáttaröð
+18	{n} þáttaraðir
+19	Engar fleiri tillögur. Strjúktu fleiri titlum til hægri og gefðu þeim einkunn – þá finnur Sofaclub meira fyrir þig.
+20	Þú hefur farið í gegnum allt í þessum flokki! 🎉 Veldu annan hér að ofan.
+21	SÉÐ
+22	EKKI FYRIR MIG
+23	VIL SJÁ
+24	📌 Vil sjá
+25	🙅 Ekki fyrir mig
+26	⏭ Seinna
+27	👁 Séð
+28	Hvernig fannst þér „{titel}“?
+29	Ekkert til að afturkalla
+30	↩️ Afturkallað:
+31	✕ Loka
+32	Engin stikla fannst 🤷
+33	Loka
+34	📚 Bæta á lista
+35	🎬 Fleiri myndskeið
+36	📖 Dagbókin þín
+37	Séð þann
+38	Hugleiðingar / umsögn (valfrjálst) …
+39	Inniheldur spilla (óskýrt fyrir aðra)
+40	Vista
+41	📖 Dagbók vistuð
+42	🔒 Aðeins þú sérð þetta.
+43	🌍 Fylgjendur þínir sjá einkunn og umsögn.
+44	📺 Framvindan þín
+45	Þáttaröð {n}
+46	✓ Séð upp að þáttaröð {n}
+47	Framvinda endurstillt
+48	Ýttu á síðustu þáttaröðina sem þú kláraðir.
+49	📅 Næsti þáttur: {datum}
+50	⬇️ Gögnunum þínum hefur verið hlaðið niður
+51	Viltu örugglega eyða aðganginum?\n\nÖllum einkunnum, listum og stillingum verður eytt varanlega. Þetta er ekki hægt að afturkalla.
+52	Til öryggis skaltu slá inn {wort}
+53	EYÐA
+54	Hætt við
+55	Aðganginum þínum og öllum gögnum hefur verið eytt.
+56	🎉 Strjúkið saman
+57	Bíókvöld? Allir strjúka sömu spjöldin – þegar allir segja 👍 eruð þið komin með samsvörun!
+58	Hefja umferð
+59	Taka þátt með kóða
+60	Veldu notandanafn svo vinir geti fundið þig.
+61	＋ Velja notandanafn
+62	🔍 Finna vini
+63	Leita að notandanafni …
+64	Enginn fannst.
+65	⏳ Hleð fréttum …
+66	👥 Þú fylgir ({n})
+67	Engum enn. Leitaðu að notandanafni vina þinna hér að ofan.
+68	📰 Fréttir
+69	Engin virkni enn.
+70	gaf
+71	einkunn:
+72	⏳ Hleð prófíl …
+73	Prófíll fannst ekki
+74	✓ Þú fylgir
+75	＋ Fylgja
+76	🔒 Þessi prófíll er lokaður.
+77	{n}% samsvörun
+78	Smekksamsvörun byggð á {n} titlum sem þið hafið bæði gefið einkunn
+79	Smekksamsvörun
+80	Gefið að minnsta kosti 3 sömu titlum einkunn til að sjá hversu vel smekkurinn passar (hingað til {n}).
+81	💡 Ábendingar frá @{name}
+82	📚 Listar
+83	📖 Nýlega séð
+84	Kóði umferðar (6 stafir):
+85	Kóði fannst ekki
+86	Deildu þessum kóða með vinum þínum:
+87	📤 Deila kóða
+88	🎬 Veljum mynd saman í Sofaclub! Kóði: {code}
+89	📋 Afritað
+90	👥 {n} með:
+91	þú
+92	gestur
+93	bíð eftir vinum …
+94	🎉 SAMSVÖRUN! Allir vilja:
+95	🎉 Samsvörun:
+96	Sláðu inn netfang og lykilorð með að minnsta kosti 8 stöfum.
+97	⏳ Skrái inn …
+98	Staðfestu fyrst netfangið þitt (hlekkur í pósthólfinu, kannski í ruslpósti).
+99	Innskráning mistókst: rangt netfang eða lykilorð.
+100	⏳ Bý til aðgang …
+101	📧 Næstum búið! Opnaðu staðfestingarhlekkinn í tölvupóstinum (kannski í ruslpósti). Skráðu þig svo inn hér.
+102	Sláðu fyrst inn netfangið þitt að ofan.
+103	📧 Ef aðgangur er til færðu brátt tölvupóst til að endurstilla.
+104	Að minnsta kosti 8 stafir.
+105	✅ Lykilorði breytt
+106	Viltu örugglega skrá þig út?
+107	Skráð(ur) inn sem {email}
+108	⏳ Hleð þjónustum …
+109	✅ {n} þjónusta/-ur vistaðar
+110	✅ Vistað
+111	❌ Ekki vistað:
+112	👋 Veldu áskriftirnar þínar
+113	Flytja myndir úr gömlu útgáfunni?
+114	Sláðu inn GAMLA lykilorðið (eða „Hætta við“).
+115	⏳ Flyt myndirnar þínar úr gömlu útgáfunni …
+116	Gömul gögn:
+117	Opnaðu appið aftur og reyndu aftur
+118	✅ {g} séðir titlar og {m} á áhorfslista fluttir
+119	Listar
+120	⏳ Leita …
+121	Ekkert fannst 🤷
+122	Ekkert vistað enn. Strjúktu spjaldi upp í flipanum 🃏 Uppgötva eða ýttu á „📌 Vista“.
+123	Búin(n) að sjá? Gefðu ⭐ – þá færist titillinn í „Séð“.
+124	▶ Núna í áskriftunum þínum ({n})
+125	Annað
+126	Hér er ekkert enn. Fljótlegast er flipinn 🃏 Uppgötva: byrjaðu að strjúka!
+127	{sterne} vistað fyrir „{titel}“
+128	Fjarlægja „{titel}“ af listanum?
+129	📌 Vistað:
+130	Fjarlægt af áhorfslista
+131	📌 Vistað ✓
+132	📌 Vista
+133	▶ Innifalið í:
+134	✕ Fjarlægja
+135	🎭 Leikarar og leikstjórn
+136	sem hann/hún sjálf(ur)
+137	🍿 Svipaðir titlar
+138	{n} ára
+139	Þú hefur séð {a} af {b} titlum
+140	Meðaleinkunn þín: {n} ★
+141	⭐ Þekkt(ur) fyrir
+142	🎬 Allir titlar ({n})
+143	Engan séð enn.
+144	Þú hefur séð alla! 🏆
+145	Gögn: TMDB
+146	＋ Nýr listi
+147	⏳ Hleð listum …
+148	Engir listar enn. Búðu t.d. til „Bestu hrollvekjur“ eða „Horfa með vinum“.
+149	{n} titlar
+150	🌍 opinn
+151	🔒 lokaður
+152	Heiti nýja listans:
+153	📚 Listinn „{name}“ búinn til
+154	⏳ Hleð lista …
+155	Listi fannst ekki
+156	eftir @{name}
+157	🌍 Opinn
+158	🔒 Lokaður
+159	✏️ Endurnefna
+160	Nýtt heiti:
+161	Eyða listanum „{name}“?
+162	Lista eytt
+163	Til að bæta við titlum: ýttu á „📚 Bæta á lista“ á síðu myndar.
+164	📚 Bæta á lista
+165	Fjarlægt af „{name}“
+166	📚 Bætt á „{name}“
+167	Ekkert séð enn – strjúktu í flipanum 🃏 Uppgötva!
+168	Gefðu nokkrum titlum einkunn til að sjá tölfræðina þína hér.
+169	⏳ Reikna lengd og tegundir …
+170	titlar séðir
+171	{n} klst.
+172	horft (þáttaraðir áætlaðar)
+173	meðaleinkunn þín
+174	titlar árið {jahr}
+175	🎭 Uppáhaldstegundir
+176	⭐ Einkunnirnar þínar
+177	🏆 Fimm stjörnu titlarnir þínir
+178	📤 Deila árinu {jahr}
+179	🎬 Sofaclub-árið mitt {jahr}: {n} titlar, {h} klukkustundir alls
+180	uppáhaldstegund: {g}
+181	Bestu titlar: {liste}
+182	📋 Texti afritaður
+183	Engar þáttaraðir enn. Gefðu einkunn eða vistaðu þáttaraðir til að sjá framvindu og nýjar raðir hér.
+184	⏳ Athuga nýjar þáttaraðir …
+185	🆕 Ný þáttaröð!
+186	Þáttaröð {a} af {b} séð
+187	✔ Þáttaröð lokið
+188	Þáttaraðir
+189	🆕 Nýjar þáttaraðir fyrir þig
+190	📺 Allar þáttaraðirnar þínar
+191	Veldu notandanafn (3–20 stafir: a–z, 0–9, _):
+192	Aðeins a–z, 0–9 og _ leyfð, 3 til 20 stafir.
+193	Því miður er „{name}“ þegar frátekið.
+194	👋 Hæ @{name}!
+195	Án notandanafns er allt lokað. Með notandanafni geta vinir fundið þig.
+196	Notandanafn: @{name}
+197	✏️ Breyta
+198	🔒 Lokaður prófíll
+199	Þegar kveikt: enginn nema þú sér einkunnir og lista.
+200	🔒 Prófíllinn er nú lokaður
+201	🌍 Prófíllinn er nú opinn
+202	🍿 Hvað hefur þú þegar séð?
+203	Ýttu á titla sem þú þekkir og gefðu stjörnur. Eftir {n} einkunnir veit Sofaclub hvað þér líkar.
+204	{a} af {b}
+205	Sleppa
+206	Áfram í tillögurnar þínar ›
+207	✨ Persónulegu tillögurnar þínar eru tilbúnar
+208	Áskrift
+209	Leigja
+210	Kaupa
+211	Leikstjórn
+212	Höfundur
+213	Handrit
+214	Leikur
+215	Allt
+216	✓ Séð
+217	Ekki séð enn
+218	séð
+219	fylgjendur
+220	myndir
+221	þáttaraðir
+222	áhorfslisti
+223	Stillingar
+224	Velkomin(n) 🍿
+225	Skráðu myndir og þáttaraðir, uppgötvaðu nýtt og sjáðu hvar það er sýnt.
+226	Netfang
+227	Lykilorð (minnst 8 stafir)
+228	Skrá inn
+229	Stofna nýjan aðgang
+230	Gleymt lykilorð?
+231	Nýtt lykilorð
+232	Nýtt lykilorð (minnst 8 stafir)
+233	✨ Fyrir þig
+234	🔥 Vinsælt
+235	🏆 Sígilt
+236	📺 Þáttaraðir
+237	🏆 Bestu þáttaraðir
+238	💥 Hasar
+239	😂 Gaman
+240	🎭 Drama
+241	🚀 Vísindaskáldskapur
+242	🔪 Spenna
+243	🕵️ Glæpir
+244	👻 Hrollvekja
+245	🧸 Teiknimyndir
+246	💕 Rómantík
+247	🌍 Heimildarmyndir
+248	📺 Aðeins mínar þjónustur
+249	Afturkalla
+250	Ekki fyrir mig
+251	Vil sjá
+252	Séð
+253	Ákveða seinna ›
+254	ekki fyrir mig ·
+255	vil sjá ·
+256	séð og gefa einkunn
+257	Ýta = upplýsingar · halda inni = stikla
+258	Leita að mynd eða þáttaröð …
+259	Byrjaðu bara að skrifa – niðurstöður birtast sjálfkrafa.
+260	📌 Áhorfslisti
+261	📚 Mínir listar
+262	📖 Dagbók
+263	🖼️ Reitir
+264	📊 Tölfræði
+265	🎬 Myndir
+266	Gögn um myndir og þáttaraðir: TMDB · Streymisgögn: JustWatch
+267	Uppgötva
+268	Leit
+269	Vinir
+270	Prófíll
+271	Lokið
+272	🌍 Land
+273	Fyrir streymisframboð og þjónusturnar þínar.
+274	Land fyrir streymisframboð
+275	🗣️ Tungumál
+276	Tungumál
+277	Sjálfvirkt (eftir landi)
+278	📺 Mínar þjónustur
+279	Ýttu á streymisáskriftirnar þínar. Sofaclub sýnir þér þá fyrst hvað þú getur horft á án aukakostnaðar.
+280	👤 Prófíll og persónuvernd
+281	🔐 Aðgangur og gögn
+282	Skrá út
+283	⬇️ Sækja gögnin mín
+284	🗑️ Eyða aðgangi
+285	ℹ️ Um Sofaclub
+286	Persónuvernd og lagalegar upplýsingar
+287	Þessi vara notar TMDB API en er hvorki studd né vottuð af TMDB.
+288	Streymisframboð: JustWatch · Stiklur: YouTube
+289	‹ Til baka
+290	Hvernig fannst þér?
+291	Hálfar stjörnur: ýttu á vinstri hluta stjörnu
+292	Hætta við
+293	Án einkunnar
+294	Af því að þú gafst „{titel}“ {sterne}
