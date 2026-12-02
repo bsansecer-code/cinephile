@@ -44,3 +44,226 @@ create policy "nur eigene" on public.profil for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 revoke all on public.profil from anon;
 grant select, insert, update, delete on public.profil to authenticated;
+-- ============ Cinephile Datenbank v2 (Phase 2–4) ============
+
+-- 📖 Tagebuch & Statistik
+alter table public.gesehen
+  add column if not exists gesehen_am date,
+  add column if not exists spoiler boolean not null default false,
+  add column if not exists laufzeit integer check (laufzeit between 0 and 100000),
+  add column if not exists genres text[] check (cardinality(genres) <= 20);
+
+-- 👤 Öffentliches Nutzerprofil
+create table if not exists public.nutzer (
+  user_id     uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  name        text not null unique check (name ~ '^[a-z0-9_]{3,20}$'),
+  anzeigename text check (char_length(anzeigename) <= 40),
+  privat      boolean not null default false,
+  erstellt    timestamptz not null default now()
+);
+alter table public.nutzer enable row level security;
+drop policy if exists "alle lesen" on public.nutzer;
+drop policy if exists "eigenes schreiben" on public.nutzer;
+create policy "alle lesen" on public.nutzer for select to authenticated using (true);
+create policy "eigenes schreiben" on public.nutzer for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+-- Hilfsfunktion: ist dieses Profil öffentlich?
+create or replace function public.ist_oeffentlich(u uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.nutzer n where n.user_id = u and not n.privat) $$;
+
+-- Gesehenes von öffentlichen Profilen dürfen andere angemeldete Nutzer lesen
+drop policy if exists "oeffentlich lesen" on public.gesehen;
+create policy "oeffentlich lesen" on public.gesehen for select to authenticated
+  using (public.ist_oeffentlich(user_id));
+
+-- 👥 Folgen
+create table if not exists public.folgt (
+  follower uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  gefolgt  uuid not null references auth.users(id) on delete cascade,
+  seit     timestamptz not null default now(),
+  primary key (follower, gefolgt),
+  check (follower <> gefolgt)
+);
+alter table public.folgt enable row level security;
+drop policy if exists "alle lesen" on public.folgt;
+drop policy if exists "selbst folgen" on public.folgt;
+drop policy if exists "selbst entfolgen" on public.folgt;
+create policy "alle lesen" on public.folgt for select to authenticated using (true);
+create policy "selbst folgen" on public.folgt for insert to authenticated with check ((select auth.uid()) = follower);
+create policy "selbst entfolgen" on public.folgt for delete to authenticated using ((select auth.uid()) = follower);
+
+-- 📚 Eigene Listen
+create table if not exists public.listen (
+  id           uuid primary key default gen_random_uuid(),
+  user_id      uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  name         text not null check (char_length(name) between 1 and 80),
+  beschreibung text check (char_length(beschreibung) <= 500),
+  oeffentlich  boolean not null default true,
+  erstellt     timestamptz not null default now()
+);
+create table if not exists public.listen_eintraege (
+  liste_id     uuid not null references public.listen(id) on delete cascade,
+  tmdb_id      integer not null,
+  typ          text not null check (typ in ('film','serie')),
+  titel        text not null check (char_length(titel) <= 300),
+  jahr         text check (char_length(jahr) <= 10),
+  poster       text check (char_length(poster) <= 200),
+  hinzugefuegt timestamptz not null default now(),
+  primary key (liste_id, typ, tmdb_id)
+);
+alter table public.listen enable row level security;
+alter table public.listen_eintraege enable row level security;
+create or replace function public.liste_sichtbar(l uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.listen x where x.id = l and
+     (x.user_id = auth.uid() or (x.oeffentlich and public.ist_oeffentlich(x.user_id)))) $$;
+create or replace function public.liste_eigene(l uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.listen x where x.id = l and x.user_id = auth.uid()) $$;
+drop policy if exists "lesen" on public.listen;
+drop policy if exists "eigene schreiben" on public.listen;
+create policy "lesen" on public.listen for select to authenticated using (public.liste_sichtbar(id));
+create policy "eigene schreiben" on public.listen for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+drop policy if exists "lesen" on public.listen_eintraege;
+drop policy if exists "eigene schreiben" on public.listen_eintraege;
+create policy "lesen" on public.listen_eintraege for select to authenticated using (public.liste_sichtbar(liste_id));
+create policy "eigene schreiben" on public.listen_eintraege for all to authenticated
+  using (public.liste_eigene(liste_id)) with check (public.liste_eigene(liste_id));
+
+-- 📺 Serien-Fortschritt
+create table if not exists public.fortschritt (
+  user_id          uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  tmdb_id          integer not null,
+  titel            text not null check (char_length(titel) <= 300),
+  poster           text check (char_length(poster) <= 200),
+  staffeln_gesehen integer not null default 0 check (staffeln_gesehen between 0 and 500),
+  aktualisiert     timestamptz not null default now(),
+  primary key (user_id, tmdb_id)
+);
+alter table public.fortschritt enable row level security;
+drop policy if exists "nur eigene" on public.fortschritt;
+create policy "nur eigene" on public.fortschritt for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+-- 🎉 Gemeinsam wischen
+create table if not exists public.runden (
+  id          uuid primary key default gen_random_uuid(),
+  code        text not null unique check (code ~ '^[A-Z0-9]{6}$'),
+  erstellt_von uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  kategorie   text not null default 'beliebt' check (char_length(kategorie) <= 20),
+  land        text not null default 'CH' check (land ~ '^[A-Z]{2}$'),
+  dienste     integer[] not null default '{}' check (cardinality(dienste) <= 50),
+  erstellt    timestamptz not null default now()
+);
+create table if not exists public.runden_mitglieder (
+  runde_id    uuid not null references public.runden(id) on delete cascade,
+  user_id     uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  beigetreten timestamptz not null default now(),
+  primary key (runde_id, user_id)
+);
+create table if not exists public.runden_stimmen (
+  runde_id uuid not null references public.runden(id) on delete cascade,
+  user_id  uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  tmdb_id  integer not null,
+  typ      text not null check (typ in ('film','serie')),
+  titel    text not null check (char_length(titel) <= 300),
+  jahr     text check (char_length(jahr) <= 10),
+  poster   text check (char_length(poster) <= 200),
+  ja       boolean not null,
+  primary key (runde_id, user_id, typ, tmdb_id)
+);
+alter table public.runden enable row level security;
+alter table public.runden_mitglieder enable row level security;
+alter table public.runden_stimmen enable row level security;
+create or replace function public.ist_mitglied(r uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.runden_mitglieder m where m.runde_id = r and m.user_id = auth.uid()) $$;
+drop policy if exists "mitglieder lesen" on public.runden;
+create policy "mitglieder lesen" on public.runden for select to authenticated using (public.ist_mitglied(id));
+drop policy if exists "mitglieder lesen" on public.runden_mitglieder;
+drop policy if exists "selbst verlassen" on public.runden_mitglieder;
+create policy "mitglieder lesen" on public.runden_mitglieder for select to authenticated using (public.ist_mitglied(runde_id));
+create policy "selbst verlassen" on public.runden_mitglieder for delete to authenticated using ((select auth.uid()) = user_id);
+drop policy if exists "mitglieder lesen" on public.runden_stimmen;
+drop policy if exists "selbst abstimmen" on public.runden_stimmen;
+drop policy if exists "selbst aendern" on public.runden_stimmen;
+create policy "mitglieder lesen" on public.runden_stimmen for select to authenticated using (public.ist_mitglied(runde_id));
+create policy "selbst abstimmen" on public.runden_stimmen for insert to authenticated
+  with check ((select auth.uid()) = user_id and public.ist_mitglied(runde_id));
+create policy "selbst aendern" on public.runden_stimmen for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id and public.ist_mitglied(runde_id));
+
+-- Runde erstellen (mit zufälligem 6-stelligem Code) und beitreten
+create or replace function public.runde_erstellen(p_kategorie text, p_land text, p_dienste integer[])
+  returns public.runden language plpgsql security definer set search_path = '' as
+$$
+declare r public.runden; versuch int := 0;
+begin
+  if auth.uid() is null then raise exception 'Nicht angemeldet'; end if;
+  loop
+    begin
+      insert into public.runden (code, erstellt_von, kategorie, land, dienste)
+      values (upper(substr(translate(encode(extensions.gen_random_bytes(8), 'base64'), '+/=0O1I', ''), 1, 6)),
+              auth.uid(), coalesce(p_kategorie, 'beliebt'), coalesce(p_land, 'CH'), coalesce(p_dienste, '{}'))
+      returning * into r;
+      exit;
+    exception when unique_violation or check_violation then
+      versuch := versuch + 1;
+      if versuch > 10 then raise; end if;
+    end;
+  end loop;
+  insert into public.runden_mitglieder (runde_id, user_id) values (r.id, auth.uid());
+  return r;
+end $$;
+
+create or replace function public.runde_beitreten(p_code text)
+  returns public.runden language plpgsql security definer set search_path = '' as
+$$
+declare r public.runden;
+begin
+  if auth.uid() is null then raise exception 'Nicht angemeldet'; end if;
+  select * into r from public.runden where code = upper(trim(p_code)) and erstellt > now() - interval '7 days';
+  if r.id is null then raise exception 'Code nicht gefunden'; end if;
+  if (select count(*) from public.runden_mitglieder where runde_id = r.id) >= 12 then raise exception 'Runde ist voll'; end if;
+  insert into public.runden_mitglieder (runde_id, user_id) values (r.id, auth.uid()) on conflict do nothing;
+  return r;
+end $$;
+
+-- 🗑️ Konto löschen (Datenschutz): löscht das Konto und alle Daten
+create or replace function public.konto_loeschen() returns void
+  language plpgsql security definer set search_path = '' as
+$$ begin
+  if auth.uid() is null then raise exception 'Nicht angemeldet'; end if;
+  delete from auth.users where id = auth.uid();
+end $$;
+
+-- Rechte: nur angemeldete Nutzer
+revoke all on public.nutzer, public.folgt, public.listen, public.listen_eintraege, public.fortschritt,
+  public.runden, public.runden_mitglieder, public.runden_stimmen from anon;
+grant select, insert, update, delete on public.nutzer, public.folgt, public.listen, public.listen_eintraege,
+  public.fortschritt, public.runden_mitglieder, public.runden_stimmen to authenticated;
+grant select on public.runden to authenticated;
+revoke execute on function public.ist_oeffentlich(uuid), public.liste_sichtbar(uuid), public.liste_eigene(uuid),
+  public.ist_mitglied(uuid), public.runde_erstellen(text, text, integer[]), public.runde_beitreten(text),
+  public.konto_loeschen() from public, anon;
+grant execute on function public.ist_oeffentlich(uuid), public.liste_sichtbar(uuid), public.liste_eigene(uuid),
+  public.ist_mitglied(uuid), public.runde_erstellen(text, text, integer[]), public.runde_beitreten(text),
+  public.konto_loeschen() to authenticated;
+-- Hilfsfunktionen in ein nicht-öffentliches Schema verschieben (nicht über die API aufrufbar)
+create schema if not exists privat;
+revoke all on schema privat from public, anon;
+grant usage on schema privat to authenticated;
+alter function public.ist_oeffentlich(uuid) set schema privat;
+alter function public.liste_sichtbar(uuid) set schema privat;
+alter function public.liste_eigene(uuid) set schema privat;
+alter function public.ist_mitglied(uuid) set schema privat;
+create or replace function privat.liste_sichtbar(l uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.listen x where x.id = l and
+     (x.user_id = auth.uid() or (x.oeffentlich and privat.ist_oeffentlich(x.user_id)))) $$;
+revoke execute on all functions in schema privat from public, anon;
+grant execute on all functions in schema privat to authenticated;
+revoke execute on function public.rls_auto_enable() from public, anon, authenticated;

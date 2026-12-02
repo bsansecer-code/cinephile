@@ -37,6 +37,9 @@ Deno.serve(async (req) => {
     if (p.aktion === 'details') return json(await details(Number(p.id), p.typ, land));
     if (p.aktion === 'entdecken') return json({ titel: await entdecken(p.kategorie, Number(p.seite) || 1, land, dienste) });
     if (p.aktion === 'empfehlungen') return json({ empfehlungen: await empfehlungen(db, land, dienste) });
+    if (p.aktion === 'metadaten') return json({ metadaten: await metadaten(p.titel) });
+    if (p.aktion === 'serienstand') return json({ stand: await serienstand(p.ids) });
+    if (p.aktion === 'soundtrack') return json(await soundtrack(String(p.titel || ''), String(p.originaltitel || '')));
     if (p.aktion === 'anbieter') return json({ anbieter: await anbieterListe(land) });
     if (p.aktion === 'verfuegbarkeit') return json({ verfuegbar: await verfuegbarkeit(p.titel, land, dienste) });
     return json({ fehler: 'Unbekannte Aktion' }, 400);
@@ -87,6 +90,12 @@ async function details(id: number, typ: string, land: string) {
     staffeln: d.number_of_seasons || 0, folgen: d.number_of_episodes || 0,
     tmdb: d.vote_average || 0,
     trailer: trailer ? trailer.key : '',
+    videos: videos.slice(0, 12).map((v: any) => ({ key: v.key, name: v.name, art: v.type })),
+    staffelListe: (d.seasons || []).filter((x: any) => x.season_number > 0).map((x: any) => ({
+      nr: x.season_number, name: x.name, folgen: x.episode_count, datum: x.air_date || '',
+    })),
+    status: d.status || '',
+    naechsteFolge: d.next_episode_to_air ? d.next_episode_to_air.air_date : '',
     streaming: { land, link: s.link || '', abo: anbieter([...(s.flatrate || []), ...(s.free || []), ...(s.ads || [])]),
                  leihen: anbieter(s.rent), kaufen: anbieter(s.buy) },
     schauspieler: ((d.credits && d.credits.cast) || []).slice(0, 10).map((c: any) => ({
@@ -230,4 +239,70 @@ async function empfehlungen(db: any, land: string, dienste: number[]) {
   // Was in deinen Abos läuft, kommt zuerst
   const mit = await mitMeinenDiensten(liste, land, dienste);
   return [...mit.filter((t) => t.meineDienste.length), ...mit.filter((t) => !t.meineDienste.length)];
+}
+
+// ---------- Metadaten für Statistik (Laufzeit in Minuten + Genres) ----------
+async function metadaten(titel: any) {
+  if (!Array.isArray(titel)) return {};
+  const liste = titel.slice(0, 40).map((t: any) => ({ id: Number(t.id), typ: t.typ === 'serie' ? 'serie' : 'film' }))
+    .filter((t: any) => Number.isInteger(t.id) && t.id > 0);
+  const ergebnis: Record<string, any> = {};
+  await Promise.all(liste.map(async (t: any) => {
+    try {
+      const d = await tmdb('/' + (t.typ === 'serie' ? 'tv' : 'movie') + '/' + t.id + '?language=de-DE');
+      if (d.success === false) return;
+      const proFolge = (d.episode_run_time && d.episode_run_time[0]) || (d.last_episode_to_air && d.last_episode_to_air.runtime) || 45;
+      ergebnis[t.typ + ':' + t.id] = {
+        laufzeit: t.typ === 'serie' ? (d.number_of_episodes || 0) * proFolge : (d.runtime || 0),
+        genres: (d.genres || []).map((g: any) => g.name).slice(0, 20),
+      };
+    } catch (_e) { /* einzelne Fehler ignorieren */ }
+  }));
+  return ergebnis;
+}
+
+// ---------- Serien-Stand: wie viele Staffeln sind schon erschienen? ----------
+async function serienstand(ids: any) {
+  if (!Array.isArray(ids)) return {};
+  const heute = new Date().toISOString().slice(0, 10);
+  const ergebnis: Record<string, any> = {};
+  await Promise.all(ids.slice(0, 60).map(Number).filter((n) => Number.isInteger(n) && n > 0).map(async (id) => {
+    try {
+      const d = await tmdb('/tv/' + id + '?language=de-DE');
+      if (d.success === false) return;
+      const erschienen = (d.seasons || []).filter((x: any) => x.season_number > 0 && x.air_date && x.air_date <= heute);
+      ergebnis[id] = {
+        staffeln: erschienen.length,
+        naechsteFolge: d.next_episode_to_air ? d.next_episode_to_air.air_date : '',
+        status: d.status || '',
+      };
+    } catch (_e) { /* egal */ }
+  }));
+  return ergebnis;
+}
+
+// ---------- Soundtrack über Spotify (nur wenn SPOTIFY_CLIENT_ID/SECRET hinterlegt sind) ----------
+let spotifyToken = { wert: '', bis: 0 };
+async function soundtrack(titel: string, originaltitel: string) {
+  const id = Deno.env.get('SPOTIFY_CLIENT_ID'), geheim = Deno.env.get('SPOTIFY_CLIENT_SECRET');
+  if (!id || !geheim || !(originaltitel || titel)) return { album: null };
+  if (Date.now() > spotifyToken.bis) {
+    const r = await fetch('https://accounts.spotify.com/api/token', {
+      method: 'POST',
+      headers: { Authorization: 'Basic ' + btoa(id + ':' + geheim), 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'grant_type=client_credentials',
+    });
+    const t = await r.json();
+    if (!t.access_token) return { album: null };
+    spotifyToken = { wert: t.access_token, bis: Date.now() + (t.expires_in - 60) * 1000 };
+  }
+  const name = (originaltitel || titel).slice(0, 100);
+  const r = await fetch('https://api.spotify.com/v1/search?type=album&limit=10&q=' + encodeURIComponent(name + ' soundtrack'),
+    { headers: { Authorization: 'Bearer ' + spotifyToken.wert } });
+  const d = await r.json();
+  const alben = (d.albums && d.albums.items) || [];
+  const klein = name.toLowerCase();
+  const passt = (a: any) => a.name.toLowerCase().includes(klein) && /soundtrack|score|music from|original/i.test(a.name);
+  const album = alben.find(passt) || alben.find((a: any) => a.name.toLowerCase().includes(klein)) || null;
+  return { album: album ? { id: album.id, name: album.name } : null };
 }

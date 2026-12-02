@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="Cinephile">
   <meta name="theme-color" content="#141414">
   <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="app2.css">
   <title>Cinephile</title>
   <style>
     /* ================= Grundlagen ================= */
@@ -304,7 +306,7 @@
       <button class="textKnopf" id="knopfSkip">Kenne ich nicht · überspringen ›</button>
       <div class="hinweis" id="hinweis">
         <b>→</b> gesehen &amp; gut · <b>←</b> nicht gut · <b>↑</b> merken<br>
-        Karte antippen = Trailer &amp; Streaming
+        Antippen = Details · gedrückt halten = Trailer
       </div>
     </div>
 
@@ -315,28 +317,43 @@
       <div id="listeSuche"></div>
     </div>
 
-    <!-- 📌 Merkliste -->
-    <div id="bereichMerkliste" class="versteckt">
-      <div id="meldungMerkliste" class="meldung"></div>
-      <div id="listeMerkliste"></div>
-    </div>
-
-    <!-- ✅ Gesehen -->
-    <div id="bereichGesehen" class="versteckt">
-      <div class="chips" id="filterGesehen">
-        <button class="chip aktiv" data-filter="alle">Alle</button>
-        <button class="chip" data-filter="film">🎬 Filme</button>
-        <button class="chip" data-filter="serie">📺 Serien</button>
+    <!-- 📚 Listen: Merkliste + eigene Listen -->
+    <div id="bereichListen" class="versteckt">
+      <div class="segmente" id="listenSegmente">
+        <button class="segment aktiv" data-teil="Merkliste">📌 Merkliste</button>
+        <button class="segment" data-teil="EigeneListen">📚 Meine Listen</button>
       </div>
-      <div id="meldungGesehen" class="meldung"></div>
-      <div id="listeGesehen"></div>
+      <div id="teilMerkliste">
+        <div id="meldungMerkliste" class="meldung"></div>
+        <div id="listeMerkliste"></div>
+      </div>
+      <div id="teilEigeneListen" class="versteckt"></div>
     </div>
 
-    <!-- ✨ Für dich -->
-    <div id="bereichFuerDich" class="versteckt">
-      <button id="neuLadenKnopf" class="nebenKnopf">🔄 Neu berechnen</button>
-      <div id="meldungFuerDich" class="meldung"></div>
-      <div id="listeFuerDich"></div>
+    <!-- 👥 Freunde -->
+    <div id="bereichFreunde" class="versteckt"></div>
+
+    <!-- 👤 Profil: Tagebuch, Raster, Statistik, Serien -->
+    <div id="bereichProfil" class="versteckt">
+      <div id="profilKopf"></div>
+      <div class="segmente" id="profilSegmente">
+        <button class="segment aktiv" data-teil="Tagebuch">📖 Tagebuch</button>
+        <button class="segment" data-teil="Raster">🖼️ Raster</button>
+        <button class="segment" data-teil="Statistik">📊 Statistik</button>
+        <button class="segment" data-teil="Serien">📺 Serien</button>
+      </div>
+      <div id="teilTagebuch">
+        <div class="chips" id="filterGesehen">
+          <button class="chip aktiv" data-filter="alle">Alle</button>
+          <button class="chip" data-filter="film">🎬 Filme</button>
+          <button class="chip" data-filter="serie">📺 Serien</button>
+        </div>
+        <div id="meldungGesehen" class="meldung"></div>
+        <div id="listeGesehen"></div>
+      </div>
+      <div id="teilRaster" class="versteckt"></div>
+      <div id="teilStatistik" class="versteckt"></div>
+      <div id="teilSerien" class="versteckt"></div>
     </div>
 
     <p class="quelle">Film- und Seriendaten: TMDB · Streaming-Daten: JustWatch</p>
@@ -346,9 +363,9 @@
   <nav class="tabLeiste versteckt" id="tabLeiste">
     <button class="tab" data-tab="Entdecken"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M3 6v12M21 6v12"/></svg>Entdecken</button>
     <button class="tab" data-tab="Suche"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Suche</button>
-    <button class="tab" data-tab="Merkliste"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span id="textMerkliste">Merkliste</span></button>
-    <button class="tab" data-tab="Gesehen"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span id="textGesehen">Gesehen</span></button>
-    <button class="tab" data-tab="FuerDich"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>Für dich</button>
+    <button class="tab" data-tab="Listen"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span id="textListen">Listen</span></button>
+    <button class="tab" data-tab="Freunde"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.3"/></svg>Freunde</button>
+    <button class="tab" data-tab="Profil"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
   </nav>
 
   <!-- ⚙️ Einstellungen -->
@@ -375,9 +392,29 @@
     <div class="klein">Tippe deine Streaming-Abos an. Cinephile zeigt dir dann zuerst, was du ohne Zusatzkosten schauen kannst.</div>
     <div id="dienstRaster" class="dienstRaster"></div>
 
-    <h3>👤 Konto</h3>
+    <h3>👤 Profil &amp; Privatsphäre</h3>
+    <div id="einstellungenProfil"></div>
+
+    <h3>🔐 Konto &amp; Daten</h3>
     <button id="abmeldenKnopf" class="nebenKnopf">Abmelden</button>
+    <button id="exportKnopf" class="nebenKnopf">⬇️ Meine Daten herunterladen</button>
+    <button id="loeschenKnopf" class="nebenKnopf" style="color:#FF6B6B">🗑️ Konto löschen</button>
+
+    <h3>ℹ️ Über Cinephile</h3>
+    <div class="klein" style="line-height:1.5">
+      <a class="link" href="rechtliches.html" target="_blank">Datenschutz &amp; Impressum</a><br><br>
+      Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert.<br>
+      Streaming-Angebote: JustWatch · Trailer: YouTube
+    </div>
   </div>
+
+  <!-- Zusätzliche Ebene (fremdes Profil, Liste, Gemeinsam wischen) -->
+  <div id="ebene" class="versteckt">
+    <button class="zurueck" id="ebeneZurueck">‹ Zurück</button>
+    <div id="ebeneInhalt"></div>
+  </div>
+  <!-- Trailer (gedrückt halten auf einer Karte) -->
+  <div id="trailerEbene" class="versteckt"><div id="trailerInhalt"></div></div>
 
   <!-- Kurze Meldung unten -->
   <div id="toast" class="weg"><span id="toastText"></span><button id="toastKnopf">Rückgängig</button></div>
@@ -394,7 +431,7 @@
 
   <script>
     const $ = (id) => document.getElementById(id);   // Abkürzung
-    const TABS = ['Entdecken', 'Suche', 'Merkliste', 'Gesehen', 'FuerDich'];
+    const TABS = ['Entdecken', 'Suche', 'Listen', 'Freunde', 'Profil'];
 
     // ================= Gedächtnis der App =================
     let gesehen = [];         // deine bewerteten Titel (aus deiner Datenbank)
@@ -413,11 +450,14 @@
 
     // ================= Konto (Supabase) =================
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // Erst starten, wenn alle Skripte (auch app2.js) geladen sind
+    const domBereit = new Promise((fertig) => document.readyState === 'loading'
+      ? document.addEventListener('DOMContentLoaded', fertig) : fertig());
     let gestartet = false;
 
     sb.auth.onAuthStateChange((ereignis, sitzung) => {
       if (ereignis === 'PASSWORD_RECOVERY') return bildschirm('neuesPasswort');
-      if (sitzung && !gestartet) { gestartet = true; setTimeout(appStarten, 0); }
+      if (sitzung && !gestartet) { gestartet = true; domBereit.then(appStarten); }
       if (!sitzung && ereignis !== 'INITIAL_SESSION') location.reload();
       if (!sitzung && ereignis === 'INITIAL_SESSION') bildschirm('anmelden');
     });
@@ -542,7 +582,6 @@
       empfehlungen = null;
       verfuegbar = {};
       allesNeuZeichnen();
-      if (!$('bereichFuerDich').classList.contains('versteckt')) empfehlungenLaden();
       verfuegbarkeitLaden();
     }
 
@@ -572,7 +611,7 @@
       try {
         const antwort = await server({ aktion: 'verfuegbarkeit', titel: offen.map((f) => ({ id: f.id, typ: f.typ })) });
         Object.assign(verfuegbar, antwort.verfuegbar);
-        if (!$('bereichMerkliste').classList.contains('versteckt')) merklisteAnzeigen();
+        if (!$('bereichListen').classList.contains('versteckt')) merklisteAnzeigen();
       } catch (e) { /* nur ein Extra */ }
     }
 
@@ -638,7 +677,8 @@
     // Filmdaten (Suche, Details, Entdecken, Empfehlungen) kommen von der Server-Funktion "tmdb".
     // Deine Listen liegen in deiner eigenen Datenbank – jeder Nutzer sieht nur seine eigenen Daten.
     const ausDb = (z) => ({ id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster,
-                            sterne: z.sterne, notiz: z.notiz, datum: z.datum });
+                            sterne: z.sterne, notiz: z.notiz, datum: z.datum, gesehenAm: z.gesehen_am,
+                            spoiler: z.spoiler, laufzeit: z.laufzeit, genres: z.genres });
     async function pruefen(auftrag) { const { data, error } = await auftrag; if (error) throw new Error(error.message); return data; }
 
     async function listen() {
@@ -663,6 +703,10 @@
           return listen();
         case 'merken':
           await pruefen(sb.from('merkliste').upsert(zeile, { ignoreDuplicates: true }));
+          return listen();
+        case 'tagebuch':
+          await pruefen(sb.from('gesehen').update({ notiz: daten.notiz || null, gesehen_am: daten.gesehenAm || null, spoiler: !!daten.spoiler })
+            .match({ tmdb_id: daten.id, typ: daten.typ }));
           return listen();
         case 'vergessen':
           await pruefen(sb.from('merkliste').delete().match({ tmdb_id: daten.id, typ: daten.typ }));
@@ -713,15 +757,14 @@
       document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('aktiv', t.dataset.tab === name));
       TABS.forEach((n) => $('bereich' + n).classList.toggle('versteckt', n !== name));
       window.scrollTo(0, 0);
-      if (name === 'Merkliste') merklisteAnzeigen();
-      if (name === 'Gesehen') gesehenAnzeigen();
-      if (name === 'FuerDich' && empfehlungen === null) empfehlungenLaden();
+      if (name === 'Listen') listenTabAnzeigen();
+      if (name === 'Profil') profilAnzeigen();
+      if (name === 'Freunde') freundeAnzeigen();
       if (name === 'Suche' && suchErgebnisse.length === 0) setTimeout(() => $('suchfeld').focus(), 50);
     }
 
     function tabBeschriftung() {
-      $('textGesehen').textContent = 'Gesehen · ' + gesehen.length;
-      $('textMerkliste').textContent = 'Merkliste · ' + merkliste.length;
+      $('textListen').textContent = merkliste.length ? 'Listen · ' + merkliste.length : 'Listen';
     }
 
     // ================= Toast (kurze Meldung unten) =================
@@ -867,7 +910,12 @@
         merken: karte.querySelector('.stempel.merken'),
       };
 
+      let druckTimer = null;
       karte.addEventListener('pointerdown', (e) => {
+        clearTimeout(druckTimer);
+        druckTimer = setTimeout(() => {           // 0.5 s gedrückt halten = Trailer
+          if (aktiv && Math.abs(dx) < 8 && Math.abs(dy) < 8) { aktiv = false; karte.style.transform = ''; trailerZeigen(film); }
+        }, 500);
         aktiv = true; startX = e.clientX; startY = e.clientY; dx = 0; dy = 0;
         karte.style.transition = 'none';
         karte.setPointerCapture(e.pointerId);
@@ -882,6 +930,7 @@
         stempel.merken.style.opacity = Math.abs(dx) < 60 ? Math.max(0, Math.min(1, -dy / 100)) : 0;
       });
       const loslassen = () => {
+        clearTimeout(druckTimer);
         if (!aktiv) return;
         aktiv = false;
         karte.style.transition = '';
@@ -1041,37 +1090,8 @@
         ? 'Hier ist noch nichts. Am schnellsten geht es im 🃏 Entdecken-Tab: einfach wischen!'
         : '');
       auswahl
-        .sort((a, b) => new Date(b.datum) - new Date(a.datum))
+        .sort((a, b) => new Date(b.gesehenAm || b.datum) - new Date(a.gesehenAm || a.datum))
         .forEach((film) => $('listeGesehen').append(filmKarte(film, true)));
-    }
-
-    // ================= ✨ Für dich =================
-    $('neuLadenKnopf').addEventListener('click', empfehlungenLaden);
-
-    async function empfehlungenLaden() {
-      $('listeFuerDich').innerHTML = '';
-      meldung('meldungFuerDich', '⏳ Suche Must-Sees passend zu deinem Geschmack …');
-      try {
-        await warteschlange;                          // erst alle Bewertungen fertig speichern
-        empfehlungen = (await server({ aktion: 'empfehlungen' })).empfehlungen;
-        empfehlungenAnzeigen();
-      } catch (fehler) {
-        meldung('meldungFuerDich', '❌ ' + fehler.message, true);
-      }
-    }
-
-    function empfehlungenAnzeigen() {
-      $('listeFuerDich').innerHTML = '';
-      if (empfehlungen.length === 0) {
-        meldung('meldungFuerDich', 'Bewerte zuerst ein paar Titel, die du magst, mit 👍 oder ❤️ – am schnellsten im 🃏 Entdecken-Tab.');
-        return;
-      }
-      meldung('meldungFuerDich', 'Tipp: Im 🃏 Entdecken-Tab unter „✨ Für dich“ kannst du diese Vorschläge auch wischen.');
-      empfehlungen.forEach((film) => {
-        const karte = filmKarte(film, false);
-        karte.querySelector('.infos').append(element('div', 'grund', '💡 ' + film.grund));
-        $('listeFuerDich').append(karte);
-      });
     }
 
     // ================= Bewerten, Entfernen, Merken (in Listen) =================
@@ -1094,10 +1114,8 @@
     function allesNeuZeichnen() {
       tabBeschriftung();
       if (!$('bereichSuche').classList.contains('versteckt')) sucheAnzeigen();
-      if (!$('bereichMerkliste').classList.contains('versteckt')) merklisteAnzeigen();
-      if (!$('bereichGesehen').classList.contains('versteckt')) gesehenAnzeigen();
-      if (empfehlungen && !$('bereichFuerDich').classList.contains('versteckt')) empfehlungenAnzeigen();
-      if ($('bereichFuerDich').classList.contains('versteckt')) empfehlungen = null;
+      if (!$('bereichListen').classList.contains('versteckt')) merklisteAnzeigen();
+      if (!$('bereichProfil').classList.contains('versteckt')) profilAnzeigen();
     }
 
     // ================= Bausteine =================
@@ -1157,6 +1175,11 @@
         infos.append(zeile);
       }
       infos.append(sterneElement(film));
+      const eintrag = gesehen.find((g) => g.id === film.id && g.typ === film.typ);
+      if (mitEntfernen && eintrag && (eintrag.notiz || eintrag.gesehenAm)) {
+        const datum = eintrag.gesehenAm ? '📅 ' + new Date(eintrag.gesehenAm).toLocaleDateString('de-CH') : '';
+        infos.append(element('div', 'tagebuchZeile', [datum, eintrag.notiz ? '✍️ „' + eintrag.notiz.slice(0, 120) + (eintrag.notiz.length > 120 ? '…“' : '“') : ''].filter(Boolean).join('  ')));
+      }
       if (!mitEntfernen && meineSterne(film) === 0) infos.append(merkKnopf(film));
       if (mitEntfernen) {
         const knopf = element('button', 'entfernen', '✕ Entfernen');
@@ -1246,6 +1269,7 @@
       const kurz = { id: d.id, typ: d.typ, titel: d.titel, jahr: d.jahr, poster: d.poster };
       inhalt.append(element('div', 'klein', 'Deine Bewertung:'), sterneElement(kurz));
       if (meineSterne(kurz) === 0) inhalt.append(merkKnopf(kurz));
+      detailsErweitern(inhalt, d, kurz, 'oben');
 
       inhalt.append(element('div', 'abschnitt', 'Worum geht es?'));
       inhalt.append(element('div', 'beschreibung', d.beschreibung || 'Keine deutsche Beschreibung vorhanden.'));
@@ -1297,11 +1321,13 @@
         inhalt.append(mehr);
       }
 
+      detailsErweitern(inhalt, d, kurz, 'mitte');
       inhalt.append(element('div', 'abschnitt', '🎵 Soundtrack'));
       const spotify = element('a', 'spotify', '▶ Soundtrack auf Spotify');
       spotify.href = 'https://open.spotify.com/search/' + encodeURIComponent((d.originaltitel || d.titel) + ' soundtrack');
       spotify.target = '_blank';
       inhalt.append(spotify);
+      detailsErweitern(inhalt, d, kurz, 'soundtrack', spotify);
 
       if (d.schauspieler.length) {
         inhalt.append(element('div', 'abschnitt', '🎭 Besetzung'));
@@ -1325,5 +1351,6 @@
       return (h ? h + ' Std. ' : '') + m + ' Min.';
     }
   </script>
+  <script src="app2.js"></script>
 </body>
 </html>
