@@ -54,6 +54,15 @@
     .stern { background: none; padding: 2px; font-size: 28px; color: #555; }
     .stern.voll { color: #FFD700; }
     .entfernen { background: none; color: #888; font-size: 14px; padding: 6px 0 0; text-align: left; }
+    .typ { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 8px;
+           margin-bottom: 4px; align-self: flex-start; }
+    .typ.film { background: #3B2A12; color: #FFB74D; }
+    .typ.serie { background: #12283B; color: #64B5F6; }
+
+    /* Filter im Gesehen-Tab */
+    .filter { display: flex; gap: 8px; margin-bottom: 12px; }
+    .filterKnopf { padding: 8px 14px; font-size: 15px; background: #2A2A2A; color: #AAA; }
+    .filterKnopf.aktiv { background: white; color: black; }
 
     .meldung { color: #AAA; text-align: center; margin: 20px 0; }
     .fehler { color: #FF6B6B; }
@@ -78,12 +87,17 @@
     </div>
 
     <div id="bereichSuche">
-      <input id="suchfeld" type="search" placeholder="Film suchen …" enterkeyhint="search">
-      <div id="meldungSuche" class="meldung">Tippe auf die Sterne, um einen Film als gesehen zu bewerten.</div>
+      <input id="suchfeld" type="search" placeholder="Film oder Serie suchen …" enterkeyhint="search">
+      <div id="meldungSuche" class="meldung">Tippe auf die Sterne, um einen Film oder eine Serie als gesehen zu bewerten.</div>
       <div id="listeSuche"></div>
     </div>
 
     <div id="bereichGesehen" class="versteckt">
+      <div class="filter">
+        <button class="filterKnopf aktiv" data-filter="alle">Alle</button>
+        <button class="filterKnopf" data-filter="film">🎬 Filme</button>
+        <button class="filterKnopf" data-filter="serie">📺 Serien</button>
+      </div>
       <div id="meldungGesehen" class="meldung"></div>
       <div id="listeGesehen"></div>
     </div>
@@ -91,13 +105,14 @@
 
   <script>
     // 🔗 Hier die Web-App-URL aus Etappe 1 einfügen
-    const SERVER_URL = 'https://script.google.com/macros/library/d/1j6winFb6-1OnRTxPIQOEcMDHlBfM_chZrkr6r4n4wyiuPiMYbiMlhznD/3';
+    const SERVER_URL = 'https://script.google.com/macros/s/AKfycby37Ds5e0jDWQyJOOsDyn4B0Z0UYeCT3sIFR57MVNi3FyVWrPjAkEAZ0_RtDSRiPbuJ/exec';
 
     const $ = (id) => document.getElementById(id);   // Abkürzung
 
     // Gedächtnis der App
     let gesehen = [];         // deine gesehenen Filme (aus der Google-Tabelle)
     let suchErgebnisse = [];  // die letzten Suchergebnisse
+    let filter = 'alle';      // was im Gesehen-Tab angezeigt wird: alle, film oder serie
 
     // ---------- Start ----------
     if (localStorage.getItem('passwort')) {
@@ -160,17 +175,23 @@
       $('listeSuche').innerHTML = '';
       try {
         const daten = await server({ aktion: 'suche', text: $('suchfeld').value });
-        // TMDB-Daten in unser eigenes, einfaches Format umwandeln
+        // TMDB-Daten in unser eigenes, einfaches Format umwandeln.
+        // Filme heissen bei TMDB "movie" (mit title), Serien "tv" (mit name).
         suchErgebnisse = daten.results
+          .filter((f) => f.media_type === 'movie' || f.media_type === 'tv') // Personen weglassen
           .sort((a, b) => b.popularity - a.popularity)
-          .map((f) => ({
-            id: f.id,
-            titel: f.title,
-            jahr: f.release_date ? f.release_date.slice(0, 4) : '–',
-            poster: f.poster_path || '',
-            tmdb: f.vote_average,
-          }));
-        meldung('meldungSuche', suchErgebnisse.length === 0 ? 'Keine Filme gefunden 🤷' : '');
+          .map((f) => {
+            const datum = f.release_date || f.first_air_date || '';
+            return {
+              id: f.id,
+              typ: f.media_type === 'tv' ? 'serie' : 'film',
+              titel: f.title || f.name,
+              jahr: datum ? datum.slice(0, 4) : '–',
+              poster: f.poster_path || '',
+              tmdb: f.vote_average || 0,
+            };
+          });
+        meldung('meldungSuche', suchErgebnisse.length === 0 ? 'Nichts gefunden 🤷' : '');
         sucheAnzeigen();
       } catch (fehler) {
         meldung('meldungSuche', '❌ ' + fehler.message, true);
@@ -183,10 +204,19 @@
     }
 
     // ---------- Gesehen ----------
+    document.querySelectorAll('.filterKnopf').forEach((knopf) => {
+      knopf.addEventListener('click', () => {
+        filter = knopf.dataset.filter;
+        document.querySelectorAll('.filterKnopf').forEach((k) => k.classList.toggle('aktiv', k === knopf));
+        gesehenAnzeigen();
+      });
+    });
+
     function gesehenAnzeigen() {
       $('listeGesehen').innerHTML = '';
-      meldung('meldungGesehen', gesehen.length === 0 ? 'Noch keine Filme bewertet. Such einen Film und tippe auf die Sterne ⭐' : '');
-      const neusteZuerst = [...gesehen].sort((a, b) => new Date(b.datum) - new Date(a.datum));
+      const auswahl = gesehen.filter((f) => filter === 'alle' || f.typ === filter);
+      meldung('meldungGesehen', auswahl.length === 0 ? 'Hier ist noch nichts. Such etwas und tippe auf die Sterne ⭐' : '');
+      const neusteZuerst = auswahl.sort((a, b) => new Date(b.datum) - new Date(a.datum));
       neusteZuerst.forEach((film) => $('listeGesehen').append(filmKarte(film, true)));
     }
 
@@ -204,7 +234,7 @@
     async function entfernen(film) {
       if (!confirm('„' + film.titel + '“ aus deiner Liste entfernen?')) return;
       try {
-        const daten = await server({ aktion: 'entfernen', id: film.id });
+        const daten = await server({ aktion: 'entfernen', id: film.id, typ: film.typ });
         gesehen = daten.filme;
         allesNeuZeichnen();
       } catch (fehler) {
@@ -219,8 +249,9 @@
     }
 
     // ---------- Bausteine ----------
-    function meineSterne(id) {
-      const eintrag = gesehen.find((f) => f.id === id);
+    // Achtung: Film und Serie können dieselbe id haben – darum auch den Typ vergleichen
+    function meineSterne(film) {
+      const eintrag = gesehen.find((f) => f.id === film.id && f.typ === film.typ);
       return eintrag ? eintrag.sterne : 0;
     }
 
@@ -232,14 +263,18 @@
       if (film.poster) poster.src = 'https://image.tmdb.org/t/p/w342' + film.poster;
 
       const infos = element('div', 'infos');
-      infos.append(element('div', 'titel', film.titel), element('div', 'jahr', film.jahr));
+      infos.append(
+        element('div', 'typ ' + film.typ, film.typ === 'serie' ? '📺 Serie' : '🎬 Film'),
+        element('div', 'titel', film.titel),
+        element('div', 'jahr', film.jahr)
+      );
       if (film.tmdb !== undefined) {
         infos.append(element('div', 'tmdb', 'TMDB ' + film.tmdb.toFixed(1) + ' / 10'));
       }
 
       // ⭐⭐⭐⭐⭐ – tippen = bewerten
       const sterne = element('div', 'sterne');
-      const aktuell = meineSterne(film.id);
+      const aktuell = meineSterne(film);
       for (let i = 1; i <= 5; i++) {
         const stern = element('button', i <= aktuell ? 'stern voll' : 'stern', '★');
         stern.addEventListener('click', () => {
