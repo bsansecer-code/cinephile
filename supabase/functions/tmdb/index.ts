@@ -1,6 +1,7 @@
 // 🎬 Sofaclub – Server-Funktion "tmdb" (Supabase Edge Function)
 // Holt Filmdaten von TMDB. Der TMDB-Schlüssel liegt geheim in den Supabase-Secrets (TMDB_TOKEN).
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
+import { AsyncLocalStorage } from 'node:async_hooks';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -10,7 +11,14 @@ const CORS = {
 const json = (daten: unknown, status = 200) =>
   new Response(JSON.stringify(daten), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
+// Sprache pro Anfrage (de-DE / en-GB / tr-TR), sicher auch bei parallelen Anfragen
+const spracheSpeicher = new AsyncLocalStorage<string>();
+const SPRACHEN = ['de-DE', 'en-GB', 'tr-TR'];
+const sprache = () => spracheSpeicher.getStore() || 'de-DE';
+const kurzSprache = () => sprache().slice(0, 2);
+
 async function tmdb(pfad: string) {
+  pfad = pfad.replace('language=de-DE', 'language=' + sprache()).replace('include_video_language=de,', 'include_video_language=' + kurzSprache() + ',');
   const res = await fetch('https://api.themoviedb.org/3' + pfad, {
     headers: { Authorization: 'Bearer ' + Deno.env.get('TMDB_TOKEN') },
   });
@@ -30,6 +38,14 @@ Deno.serve(async (req) => {
     if (!Deno.env.get('TMDB_TOKEN')) return json({ fehler: 'TMDB_TOKEN fehlt in den Supabase-Secrets' }, 500);
 
     const p = await req.json();
+    return await spracheSpeicher.run(SPRACHEN.includes(p.sprache) ? p.sprache : 'de-DE', () => aktionAusfuehren(p, db));
+  } catch (err) {
+    return json({ fehler: String(err) }, 500);
+  }
+});
+
+async function aktionAusfuehren(p: any, db: any) {
+  try {
     const land = /^[A-Z]{2}$/.test(p.land || '') ? p.land : 'CH';
     const dienste: number[] = Array.isArray(p.dienste)
       ? p.dienste.map(Number).filter((n: number) => Number.isInteger(n) && n > 0).slice(0, 50) : [];
@@ -48,7 +64,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     return json({ fehler: String(err) }, 500);
   }
-});
+}
 
 // ---------- Suche (Filme UND Serien) ----------
 async function suche(text: string) {
@@ -73,9 +89,10 @@ async function details(id: number, typ: string, land: string) {
   const d = await tmdb('/' + art + '/' + id + '?language=de-DE&include_video_language=de,en,null' +
     '&append_to_response=videos,watch/providers,credits,recommendations,similar');
   if (d.success === false) throw new Error('Nicht gefunden');
+  if (!d.overview && kurzSprache() !== 'en') d.overview = (await tmdb('/' + art + '/' + id + '?language=en-US').catch(() => ({}))).overview || '';
 
   const videos = ((d.videos && d.videos.results) || []).filter((v: any) => v.site === 'YouTube');
-  const trailer = videos.find((v: any) => v.type === 'Trailer' && v.iso_639_1 === 'de') ||
+  const trailer = videos.find((v: any) => v.type === 'Trailer' && v.iso_639_1 === kurzSprache()) ||
     videos.find((v: any) => v.type === 'Trailer') || videos.find((v: any) => v.type === 'Teaser') || null;
 
   const s = ((d['watch/providers'] && d['watch/providers'].results) || {})[land] || {};
@@ -296,7 +313,10 @@ async function empfehlungen(db: any, land: string, dienste: number[]) {
     .filter((k: any) => k.punkte > 0 && k.beste)
     .map((k: any) => {
       k.wertung = k.punkte * (1 + k.tmdb / 10);
-      k.grund = 'Weil du „' + k.beste.titel + '“ ' + '★'.repeat(Math.floor(k.beste.sterne)) + (k.beste.sterne % 1 ? '½' : '') + ' gegeben hast';
+      const sterne = '★'.repeat(Math.floor(k.beste.sterne)) + (k.beste.sterne % 1 ? '½' : '');
+      k.grund = kurzSprache() === 'en' ? 'Because you gave “' + k.beste.titel + '” ' + sterne
+        : kurzSprache() === 'tr' ? 'Çünkü “' + k.beste.titel + '” yapımına ' + sterne + ' verdin'
+        : 'Weil du „' + k.beste.titel + '“ ' + sterne + ' gegeben hast';
       delete k.beste;
       return k;
     })

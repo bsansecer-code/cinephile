@@ -60,16 +60,16 @@ function listenTabAnzeigen() {
 async function eigeneListenAnzeigen() {
   const ziel = $('teilEigeneListen');
   ziel.innerHTML = '';
-  ziel.append(knopf('＋ Neue Liste', 'grosserKnopf', listeErstellen));
+  ziel.append(knopf(t('＋ Neue Liste'), 'grosserKnopf', listeErstellen));
   const box = element('div', '');
   box.style.marginTop = '14px';
-  box.append(element('div', 'meldung', '⏳ Lade Listen …'));
+  box.append(element('div', 'meldung', t('⏳ Lade Listen …')));
   ziel.append(box);
   try {
     const listen = await pruefen(sb.from('listen').select('*, listen_eintraege(poster, hinzugefuegt)')
       .eq('user_id', ichId).order('erstellt', { ascending: false }));
     box.innerHTML = '';
-    if (!listen.length) box.append(element('div', 'meldung', 'Noch keine Listen. Erstelle z.B. „Beste Horrorfilme“ oder „Mit Freunden schauen“.'));
+    if (!listen.length) box.append(element('div', 'meldung', t('Noch keine Listen. Erstelle z.B. „Beste Horrorfilme“ oder „Mit Freunden schauen“.')));
     listen.forEach((l) => box.append(listenKarte(l, true)));
   } catch (fehler) { box.innerHTML = ''; box.append(element('div', 'meldung fehler', '❌ ' + fehler.message)); }
 }
@@ -78,7 +78,7 @@ function listenKarte(l, eigene) {
   const karte = element('div', 'listenKarte');
   const eintraege = (l.listen_eintraege || []).sort((a, b) => new Date(b.hinzugefuegt) - new Date(a.hinzugefuegt));
   karte.append(element('div', 'name', l.name),
-    element('div', 'klein', eintraege.length + ' Titel' + (eigene ? (l.oeffentlich ? ' · 🌍 öffentlich' : ' · 🔒 privat') : '')));
+    element('div', 'klein', t('{n} Titel', { n: eintraege.length }) + (eigene ? ' · ' + (l.oeffentlich ? t('🌍 öffentlich') : t('🔒 privat')) : '')));
   const mini = element('div', 'mini');
   eintraege.slice(0, 6).forEach((e) => mini.append(posterBild(e.poster, 'w92')));
   karte.append(mini);
@@ -87,11 +87,11 @@ function listenKarte(l, eigene) {
 }
 
 async function listeErstellen() {
-  const name = (prompt('Name der neuen Liste:') || '').trim().slice(0, 80);
+  const name = (prompt(t('Name der neuen Liste:')) || '').trim().slice(0, 80);
   if (!name) return null;
   try {
     const [l] = await pruefen(sb.from('listen').insert({ name }).select());
-    toast('📚 Liste „' + name + '“ erstellt');
+    toast(t('📚 Liste „{name}“ erstellt', { name }));
     if (listenTeil === 'EigeneListen' && !$('bereichListen').classList.contains('versteckt')) eigeneListenAnzeigen();
     return l;
   } catch (fehler) { toast('❌ ' + fehler.message); return null; }
@@ -99,37 +99,37 @@ async function listeErstellen() {
 
 async function listeOeffnen(id) {
   const inhalt = ebeneOeffnen();
-  inhalt.append(element('div', 'meldung', '⏳ Lade Liste …'));
+  inhalt.append(element('div', 'meldung', t('⏳ Lade Liste …')));
   try {
     const [l] = await pruefen(sb.from('listen').select('*, listen_eintraege(*)').eq('id', id));
-    if (!l) throw new Error('Liste nicht gefunden');
+    if (!l) throw new Error(t('Liste nicht gefunden'));
     l.besitzer = (await namenLaden([l.user_id]))[l.user_id];
     const eigene = l.user_id === ichId;
     inhalt.innerHTML = '';
     inhalt.append(element('h2', '', l.name));
-    inhalt.append(element('div', 'klein', (l.listen_eintraege.length) + ' Titel' + (eigene ? '' : ' · von @' + (l.besitzer || '?'))));
+    inhalt.append(element('div', 'klein', t('{n} Titel', { n: l.listen_eintraege.length }) + (eigene ? '' : ' · ' + t('von @{name}', { name: l.besitzer || '?' }))));
     if (l.beschreibung) inhalt.append(element('div', 'beschreibung', l.beschreibung));
     if (eigene) {
       const reihe = element('div', 'knopfReihe');
       reihe.append(
-        knopf(l.oeffentlich ? '🌍 Öffentlich' : '🔒 Privat', 'nebenKnopf', async () => {
+        knopf(l.oeffentlich ? t('🌍 Öffentlich') : t('🔒 Privat'), 'nebenKnopf', async () => {
           await pruefen(sb.from('listen').update({ oeffentlich: !l.oeffentlich }).eq('id', id));
           listeOeffnen(id);
         }),
-        knopf('✏️ Umbenennen', 'nebenKnopf', async () => {
-          const neu = (prompt('Neuer Name:', l.name) || '').trim().slice(0, 80);
+        knopf(t('✏️ Umbenennen'), 'nebenKnopf', async () => {
+          const neu = (prompt(t('Neuer Name:'), l.name) || '').trim().slice(0, 80);
           if (!neu) return;
           await pruefen(sb.from('listen').update({ name: neu }).eq('id', id));
           listeOeffnen(id);
         }),
         knopf('🗑️', 'nebenKnopf', async () => {
-          if (!confirm('Liste „' + l.name + '“ löschen?')) return;
+          if (!confirm(t('Liste „{name}“ löschen?', { name: l.name }))) return;
           await pruefen(sb.from('listen').delete().eq('id', id));
-          ebeneSchliessen(); toast('Liste gelöscht'); listenTabAnzeigen();
+          ebeneSchliessen(); toast(t('Liste gelöscht')); listenTabAnzeigen();
         })
       );
       inhalt.append(reihe);
-      inhalt.append(element('div', 'klein', 'Titel hinzufügen: auf der Detailseite eines Films auf „📚 Zu Liste“ tippen.'));
+      inhalt.append(element('div', 'klein', t('Titel hinzufügen: auf der Detailseite eines Films auf „📚 Zu Liste“ tippen.')));
     }
     const raster = element('div', 'raster');
     raster.style.marginTop = '14px';
@@ -155,7 +155,7 @@ async function listeOeffnen(id) {
 // Auswahl "Zu welcher Liste hinzufügen?"
 async function zuListeHinzufuegen(film) {
   const inhalt = ebeneOeffnen();
-  inhalt.append(element('h2', '', '📚 Zu Liste hinzufügen'), element('div', 'klein', film.titel));
+  inhalt.append(element('h2', '', t('📚 Zu Liste hinzufügen')), element('div', 'klein', film.titel));
   const box = element('div', 'auswahlListe');
   box.style.marginTop = '14px';
   inhalt.append(box);
@@ -170,13 +170,13 @@ async function zuListeHinzufuegen(film) {
         try {
           if (drin) await pruefen(sb.from('listen_eintraege').delete().match({ liste_id: l.id, tmdb_id: film.id, typ: film.typ }));
           else await pruefen(sb.from('listen_eintraege').insert({ liste_id: l.id, tmdb_id: film.id, typ: film.typ, titel: film.titel, jahr: film.jahr || '', poster: film.poster || '' }));
-          toast(drin ? 'Aus „' + l.name + '“ entfernt' : '📚 Zu „' + l.name + '“ hinzugefügt');
+          toast(drin ? t('Aus „{name}“ entfernt', { name: l.name }) : t('📚 Zu „{name}“ hinzugefügt', { name: l.name }));
           zeichnen();
         } catch (fehler) { toast('❌ ' + fehler.message); }
       });
       box.append(zeile);
     });
-    box.append(knopf('＋ Neue Liste', 'grosserKnopf', async () => { if (await listeErstellen()) zeichnen(); }));
+    box.append(knopf(t('＋ Neue Liste'), 'grosserKnopf', async () => { if (await listeErstellen()) zeichnen(); }));
   };
   zeichnen().catch((f) => toast('❌ ' + f.message));
 }
@@ -201,12 +201,12 @@ function profilKopfZeichnen() {
   kopf.append(element('div', 'avatar', ich ? ich.name[0].toUpperCase() : '🎬'));
   const rechts = element('div', '');
   if (ich) rechts.append(element('div', 'profilName', '@' + ich.name));
-  else rechts.append(knopf('＋ Benutzername wählen', 'nebenKnopf', benutzernameWaehlen));
+  else rechts.append(knopf(t('＋ Benutzername wählen'), 'nebenKnopf', benutzernameWaehlen));
   const zahlen = element('div', 'profilZahlen');
   const filme = gesehen.filter((f) => f.typ === 'film').length;
   const serien = gesehen.filter((f) => f.typ === 'serie').length;
   [[filme, 'Filme'], [serien, 'Serien'], [merkliste.length, 'Merkliste']].forEach(([z, t]) => {
-    const d = element('div', ''); d.append(element('b', '', String(z)), document.createTextNode(t)); zahlen.append(d);
+    const d = element('div', ''); d.append(element('b', '', String(z)), document.createTextNode(window.t(t))); zahlen.append(d);
   });
   rechts.append(zahlen);
   kopf.append(rechts);
@@ -225,7 +225,7 @@ function rasterKachel(film, sterne) {
 function rasterAnzeigen() {
   const ziel = $('teilRaster');
   ziel.innerHTML = '';
-  if (!gesehen.length) return ziel.append(element('div', 'meldung', 'Noch nichts gesehen – wische im 🃏 Entdecken-Tab!'));
+  if (!gesehen.length) return ziel.append(element('div', 'meldung', t('Noch nichts gesehen – wische im 🃏 Entdecken-Tab!')));
   const raster = element('div', 'raster');
   [...gesehen].sort((a, b) => new Date(b.gesehenAm || b.datum) - new Date(a.gesehenAm || a.datum))
     .forEach((f) => raster.append(rasterKachel(f, f.sterne)));
@@ -252,10 +252,10 @@ async function metadatenNachladen() {
 
 async function statistikAnzeigen() {
   const ziel = $('teilStatistik');
-  if (!gesehen.length) { ziel.innerHTML = ''; return ziel.append(element('div', 'meldung', 'Bewerte ein paar Titel, dann siehst du hier deine Statistik.')); }
+  if (!gesehen.length) { ziel.innerHTML = ''; return ziel.append(element('div', 'meldung', t('Bewerte ein paar Titel, dann siehst du hier deine Statistik.'))); }
   statistikZeichnen(ziel);
   if (gesehen.some((f) => f.laufzeit == null)) {
-    ziel.prepend(element('div', 'klein', '⏳ Berechne Laufzeiten & Genres …'));
+    ziel.prepend(element('div', 'klein', t('⏳ Berechne Laufzeiten & Genres …')));
     try { while (await metadatenNachladen()) { /* in Paketen à 40 */ } } catch (e) { toast('❌ ' + e.message); }
     if (profilTeil === 'Statistik') statistikZeichnen(ziel);
   }
@@ -282,10 +282,10 @@ function statistikZeichnen(ziel) {
   const kacheln = element('div', 'kacheln');
   const kachel = (zahl, text) => { const k = element('div', 'kachel'); k.append(element('b', '', zahl), element('span', '', text)); return k; };
   kacheln.append(
-    kachel(String(gesehen.length), 'Titel gesehen'),
-    kachel(Math.round(st.minuten / 60) + ' h', 'geschaut (Serien geschätzt)'),
-    kachel(st.schnitt ? st.schnitt.toFixed(1) + ' ★' : '–', 'Ø deine Bewertung'),
-    kachel(String(st.diesesJahr.length), 'Titel in ' + st.jahr)
+    kachel(String(gesehen.length), t('Titel gesehen')),
+    kachel(t('{n} h', { n: Math.round(st.minuten / 60) }), t('geschaut (Serien geschätzt)')),
+    kachel(st.schnitt ? st.schnitt.toFixed(1) + ' ★' : '–', t('Ø deine Bewertung')),
+    kachel(String(st.diesesJahr.length), t('Titel in {jahr}', { jahr: st.jahr }))
   );
   ziel.append(kacheln);
 
@@ -299,22 +299,21 @@ function statistikZeichnen(ziel) {
       ziel.append(zeile);
     });
   };
-  if (st.topGenres.length) balken('🎭 Lieblingsgenres', st.topGenres, st.topGenres[0][1]);
-  balken('⭐ Deine Bewertungen', st.verteilung.map(([n, z]) => [sterneAnzeige(n), z]), Math.max(1, ...st.verteilung.map((v) => v[1])));
+  if (st.topGenres.length) balken(t('🎭 Lieblingsgenres'), st.topGenres, st.topGenres[0][1]);
+  balken(t('⭐ Deine Bewertungen'), st.verteilung.map(([n, z]) => [sterneAnzeige(n), z]), Math.max(1, ...st.verteilung.map((v) => v[1])));
 
   if (st.top.length) {
-    ziel.append(element('div', 'abschnitt', '🏆 Deine 5-Sterne-Titel'));
+    ziel.append(element('div', 'abschnitt', t('🏆 Deine 5-Sterne-Titel')));
     const raster = element('div', 'raster');
     st.top.forEach((f) => raster.append(rasterKachel(f, 5)));
     ziel.append(raster);
   }
-  const teilen = knopf('📤 Jahresrückblick ' + st.jahr + ' teilen', 'grosserKnopf', () => {
-    const text = '🎬 Mein Sofaclub-Jahr ' + st.jahr + ': ' + st.diesesJahr.length + ' Titel, ' +
-      Math.round(st.minuten / 60) + ' Stunden insgesamt' +
-      (st.topGenres.length ? ', Lieblingsgenre: ' + st.topGenres[0][0] : '') +
-      (st.top.length ? '. Top-Titel: ' + st.top.slice(0, 3).map((f) => f.titel).join(', ') : '') + ' 🍿';
+  const teilen = knopf(t('📤 Jahresrückblick {jahr} teilen', { jahr: st.jahr }), 'grosserKnopf', () => {
+    const text = t('🎬 Mein Sofaclub-Jahr {jahr}: {n} Titel, {h} Stunden insgesamt', { jahr: st.jahr, n: st.diesesJahr.length, h: Math.round(st.minuten / 60) }) +
+      (st.topGenres.length ? ', ' + t('Lieblingsgenre: {g}', { g: st.topGenres[0][0] }) : '') +
+      (st.top.length ? '. ' + t('Top-Titel: {liste}', { liste: st.top.slice(0, 3).map((f) => f.titel).join(', ') }) : '') + ' 🍿';
     if (navigator.share) navigator.share({ text }).catch(() => {});
-    else { navigator.clipboard.writeText(text).then(() => toast('📋 Text kopiert')); }
+    else { navigator.clipboard.writeText(text).then(() => toast(t('📋 Text kopiert'))); }
   });
   teilen.style.marginTop = '20px';
   ziel.append(teilen);
@@ -344,8 +343,8 @@ async function serienAnzeigen() {
   const ziel = $('teilSerien');
   ziel.innerHTML = '';
   const serien = meineSerien();
-  if (!serien.length) return ziel.append(element('div', 'meldung', 'Noch keine Serien. Bewerte oder merke dir Serien, dann siehst du hier deinen Fortschritt und neue Staffeln.'));
-  ziel.append(element('div', 'meldung', '⏳ Prüfe neue Staffeln …'));
+  if (!serien.length) return ziel.append(element('div', 'meldung', t('Noch keine Serien. Bewerte oder merke dir Serien, dann siehst du hier deinen Fortschritt und neue Staffeln.')));
+  ziel.append(element('div', 'meldung', t('⏳ Prüfe neue Staffeln …')));
   try {
     await fortschrittLaden();
     const offen = serien.map((s) => s.id).filter((id) => !(id in serienStand));
@@ -360,16 +359,16 @@ async function serienAnzeigen() {
     karte.append(serie.poster ? Object.assign(element('img', 'poster'), { src: BILD + 'w185' + serie.poster }) : element('div', 'poster'));
     const infos = element('div', 'infos');
     infos.append(element('div', 'titel', serie.titel));
-    if (stand.staffeln && gesehenZahl > 0 && stand.staffeln > gesehenZahl) infos.append(element('span', 'neu', '🆕 Neue Staffel!'));
-    infos.append(element('div', 'jahr', 'Staffel ' + gesehenZahl + ' von ' + (stand.staffeln || '?') + ' gesehen'));
-    if (stand.naechsteFolge) infos.append(element('div', 'klein', '📅 Nächste Folge: ' + new Date(stand.naechsteFolge).toLocaleDateString('de-CH')));
-    else if (stand.status === 'Ended') infos.append(element('div', 'klein', '✔ Serie abgeschlossen'));
+    if (stand.staffeln && gesehenZahl > 0 && stand.staffeln > gesehenZahl) infos.append(element('span', 'neu', t('🆕 Neue Staffel!')));
+    infos.append(element('div', 'jahr', t('Staffel {a} von {b} gesehen', { a: gesehenZahl, b: stand.staffeln || '?' })));
+    if (stand.naechsteFolge) infos.append(element('div', 'klein', t('📅 Nächste Folge: {datum}', { datum: new Date(stand.naechsteFolge).toLocaleDateString(LOCALE) })));
+    else if (stand.status === 'Ended') infos.append(element('div', 'klein', t('✔ Serie abgeschlossen')));
     const zaehler = element('div', 'zaehler');
     const aendern = async (delta) => {
       const neu = Math.min(stand.staffeln || 99, Math.max(0, gesehenZahl + delta));
       try { await fortschrittSetzen(serie, neu); serienAnzeigen(); } catch (f) { toast('❌ ' + f.message); }
     };
-    zaehler.append(knopf('−', '', () => aendern(-1)), element('span', 'klein', 'Staffeln'), knopf('＋', '', () => aendern(1)));
+    zaehler.append(knopf('−', '', () => aendern(-1)), element('span', 'klein', t('Staffeln')), knopf('＋', '', () => aendern(1)));
     infos.append(zaehler);
     karte.append(infos);
     karte.addEventListener('click', (e) => { if (!e.target.closest('button')) detailsOeffnen(serie); });
@@ -377,8 +376,8 @@ async function serienAnzeigen() {
   };
   const neu = serien.filter((s) => (fortschrittDaten[s.id] || 0) > 0 && (serienStand[s.id] || {}).staffeln > fortschrittDaten[s.id]);
   const rest = serien.filter((s) => !neu.includes(s));
-  if (neu.length) { ziel.append(element('div', 'abschnitt', '🆕 Neue Staffeln für dich')); neu.forEach((s) => ziel.append(zeile(s))); }
-  ziel.append(element('div', 'abschnitt', '📺 Alle deine Serien'));
+  if (neu.length) { ziel.append(element('div', 'abschnitt', t('🆕 Neue Staffeln für dich'))); neu.forEach((s) => ziel.append(zeile(s))); }
+  ziel.append(element('div', 'abschnitt', t('📺 Alle deine Serien')));
   rest.forEach((s) => ziel.append(zeile(s)));
 }
 
@@ -386,16 +385,16 @@ async function serienAnzeigen() {
 async function benutzernameWaehlen() {
   let vorschlag = ich ? ich.name : '';
   while (true) {
-    const name = (prompt('Wähle deinen Benutzernamen (3–20 Zeichen: a–z, 0–9, _):', vorschlag) || '').trim().toLowerCase();
+    const name = (prompt(t('Wähle deinen Benutzernamen (3–20 Zeichen: a–z, 0–9, _):'), vorschlag) || '').trim().toLowerCase();
     if (!name) return false;
-    if (!/^[a-z0-9_]{3,20}$/.test(name)) { alert('Nur a–z, 0–9 und _ erlaubt, 3 bis 20 Zeichen.'); vorschlag = name; continue; }
+    if (!/^[a-z0-9_]{3,20}$/.test(name)) { alert(t('Nur a–z, 0–9 und _ erlaubt, 3 bis 20 Zeichen.')); vorschlag = name; continue; }
     const { error } = await sb.from('nutzer').upsert({ name, privat: ich ? ich.privat : false });
     if (error) {
-      if (/duplicate|unique/i.test(error.message)) { alert('„' + name + '“ ist leider schon vergeben.'); vorschlag = name; continue; }
+      if (/duplicate|unique/i.test(error.message)) { alert(t('„{name}“ ist leider schon vergeben.', { name })); vorschlag = name; continue; }
       toast('❌ ' + error.message); return false;
     }
     await ichLaden();
-    toast('👋 Hallo @' + name + '!');
+    toast(t('👋 Hallo @{name}!', { name }));
     profilKopfZeichnen();
     einstellungenProfilZeichnen();
     if (!$('bereichFreunde').classList.contains('versteckt')) freundeAnzeigen();
@@ -407,21 +406,21 @@ function einstellungenProfilZeichnen() {
   const ziel = $('einstellungenProfil');
   ziel.innerHTML = '';
   if (!ich) {
-    ziel.append(element('div', 'klein', 'Ohne Benutzernamen ist alles privat. Mit Benutzernamen können Freunde dich finden.'));
-    ziel.append(knopf('＋ Benutzername wählen', 'nebenKnopf', benutzernameWaehlen));
+    ziel.append(element('div', 'klein', t('Ohne Benutzernamen ist alles privat. Mit Benutzernamen können Freunde dich finden.')));
+    ziel.append(knopf(t('＋ Benutzername wählen'), 'nebenKnopf', benutzernameWaehlen));
     return;
   }
-  ziel.append(element('div', 'klein', 'Benutzername: @' + ich.name));
-  ziel.append(knopf('✏️ Ändern', 'nebenKnopf', benutzernameWaehlen));
+  ziel.append(element('div', 'klein', t('Benutzername: @{name}', { name: ich.name })));
+  ziel.append(knopf(t('✏️ Ändern'), 'nebenKnopf', benutzernameWaehlen));
   const zeile = element('label', 'umschalter');
   const text = element('div', '');
-  text.append(element('b', '', '🔒 Privates Profil'), element('div', 'klein', 'Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.'));
+  text.append(element('b', '', t('🔒 Privates Profil')), element('div', 'klein', t('Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.')));
   const schalter = element('input', '');
   schalter.type = 'checkbox';
   schalter.checked = ich.privat;
   schalter.addEventListener('change', async () => {
     try { await pruefen(sb.from('nutzer').update({ privat: schalter.checked }).eq('user_id', ichId)); ich.privat = schalter.checked;
-          toast(schalter.checked ? '🔒 Profil ist jetzt privat' : '🌍 Profil ist jetzt öffentlich'); }
+          toast(schalter.checked ? t('🔒 Profil ist jetzt privat') : t('🌍 Profil ist jetzt öffentlich')); }
     catch (f) { toast('❌ ' + f.message); schalter.checked = !schalter.checked; }
   });
   zeile.append(text, schalter);

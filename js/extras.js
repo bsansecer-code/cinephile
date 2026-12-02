@@ -39,7 +39,7 @@ function videoZeigen(key) {
   video.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(key) + '?autoplay=1&playsinline=1';
   video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   video.allowFullscreen = true;
-  const zu = knopf('✕ Schliessen', 'nebenKnopf', trailerSchliessen);
+  const zu = knopf(t('✕ Schliessen'), 'nebenKnopf', trailerSchliessen);
   zu.style.cssText = 'display:block;margin:14px auto 0';
   inhalt.append(video, zu);
 }
@@ -54,7 +54,7 @@ async function trailerZeigen(film) {
   try {
     const d = await server({ aktion: 'details', id: film.id, typ: film.typ });
     if (d.trailer) videoZeigen(d.trailer);
-    else { $('trailerInhalt').innerHTML = ''; $('trailerInhalt').append(element('div', 'meldung', 'Kein Trailer gefunden 🤷'), knopf('Schliessen', 'nebenKnopf', trailerSchliessen)); }
+    else { $('trailerInhalt').innerHTML = ''; $('trailerInhalt').append(element('div', 'meldung', t('Kein Trailer gefunden 🤷')), knopf(t('Schliessen'), 'nebenKnopf', trailerSchliessen)); }
   } catch (f) { trailerSchliessen(); toast('❌ ' + f.message); }
 }
 
@@ -62,7 +62,7 @@ async function trailerZeigen(film) {
 function detailsErweitern(inhalt, d, kurz, stelle, extra) {
   if (stelle === 'oben') {
     const reihe = element('div', 'zeileMitte');
-    reihe.append(knopf('📚 Zu Liste', 'merken', () => zuListeHinzufuegen(kurz)));
+    reihe.append(knopf(t('📚 Zu Liste'), 'merken', () => zuListeHinzufuegen(kurz)));
     inhalt.append(reihe);
     const eintrag = gesehen.find((g) => g.id === d.id && g.typ === d.typ);
     if (eintrag) inhalt.append(tagebuchBox(eintrag));
@@ -71,7 +71,7 @@ function detailsErweitern(inhalt, d, kurz, stelle, extra) {
     if (d.typ === 'serie' && d.staffelListe && d.staffelListe.length) inhalt.append(...staffelBereich(d, kurz));
     const weitere = (d.videos || []).filter((v) => v.key !== d.trailer);
     if (weitere.length) {
-      inhalt.append(element('div', 'abschnitt', '🎬 Mehr Videos'));
+      inhalt.append(element('div', 'abschnitt', t('🎬 Mehr Videos')));
       const reihe = element('div', 'videoReihe');
       weitere.forEach((v) => {
         const k = element('div', 'videoKachel');
@@ -101,15 +101,15 @@ function detailsErweitern(inhalt, d, kurz, stelle, extra) {
 
 function tagebuchBox(eintrag) {
   const box = element('div', 'tagebuchBox');
-  box.append(element('b', '', '📖 Dein Tagebuch'));
+  box.append(element('b', '', t('📖 Dein Tagebuch')));
   const zeile = element('div', 'zeileMitte');
   const datum = element('input', '');
   datum.type = 'date';
   datum.value = eintrag.gesehenAm || '';
   datum.max = new Date().toISOString().slice(0, 10);
-  zeile.append(element('span', 'klein', 'Gesehen am'), datum);
+  zeile.append(element('span', 'klein', t('Gesehen am')), datum);
   const text = element('textarea', '');
-  text.placeholder = 'Deine Gedanken / Review (optional) …';
+  text.placeholder = t('Deine Gedanken / Review (optional) …');
   text.maxLength = 5000;
   text.value = eintrag.notiz || '';
   const spoilerZeile = element('label', 'zeileMitte');
@@ -117,33 +117,33 @@ function tagebuchBox(eintrag) {
   spoiler.type = 'checkbox';
   spoiler.checked = !!eintrag.spoiler;
   spoiler.style.cssText = 'width:20px;height:20px;margin:0';
-  spoilerZeile.append(spoiler, element('span', 'klein', 'Enthält Spoiler (wird für andere verschwommen)'));
-  const sichern = knopf('Speichern', 'grosserKnopf', async () => {
+  spoilerZeile.append(spoiler, element('span', 'klein', t('Enthält Spoiler (wird für andere verschwommen)')));
+  const sichern = knopf(t('Speichern'), 'grosserKnopf', async () => {
     sichern.style.opacity = 0.5;
     try {
       await speichern({ aktion: 'tagebuch', id: eintrag.id, typ: eintrag.typ, notiz: text.value.trim(), gesehenAm: datum.value, spoiler: spoiler.checked });
-      toast('📖 Tagebuch gespeichert');
+      toast(t('📖 Tagebuch gespeichert'));
     } catch (e) { /* Toast kommt von speichern */ }
     sichern.style.opacity = 1;
   });
   box.append(zeile, text, spoilerZeile, sichern);
-  if (!ich || ich.privat) box.append(element('div', 'klein', '🔒 Nur du siehst das.'));
-  else box.append(element('div', 'klein', '🌍 Deine Follower sehen Bewertung und Review.'));
+  if (!ich || ich.privat) box.append(element('div', 'klein', t('🔒 Nur du siehst das.')));
+  else box.append(element('div', 'klein', t('🌍 Deine Follower sehen Bewertung und Review.')));
   return box;
 }
 
 function staffelBereich(d, kurz) {
-  const titel = element('div', 'abschnitt', '📺 Dein Fortschritt');
+  const titel = element('div', 'abschnitt', t('📺 Dein Fortschritt'));
   const reihe = element('div', 'staffelReihe');
   const zeichnen = () => {
     reihe.innerHTML = '';
     const bis = fortschrittDaten[d.id] || 0;
     d.staffelListe.forEach((s) => {
       const k = element('button', s.nr <= bis ? 'staffel gesehen' : 'staffel');
-      k.append(document.createTextNode((s.nr <= bis ? '✓ ' : '') + 'Staffel ' + s.nr), element('small', '', s.folgen + ' Folgen' + (s.datum ? ' · ' + s.datum.slice(0, 4) : '')));
+      k.append(document.createTextNode((s.nr <= bis ? '✓ ' : '') + t('Staffel {n}', { n: s.nr })), element('small', '', t('{n} Folgen', { n: s.folgen }) + (s.datum ? ' · ' + s.datum.slice(0, 4) : '')));
       k.addEventListener('click', async () => {
         const neu = s.nr === bis ? s.nr - 1 : s.nr;
-        try { await fortschrittSetzen(kurz, neu); zeichnen(); toast(neu ? '✓ Bis Staffel ' + neu + ' gesehen' : 'Fortschritt zurückgesetzt'); }
+        try { await fortschrittSetzen(kurz, neu); zeichnen(); toast(neu ? t('✓ Bis Staffel {n} gesehen', { n: neu }) : t('Fortschritt zurückgesetzt')); }
         catch (f) { toast('❌ ' + f.message); }
       });
       reihe.append(k);
@@ -151,7 +151,7 @@ function staffelBereich(d, kurz) {
   };
   fortschrittLaden().then(zeichnen).catch(zeichnen);
   zeichnen();
-  const hinweis = element('div', 'klein', 'Tippe auf die letzte Staffel, die du fertig geschaut hast.' + (d.naechsteFolge ? ' 📅 Nächste Folge: ' + new Date(d.naechsteFolge).toLocaleDateString('de-CH') : ''));
+  const hinweis = element('div', 'klein', t('Tippe auf die letzte Staffel, die du fertig geschaut hast.') + (d.naechsteFolge ? ' ' + t('📅 Nächste Folge: {datum}', { datum: new Date(d.naechsteFolge).toLocaleDateString(LOCALE) }) : ''));
   return [titel, hinweis, reihe];
 }
 
@@ -175,18 +175,18 @@ $('exportKnopf').addEventListener('click', async () => {
     link.href = URL.createObjectURL(datei);
     link.download = 'sofaclub-daten-' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.append(link); link.click(); link.remove();
-    toast('⬇️ Deine Daten wurden heruntergeladen');
+    toast(t('⬇️ Deine Daten wurden heruntergeladen'));
   } catch (f) { toast('❌ ' + f.message); }
 });
 
 $('loeschenKnopf').addEventListener('click', async () => {
-  if (!confirm('Konto wirklich löschen?\n\nAlle deine Bewertungen, Listen und Einstellungen werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.')) return;
-  if ((prompt('Zur Sicherheit: Tippe LÖSCHEN ein') || '').trim().toUpperCase() !== 'LÖSCHEN') return toast('Abgebrochen');
+  if (!confirm(t('Konto wirklich löschen?\n\nAlle deine Bewertungen, Listen und Einstellungen werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.'))) return;
+  if ((prompt(t('Zur Sicherheit: Tippe {wort} ein', { wort: t('LÖSCHEN') })) || '').trim().toUpperCase() !== t('LÖSCHEN')) return toast(t('Abgebrochen'));
   const { error } = await sb.rpc('konto_loeschen');
   if (error) return toast('❌ ' + error.message);
   localStorage.clear();
   await sb.auth.signOut();
-  alert('Dein Konto und alle Daten wurden gelöscht.');
+  alert(t('Dein Konto und alle Daten wurden gelöscht.'));
   location.reload();
 });
 

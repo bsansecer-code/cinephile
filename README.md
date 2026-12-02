@@ -8,6 +8,7 @@ Filme & Serien entdecken, bewerten und mit Freunden teilen.
 |---|---|
 | `index.html` | Grundgerüst der App (alle Bildschirme) |
 | `css/basis.css`, `css/extra.css`, `css/neu.css` | Design |
+| `js/sprache.js` | Sprachen DE/EN/TR: `t('…')` + Wörterbuch (Sprache automatisch nach Land) |
 | `js/kern.js` | Anmeldung, Einstellungen, Start, Datenbank, Tabs |
 | `js/entdecken.js` | Wischen, Sterne-Blatt |
 | `js/listen.js` | Suche, Merkliste, Gesehen, Sterne, Karten |

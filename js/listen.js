@@ -14,12 +14,12 @@ async function suchen() {
   const text = $('suchfeld').value.trim();
   if (text.length < 2 || text === letzteSuche) return;
   letzteSuche = text;
-  meldung('meldungSuche', '⏳ Suche …');
+  meldung('meldungSuche', t('⏳ Suche …'));
   try {
     const daten = await server({ aktion: 'suche', text: text });
     if (text !== $('suchfeld').value.trim()) return;   // inzwischen weitergetippt
     suchErgebnisse = daten.titel;
-    meldung('meldungSuche', suchErgebnisse.length === 0 ? 'Nichts gefunden 🤷' : '');
+    meldung('meldungSuche', suchErgebnisse.length === 0 ? t('Nichts gefunden 🤷') : '');
     sucheAnzeigen();
   } catch (fehler) {
     letzteSuche = '';
@@ -36,14 +36,14 @@ function sucheAnzeigen() {
 function merklisteAnzeigen() {
   $('listeMerkliste').innerHTML = '';
   meldung('meldungMerkliste', merkliste.length === 0
-    ? 'Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.'
-    : 'Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.');
+    ? t('Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.')
+    : t('Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.'));
   const imAbo = (f) => (verfuegbar[schluessel(f)] || []).length > 0;
   const sortiert = [...merkliste].sort((a, b) => (imAbo(b) - imAbo(a)) || (new Date(b.datum) - new Date(a.datum)));
   const anzahl = sortiert.filter(imAbo).length;
-  if (anzahl) $('listeMerkliste').append(element('div', 'abschnitt', '▶ Jetzt in deinen Abos (' + anzahl + ')'));
+  if (anzahl) $('listeMerkliste').append(element('div', 'abschnitt', t('▶ Jetzt in deinen Abos ({n})', { n: anzahl })));
   sortiert.forEach((film, i) => {
-    if (anzahl && i === anzahl) $('listeMerkliste').append(element('div', 'abschnitt', 'Weitere'));
+    if (anzahl && i === anzahl) $('listeMerkliste').append(element('div', 'abschnitt', t('Weitere')));
     $('listeMerkliste').append(filmKarte(film, false));
   });
 }
@@ -61,7 +61,7 @@ function gesehenAnzeigen() {
   $('listeGesehen').innerHTML = '';
   const auswahl = gesehen.filter((f) => filter === 'alle' || f.typ === filter);
   meldung('meldungGesehen', auswahl.length === 0
-    ? 'Hier ist noch nichts. Am schnellsten geht es im 🃏 Entdecken-Tab: einfach wischen!'
+    ? t('Hier ist noch nichts. Am schnellsten geht es im 🃏 Entdecken-Tab: einfach wischen!')
     : '');
   auswahl
     .sort((a, b) => new Date(b.gesehenAm || b.datum) - new Date(a.gesehenAm || a.datum))
@@ -71,18 +71,18 @@ function gesehenAnzeigen() {
 // ================= Bewerten, Entfernen, Merken (in Listen) =================
 function bewerten(film, sterne) {
   return speichern({ aktion: 'bewerten', film: film, sterne: sterne })
-    .then(() => toast(sterneAnzeige(sterne) + ' für „' + film.titel + '“ gespeichert'));
+    .then(() => toast(t('{sterne} für „{titel}“ gespeichert', { sterne: sterneAnzeige(sterne), titel: film.titel })));
 }
 
 function entfernen(film) {
-  if (!confirm('„' + film.titel + '“ aus deiner Liste entfernen?')) return;
+  if (!confirm(t('„{titel}“ aus deiner Liste entfernen?', { titel: film.titel }))) return;
   speichern({ aktion: 'entfernen', id: film.id, typ: film.typ });
 }
 
 function merkenUmschalten(film) {
   const aktion = istGemerkt(film) ? 'vergessen' : 'merken';
   return speichern({ aktion: aktion, film: film, id: film.id, typ: film.typ })
-    .then(() => toast(aktion === 'merken' ? '📌 Gemerkt: ' + film.titel : 'Von der Merkliste entfernt'));
+    .then(() => toast(aktion === 'merken' ? t('📌 Gemerkt:') + ' ' + film.titel : t('Von der Merkliste entfernt')));
 }
 
 function allesNeuZeichnen() {
@@ -161,7 +161,7 @@ function sterneElement(film) {
 // 📌 Merken-Knopf
 function merkKnopf(film) {
   const gemerkt = istGemerkt(film);
-  const knopf = element('button', gemerkt ? 'merken gemerkt' : 'merken', gemerkt ? '📌 Gemerkt ✓' : '📌 Merken');
+  const knopf = element('button', gemerkt ? 'merken gemerkt' : 'merken', gemerkt ? t('📌 Gemerkt ✓') : t('📌 Merken'));
   knopf.addEventListener('click', async () => {
     knopf.style.opacity = 0.4;
     try { await merkenUmschalten(film); } catch (e) { /* Meldung kommt schon vom Toast */ }
@@ -177,7 +177,7 @@ function filmKarte(film, mitEntfernen) {
 
   const infos = element('div', 'infos');
   infos.append(
-    element('div', 'typ ' + film.typ, film.typ === 'serie' ? '📺 Serie' : '🎬 Film'),
+    element('div', 'typ ' + film.typ, film.typ === 'serie' ? t('📺 Serie') : t('🎬 Film')),
     element('div', 'titel', film.titel),
     element('div', 'jahr', film.jahr)
   );
@@ -185,18 +185,18 @@ function filmKarte(film, mitEntfernen) {
   const meine = film.meineDienste || verfuegbar[schluessel(film)];
   if (meine && meine.length) {
     const zeile = dienstLogos(meine);
-    zeile.prepend(element('span', '', '▶ Im Abo:'));
+    zeile.prepend(element('span', '', t('▶ Im Abo:')));
     infos.append(zeile);
   }
   infos.append(sterneElement(film));
   const eintrag = gesehen.find((g) => g.id === film.id && g.typ === film.typ);
   if (mitEntfernen && eintrag && (eintrag.notiz || eintrag.gesehenAm)) {
-    const datum = eintrag.gesehenAm ? '📅 ' + new Date(eintrag.gesehenAm).toLocaleDateString('de-CH') : '';
+    const datum = eintrag.gesehenAm ? '📅 ' + new Date(eintrag.gesehenAm).toLocaleDateString(LOCALE) : '';
     infos.append(element('div', 'tagebuchZeile', [datum, eintrag.notiz ? '✍️ „' + eintrag.notiz.slice(0, 120) + (eintrag.notiz.length > 120 ? '…“' : '“') : ''].filter(Boolean).join('  ')));
   }
   if (!mitEntfernen && meineSterne(film) === 0) infos.append(merkKnopf(film));
   if (mitEntfernen) {
-    const knopf = element('button', 'entfernen', '✕ Entfernen');
+    const knopf = element('button', 'entfernen', t('✕ Entfernen'));
     knopf.addEventListener('click', () => entfernen(film));
     infos.append(knopf);
   }

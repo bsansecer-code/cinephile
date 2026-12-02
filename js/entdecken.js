@@ -73,8 +73,8 @@ function stapelZeichnen() {
     let text = '';
     if (!laedt && fertig[kategorie]) {
       text = kategorie === 'fuerdich'
-        ? 'Keine Empfehlungen mehr. Wische mehr Titel nach rechts und bewerte sie – dann findet Sofaclub mehr für dich.'
-        : 'Du hast alles in dieser Kategorie durch! 🎉 Wähl oben eine andere.';
+        ? t('Keine Empfehlungen mehr. Wische mehr Titel nach rechts und bewerte sie – dann findet Sofaclub mehr für dich.')
+        : t('Du hast alles in dieser Kategorie durch! 🎉 Wähl oben eine andere.');
     }
     ziel.append(element('div', 'meldung', text));
     return;
@@ -95,13 +95,13 @@ function swipeKarte(film, dahinter) {
     karte.append(bild);
   }
   karte.append(
-    element('div', 'stempel gut', 'GESEHEN'),
-    element('div', 'stempel schlecht', 'NICHT FÜR MICH'),
-    element('div', 'stempel merken', 'WILL ICH SEHEN')
+    element('div', 'stempel gut', t('GESEHEN')),
+    element('div', 'stempel schlecht', t('NICHT FÜR MICH')),
+    element('div', 'stempel merken', t('WILL ICH SEHEN'))
   );
   const info = element('div', 'kartenInfo');
   info.append(
-    element('div', 'typ ' + film.typ, film.typ === 'serie' ? '📺 Serie' : '🎬 Film'),
+    element('div', 'typ ' + film.typ, film.typ === 'serie' ? t('📺 Serie') : t('🎬 Film')),
     element('div', 'kartenTitel', film.titel),
     element('div', 'kartenZeile', film.jahr)
   );
@@ -167,9 +167,9 @@ function wischenEinrichten(karte, film) {
 //  → gesehen (danach Sterne wählen) · ↑ will ich sehen · ← nicht für mich · Später entscheiden
 const AKTIONEN = {
   gesehen: { gesehen: true, richtung: [1, 0] },
-  merken:  { merken: true, richtung: [0, -1], text: '📌 Will ich sehen' },
-  nein:    { nein: true, richtung: [-1, 0], text: '🙅 Nicht für mich' },
-  skip:    { skip: true, richtung: [0, 1], text: '⏭ Später' },
+  merken:  { merken: true, richtung: [0, -1], text: t('📌 Will ich sehen') },
+  nein:    { nein: true, richtung: [-1, 0], text: t('🙅 Nicht für mich') },
+  skip:    { skip: true, richtung: [0, 1], text: t('⏭ Später') },
 };
 
 let fliegt = false;            // gerade fliegt eine Karte weg (verhindert Doppel-Tippen)
@@ -195,7 +195,7 @@ function entscheiden(art, sterne) {
   if (a.gesehen) {
     gesehen.push({ ...film, sterne: sterne, datum: new Date().toISOString() });
     speichern({ aktion: 'bewerten', film: film, sterne: sterne });
-    text = sterne ? '👁 Gesehen · ' + sterneAnzeige(sterne) : '👁 Gesehen';
+    text = sterne ? t('👁 Gesehen') + ' · ' + sterneAnzeige(sterne) : t('👁 Gesehen');
     if (navigator.vibrate) navigator.vibrate(15);
   } else if (a.merken) {
     merkliste.push({ ...film, datum: new Date().toISOString() });
@@ -245,11 +245,11 @@ function sterneBlatt(film, beiAntwort, mitOhne) {
   blattFilm = film;
   blattRueckruf = beiAntwort;
   $('bewertungOhne').classList.toggle('versteckt', mitOhne === false);
-  $('bewertungFrage').textContent = 'Wie fandest du „' + film.titel + '“?';
+  $('bewertungFrage').textContent = t('Wie fandest du „{titel}“?', { titel: film.titel });
   $('bewertungWert').textContent = '';
   const ziel = $('bewertungSterne');
   ziel.replaceWith(sterneWaehler(0, (wert, fertig) => {
-    $('bewertungWert').textContent = sterneAnzeige(wert) + '  ' + wert.toLocaleString('de-CH');
+    $('bewertungWert').textContent = sterneAnzeige(wert) + '  ' + wert.toLocaleString(LOCALE);
     if (fertig) setTimeout(() => bewertungSchliessen(wert), 180);
   }, 'bewertungSterne'));
   $('bewertungBlatt').classList.add('offen');
@@ -266,7 +266,7 @@ $('bewertungOhne').addEventListener('click', () => bewertungSchliessen(null));
 // ↩️ Letzte Entscheidung zurücknehmen
 function rueckgaengig() {
   if (fliegt) return;
-  if (!letzteAktion) return toast('Nichts zum Rückgängigmachen');
+  if (!letzteAktion) return toast(t('Nichts zum Rückgängigmachen'));
   const { film, art } = letzteAktion;
   letzteAktion = null;
   const a = AKTIONEN[art];
@@ -285,7 +285,7 @@ function rueckgaengig() {
   tabBeschriftung();
   stapel = [film, ...stapel.filter((s) => schluessel(s) !== schluessel(film))];
   stapelZeichnen();
-  toast('↩️ Zurückgenommen: ' + film.titel);
+  toast(t('↩️ Zurückgenommen:') + ' ' + film.titel);
 }
 
 $('knopfGut').addEventListener('click', () => entscheiden('gesehen'));

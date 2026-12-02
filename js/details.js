@@ -39,15 +39,15 @@ function detailsAnzeigen(d) {
   if (!d.hintergrund && !d.poster) inhalt.style.paddingTop = '70px';
   ziel.append(inhalt);
 
-  inhalt.append(element('div', 'typ ' + d.typ, d.typ === 'serie' ? '📺 Serie' : '🎬 Film'));
+  inhalt.append(element('div', 'typ ' + d.typ, d.typ === 'serie' ? t('📺 Serie') : t('🎬 Film')));
   inhalt.append(element('h2', '', d.titel));
   const teile = [d.jahr];
-  if (d.typ === 'serie' && d.staffeln) teile.push(d.staffeln + (d.staffeln === 1 ? ' Staffel' : ' Staffeln') + ' · ' + d.folgen + ' Folgen');
-  if (d.laufzeit) teile.push(d.typ === 'serie' ? 'ca. ' + d.laufzeit + ' Min./Folge' : stunden(d.laufzeit));
+  if (d.typ === 'serie' && d.staffeln) teile.push(t(d.staffeln === 1 ? '{n} Staffel' : '{n} Staffeln', { n: d.staffeln }) + ' · ' + t('{n} Folgen', { n: d.folgen }));
+  if (d.laufzeit) teile.push(d.typ === 'serie' ? t('ca. {n} Min./Folge', { n: d.laufzeit }) : stunden(d.laufzeit));
   if (d.genres.length) teile.push(d.genres.join(', '));
   inhalt.append(element('div', 'unterzeile', teile.join(' · ')));
   if (d.originaltitel && d.originaltitel !== d.titel) {
-    inhalt.append(element('div', 'klein', 'Originaltitel: ' + d.originaltitel));
+    inhalt.append(element('div', 'klein', t('Originaltitel:') + ' ' + d.originaltitel));
   }
 
   const bewertungen = element('div', 'bewertungen');
@@ -56,15 +56,15 @@ function detailsAnzeigen(d) {
   inhalt.append(bewertungen);
 
   const kurz = { id: d.id, typ: d.typ, titel: d.titel, jahr: d.jahr, poster: d.poster };
-  inhalt.append(element('div', 'klein', 'Deine Bewertung:'), sterneElement(kurz));
+  inhalt.append(element('div', 'klein', t('Deine Bewertung:')), sterneElement(kurz));
   if (meineSterne(kurz) === 0) inhalt.append(merkKnopf(kurz));
   detailsErweitern(inhalt, d, kurz, 'oben');
 
-  inhalt.append(element('div', 'abschnitt', 'Worum geht es?'));
-  inhalt.append(element('div', 'beschreibung', d.beschreibung || 'Keine deutsche Beschreibung vorhanden.'));
+  inhalt.append(element('div', 'abschnitt', t('Worum geht es?')));
+  inhalt.append(element('div', 'beschreibung', d.beschreibung || t('Keine deutsche Beschreibung vorhanden.')));
 
   if (d.trailer) {
-    inhalt.append(element('div', 'abschnitt', '🎞️ Trailer'));
+    inhalt.append(element('div', 'abschnitt', t('🎞️ Trailer')));
     const video = element('iframe', 'trailer');
     video.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(d.trailer) + '?playsinline=1';
     video.allow = 'encrypted-media; picture-in-picture; fullscreen';
@@ -73,7 +73,7 @@ function detailsAnzeigen(d) {
   }
 
   const s = d.streaming;
-  inhalt.append(element('div', 'abschnitt', '📺 Wo streamen?'));
+  inhalt.append(element('div', 'abschnitt', t('📺 Wo streamen?')));
   const landWahl = $('land').cloneNode(true);
   landWahl.removeAttribute('id');
   landWahl.value = s.land;
@@ -87,7 +87,7 @@ function detailsAnzeigen(d) {
   [['Im Abo', s.abo], ['Leihen', s.leihen], ['Kaufen', s.kaufen]].forEach(([name, liste]) => {
     if (!liste.length) return;
     gefunden = true;
-    inhalt.append(element('div', 'klein', name));
+    inhalt.append(element('div', 'klein', t(name)));
     const zeile = element('div', 'anbieterZeile');
     liste.forEach((a) => {
       const kasten = element('div', name === 'Im Abo' && profil.dienste.includes(a.id) && s.land === profil.land ? 'anbieter meins' : 'anbieter');
@@ -102,17 +102,17 @@ function detailsAnzeigen(d) {
     });
     inhalt.append(zeile);
   });
-  if (!gefunden) inhalt.append(element('div', 'klein', 'Aktuell bei keinem Streaming-Dienst in diesem Land.'));
+  if (!gefunden) inhalt.append(element('div', 'klein', t('Aktuell bei keinem Streaming-Dienst in diesem Land.')));
   if (s.link) {
-    const mehr = element('a', 'link klein', 'Alle Angebote ansehen ↗');
+    const mehr = element('a', 'link klein', t('Alle Angebote ansehen ↗'));
     mehr.href = s.link;
     mehr.target = '_blank';
     inhalt.append(mehr);
   }
 
   detailsErweitern(inhalt, d, kurz, 'mitte');
-  inhalt.append(element('div', 'abschnitt', '🎵 Soundtrack'));
-  const spotify = element('a', 'spotify', '▶ Soundtrack auf Spotify');
+  inhalt.append(element('div', 'abschnitt', t('🎵 Soundtrack')));
+  const spotify = element('a', 'spotify', t('▶ Soundtrack auf Spotify'));
   spotify.href = 'https://open.spotify.com/search/' + encodeURIComponent((d.originaltitel || d.titel) + ' soundtrack');
   spotify.target = '_blank';
   inhalt.append(spotify);
@@ -120,12 +120,12 @@ function detailsAnzeigen(d) {
 
   besetzungZeigen(inhalt, d);      // js/personen.js – Personen antippbar
   aehnlicheZeigen(inhalt, d);
-  inhalt.append(element('p', 'quelle', 'Daten: TMDB · Streaming: JustWatch'));
+  inhalt.append(element('p', 'quelle', t('Daten: TMDB · Streaming: JustWatch')));
 }
 
 // 169 → "2 Std. 49 Min."
 function stunden(minuten) {
   const h = Math.floor(minuten / 60);
   const m = minuten % 60;
-  return (h ? h + ' Std. ' : '') + m + ' Min.';
+  return (h ? t('{n} Std.', { n: h }) + ' ' : '') + t('{n} Min.', { n: m });
 }

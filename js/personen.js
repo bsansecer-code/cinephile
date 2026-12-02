@@ -4,7 +4,7 @@
 function besetzungZeigen(inhalt, d) {
   const leute = [...(d.regie || []), ...(d.schauspieler || [])];
   if (!leute.length) return;
-  inhalt.append(element('div', 'abschnitt', '🎭 Besetzung & Regie'));
+  inhalt.append(element('div', 'abschnitt', t('🎭 Besetzung & Regie')));
   const reihe = element('div', 'besetzung');
   leute.forEach((p) => {
     const person = element('button', 'person');
@@ -18,12 +18,12 @@ function besetzungZeigen(inhalt, d) {
   inhalt.append(reihe);
 }
 
-const rolleText = (r) => (/^(self|himself|herself)$/i.test(r || '') ? 'als sich selbst' : r || '');
+const rolleText = (r) => (/^(self|himself|herself)$/i.test(r || '') ? t('als sich selbst') : (r || '').split(', ').map((x) => (['Regie', 'Idee', 'Drehbuch'].includes(x) ? t(x) : x)).join(', '));
 
 // "Ähnliche Titel" als Poster-Reihe
 function aehnlicheZeigen(inhalt, d) {
   if (!d.aehnlich || !d.aehnlich.length) return;
-  inhalt.append(element('div', 'abschnitt', '🍿 Ähnliche Titel'));
+  inhalt.append(element('div', 'abschnitt', t('🍿 Ähnliche Titel')));
   inhalt.append(posterReihe(d.aehnlich, (film) => detailsOeffnen(film)));
 }
 
@@ -69,8 +69,8 @@ function alterText(geboren, gestorben) {
   const g = new Date(geboren);
   let jahre = bis.getFullYear() - g.getFullYear();
   if (bis < new Date(bis.getFullYear(), g.getMonth(), g.getDate())) jahre--;
-  const datum = g.toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
-  return gestorben ? '* ' + datum + ' · † mit ' + jahre : '* ' + datum + ' (' + jahre + ')';
+  const datum = g.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
+  return gestorben ? '* ' + datum + ' · † ' + t('mit {n}', { n: jahre }) : '* ' + datum + ' (' + jahre + ')';
 }
 
 function personZeichnen(inhalt, p) {
@@ -78,7 +78,7 @@ function personZeichnen(inhalt, p) {
   const foto = element(p.bild ? 'img' : 'div', 'personFoto');
   if (p.bild) { foto.src = 'https://image.tmdb.org/t/p/w342' + p.bild; foto.alt = ''; }
   const text = element('div', '');
-  text.append(element('h2', '', p.name), element('div', 'klein', p.bereich));
+  text.append(element('h2', '', p.name), element('div', 'klein', t(p.bereich || '')));
   const alter = alterText(p.geboren, p.gestorben);
   if (alter) text.append(element('div', 'klein', alter));
   if (p.ort) text.append(element('div', 'klein', '📍 ' + p.ort));
@@ -90,11 +90,11 @@ function personZeichnen(inhalt, p) {
   const fortschritt = element('div', 'personFortschritt');
   const anteil = p.alle.length ? Math.round((meine.length / p.alle.length) * 100) : 0;
   const balken = element('div', 'spur'); const fuellung = element('div', 'balken'); fuellung.style.width = anteil + '%'; balken.append(fuellung);
-  fortschritt.append(element('b', '', 'Du hast ' + meine.length + ' von ' + p.alle.length + ' Titeln gesehen'), balken);
+  fortschritt.append(element('b', '', t('Du hast {a} von {b} Titeln gesehen', { a: meine.length, b: p.alle.length })), balken);
   const bewertet = meine.map((t) => meineSterne(t)).filter(Boolean);
   if (bewertet.length >= 2) {
     const schnitt = bewertet.reduce((a, b) => a + b, 0) / bewertet.length;
-    fortschritt.append(element('div', 'klein', 'Deine Ø-Bewertung: ' + schnitt.toFixed(1) + ' ★'));
+    fortschritt.append(element('div', 'klein', t('Deine Ø-Bewertung: {n} ★', { n: schnitt.toFixed(1) })));
   }
   inhalt.append(fortschritt);
 
@@ -104,11 +104,11 @@ function personZeichnen(inhalt, p) {
     inhalt.append(bio);
   }
   if (p.bekannt.length) {
-    inhalt.append(element('div', 'abschnitt', '⭐ Bekannt für'));
+    inhalt.append(element('div', 'abschnitt', t('⭐ Bekannt für')));
     inhalt.append(posterReihe(p.bekannt, detailsVonEbene));
   }
 
-  inhalt.append(element('div', 'abschnitt', '🎬 Alle Titel (' + p.alle.length + ')'));
+  inhalt.append(element('div', 'abschnitt', t('🎬 Alle Titel ({n})', { n: p.alle.length })));
   const chips = element('div', 'chips');
   const raster = element('div', 'raster');
   let filterWahl = 'alle';
@@ -116,7 +116,7 @@ function personZeichnen(inhalt, p) {
     raster.innerHTML = '';
     const liste = p.alle.filter((t) => filterWahl === 'alle' ||
       (filterWahl === 'gesehen') === gesehen.some((g) => g.id === t.id && g.typ === t.typ));
-    if (!liste.length) raster.append(element('div', 'klein', filterWahl === 'gesehen' ? 'Noch keinen gesehen.' : 'Du kennst alle! 🏆'));
+    if (!liste.length) raster.append(element('div', 'klein', filterWahl === 'gesehen' ? t('Noch keinen gesehen.') : t('Du kennst alle! 🏆')));
     liste.forEach((t) => {
       const zelle = element('div', 'personTitel');
       const kachel = rasterKachel(t, meineSterne(t));
@@ -127,7 +127,7 @@ function personZeichnen(inhalt, p) {
     });
   };
   [['alle', 'Alle'], ['gesehen', '✓ Gesehen'], ['offen', 'Noch nicht gesehen']].forEach(([wert, name]) => {
-    const c = element('button', wert === 'alle' ? 'chip aktiv' : 'chip', name);
+    const c = element('button', wert === 'alle' ? 'chip aktiv' : 'chip', t(name));
     c.addEventListener('click', () => {
       filterWahl = wert;
       chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('aktiv', x === c));
@@ -137,5 +137,5 @@ function personZeichnen(inhalt, p) {
   });
   inhalt.append(chips, raster);
   zeichnen();
-  inhalt.append(element('p', 'quelle', 'Daten: TMDB'));
+  inhalt.append(element('p', 'quelle', t('Daten: TMDB')));
 }

@@ -8,13 +8,12 @@ async function startZeigen() {
   const nr = ebeneNr;
   let bewertet = 0;
 
-  inhalt.append(element('h2', '', '🍿 Was hast du schon gesehen?'));
-  inhalt.append(element('div', 'klein', 'Tippe auf Titel, die du kennst, und gib Sterne. Ab ' + START_ZIEL +
-    ' Bewertungen weiss Sofaclub, was dir gefällt.'));
+  inhalt.append(element('h2', '', t('🍿 Was hast du schon gesehen?')));
+  inhalt.append(element('div', 'klein', t('Tippe auf Titel, die du kennst, und gib Sterne. Ab {n} Bewertungen weiss Sofaclub, was dir gefällt.', { n: START_ZIEL })));
   const leiste = element('div', 'startLeiste');
   const spur = element('div', 'spur'); const balken = element('div', 'balken'); spur.append(balken);
-  const zaehler = element('div', 'klein', '0 von ' + START_ZIEL);
-  const weiter = knopf('Überspringen', 'nebenKnopf', () => startBeenden(bewertet));
+  const zaehler = element('div', 'klein', t('{a} von {b}', { a: 0, b: START_ZIEL }));
+  const weiter = knopf(t('Überspringen'), 'nebenKnopf', () => startBeenden(bewertet));
   leiste.append(spur, zaehler, weiter);
   inhalt.append(leiste);
 
@@ -24,8 +23,8 @@ async function startZeigen() {
 
   const aktualisieren = () => {
     balken.style.width = Math.min(100, (bewertet / START_ZIEL) * 100) + '%';
-    zaehler.textContent = bewertet + ' von ' + START_ZIEL;
-    if (bewertet >= START_ZIEL) { weiter.textContent = 'Weiter zu deinen Empfehlungen ›'; weiter.className = 'grosserKnopf'; }
+    zaehler.textContent = t('{a} von {b}', { a: bewertet, b: START_ZIEL });
+    if (bewertet >= START_ZIEL) { weiter.textContent = t('Weiter zu deinen Empfehlungen ›'); weiter.className = 'grosserKnopf'; }
   };
 
   try {
@@ -65,7 +64,7 @@ function startBeenden(bewertet) {
     empfehlungen = null;
     const chip = document.querySelector('#kategorien .chip[data-kategorie="fuerdich"]');
     if (chip) chip.click();
-    toast('✨ Deine persönlichen Empfehlungen sind bereit');
+    toast(t('✨ Deine persönlichen Empfehlungen sind bereit'));
   }
 }
 

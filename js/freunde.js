@@ -6,23 +6,23 @@ async function freundeAnzeigen() {
 
   // 🎉 Gemeinsam wischen
   const gross = element('div', 'grossKarte');
-  gross.append(element('h3', '', '🎉 Gemeinsam wischen'),
-    element('div', 'klein', 'Filmabend? Alle wischen dieselben Karten – sobald alle 👍 sagen, habt ihr einen Match!'));
+  gross.append(element('h3', '', t('🎉 Gemeinsam wischen')),
+    element('div', 'klein', t('Filmabend? Alle wischen dieselben Karten – sobald alle 👍 sagen, habt ihr einen Match!')));
   const reihe = element('div', 'knopfReihe');
-  reihe.append(knopf('Runde starten', 'grosserKnopf', rundeStarten), knopf('Mit Code beitreten', 'nebenKnopf', rundeBeitreten));
+  reihe.append(knopf(t('Runde starten'), 'grosserKnopf', rundeStarten), knopf(t('Mit Code beitreten'), 'nebenKnopf', rundeBeitreten));
   gross.append(reihe);
   ziel.append(gross);
 
   if (!ich) {
-    ziel.append(element('div', 'meldung', 'Wähle einen Benutzernamen, damit Freunde dich finden können.'));
-    ziel.append(knopf('＋ Benutzername wählen', 'grosserKnopf', benutzernameWaehlen));
+    ziel.append(element('div', 'meldung', t('Wähle einen Benutzernamen, damit Freunde dich finden können.')));
+    ziel.append(knopf(t('＋ Benutzername wählen'), 'grosserKnopf', benutzernameWaehlen));
     return;
   }
 
   // 🔍 Freunde suchen
-  ziel.append(element('div', 'abschnitt', '🔍 Freunde finden'));
+  ziel.append(element('div', 'abschnitt', t('🔍 Freunde finden')));
   const feld = element('input', '');
-  feld.placeholder = 'Benutzername suchen …';
+  feld.placeholder = t('Benutzername suchen …');
   feld.autocapitalize = 'off';
   const treffer = element('div', '');
   let timer = null;
@@ -33,7 +33,7 @@ async function freundeAnzeigen() {
       treffer.innerHTML = '';
       if (q.length < 2) return;
       const leute = await pruefen(sb.from('nutzer').select('user_id, name').ilike('name', q + '%').neq('user_id', ichId).limit(10));
-      if (!leute.length) treffer.append(element('div', 'klein', 'Niemand gefunden.'));
+      if (!leute.length) treffer.append(element('div', 'klein', t('Niemand gefunden.')));
       leute.forEach((p) => treffer.append(personZeile(p)));
     }, 350);
   });
@@ -42,19 +42,19 @@ async function freundeAnzeigen() {
   // Ich folge … + Feed
   const feedBox = element('div', '');
   ziel.append(feedBox);
-  feedBox.append(element('div', 'meldung', '⏳ Lade Neuigkeiten …'));
+  feedBox.append(element('div', 'meldung', t('⏳ Lade Neuigkeiten …')));
   try {
     const folge = await pruefen(sb.from('folgt').select('gefolgt').eq('follower', ichId));
     const namen = await namenLaden(folge.map((f) => f.gefolgt));
     feedBox.innerHTML = '';
-    feedBox.append(element('div', 'abschnitt', '👥 Du folgst (' + Object.keys(namen).length + ')'));
-    if (!folge.length) feedBox.append(element('div', 'klein', 'Noch niemandem. Suche oben nach dem Benutzernamen deiner Freunde.'));
+    feedBox.append(element('div', 'abschnitt', t('👥 Du folgst ({n})', { n: Object.keys(namen).length })));
+    if (!folge.length) feedBox.append(element('div', 'klein', t('Noch niemandem. Suche oben nach dem Benutzernamen deiner Freunde.')));
     Object.entries(namen).forEach(([user_id, name]) => feedBox.append(personZeile({ user_id, name })));
     if (!Object.keys(namen).length) return;
     const feed = await pruefen(sb.from('gesehen').select('*').in('user_id', Object.keys(namen))
       .order('datum', { ascending: false }).limit(40));
-    feedBox.append(element('div', 'abschnitt', '📰 Neuigkeiten'));
-    if (!feed.length) feedBox.append(element('div', 'klein', 'Noch keine Aktivität.'));
+    feedBox.append(element('div', 'abschnitt', t('📰 Neuigkeiten')));
+    if (!feed.length) feedBox.append(element('div', 'klein', t('Noch keine Aktivität.')));
     feed.forEach((z) => feedBox.append(feedEintrag(z, namen[z.user_id])));
   } catch (fehler) { feedBox.innerHTML = ''; feedBox.append(element('div', 'meldung fehler', '❌ ' + fehler.message)); }
 }
@@ -73,9 +73,9 @@ function feedEintrag(z, name) {
   const zeile = element('div', 'feedEintrag');
   zeile.append(posterBild(z.poster, 'w92'));
   const was = element('div', 'was');
-  was.append(element('b', '', '@' + (name || '?')), document.createTextNode(' hat '), element('b', '', z.titel),
-    document.createTextNode(' bewertet: ' + sterneAnzeige(z.sterne, true)));
-  was.append(element('div', 'klein', new Date(z.datum).toLocaleDateString('de-CH')));
+  was.append(element('b', '', '@' + (name || '?')), document.createTextNode(' ' + t('hat') + ' '), element('b', '', z.titel),
+    document.createTextNode(' ' + t('bewertet:') + ' ' + sterneAnzeige(z.sterne, true)));
+  was.append(element('div', 'klein', new Date(z.datum).toLocaleDateString(LOCALE)));
   if (z.notiz) {
     const r = element('div', z.spoiler ? 'review spoiler' : 'review', z.notiz);
     if (z.spoiler) r.addEventListener('click', (e) => { e.stopPropagation(); r.classList.remove('spoiler'); });
@@ -98,7 +98,7 @@ function geschmacksMatch(ihre) {
 
 async function personOeffnen(userId) {
   const inhalt = ebeneOeffnen();
-  inhalt.append(element('div', 'meldung', '⏳ Lade Profil …'));
+  inhalt.append(element('div', 'meldung', t('⏳ Lade Profil …')));
   try {
     const [[p], ihre, folgerAnzahl, ichFolge, ihreListen] = await Promise.all([
       pruefen(sb.from('nutzer').select('*').eq('user_id', userId)),
@@ -107,7 +107,7 @@ async function personOeffnen(userId) {
       pruefen(sb.from('folgt').select('gefolgt').eq('follower', ichId).eq('gefolgt', userId)),
       pruefen(sb.from('listen').select('*, listen_eintraege(poster, hinzugefuegt)').eq('user_id', userId).order('erstellt', { ascending: false })),
     ]);
-    if (!p) throw new Error('Profil nicht gefunden');
+    if (!p) throw new Error(t('Profil nicht gefunden'));
     inhalt.innerHTML = '';
     const kopf = element('div', 'profilKopf');
     kopf.append(element('div', 'avatar', p.name[0].toUpperCase()));
@@ -115,35 +115,35 @@ async function personOeffnen(userId) {
     rechts.append(element('div', 'profilName', '@' + p.name));
     const zahlen = element('div', 'profilZahlen');
     [[ihre.length, 'gesehen'], [folgerAnzahl, 'Follower']].forEach(([z, t]) => {
-      const d = element('div', ''); d.append(element('b', '', String(z)), document.createTextNode(t)); zahlen.append(d);
+      const d = element('div', ''); d.append(element('b', '', String(z)), document.createTextNode(window.t(t))); zahlen.append(d);
     });
     rechts.append(zahlen);
     kopf.append(rechts);
     inhalt.append(kopf);
 
     let folgeIch = ichFolge.length > 0;
-    const folgenKnopf = knopf(folgeIch ? '✓ Du folgst' : '＋ Folgen', folgeIch ? 'nebenKnopf' : 'grosserKnopf', async () => {
+    const folgenKnopf = knopf(folgeIch ? t('✓ Du folgst') : t('＋ Folgen'), folgeIch ? 'nebenKnopf' : 'grosserKnopf', async () => {
       try {
         if (folgeIch) await pruefen(sb.from('folgt').delete().match({ follower: ichId, gefolgt: userId }));
         else await pruefen(sb.from('folgt').insert({ gefolgt: userId }));
         folgeIch = !folgeIch;
-        folgenKnopf.textContent = folgeIch ? '✓ Du folgst' : '＋ Folgen';
+        folgenKnopf.textContent = folgeIch ? t('✓ Du folgst') : t('＋ Folgen');
         folgenKnopf.className = folgeIch ? 'nebenKnopf' : 'grosserKnopf';
       } catch (f) { toast('❌ ' + f.message); }
     });
     if (userId !== ichId) inhalt.append(folgenKnopf);
 
-    if (p.privat) { inhalt.append(element('div', 'meldung', '🔒 Dieses Profil ist privat.')); return; }
+    if (p.privat) { inhalt.append(element('div', 'meldung', t('🔒 Dieses Profil ist privat.'))); return; }
 
     const m = geschmacksMatch(ihre);
     const matchBox = element('div', 'grossKarte');
     matchBox.style.marginTop = '14px';
     if (m.prozent !== null) {
-      matchBox.append(element('div', 'match', m.prozent + ' % Match'),
-        element('div', 'klein', 'Geschmacks-Übereinstimmung bei ' + m.gemeinsam + ' gemeinsam bewerteten Titeln'));
+      matchBox.append(element('div', 'match', t('{n} % Match', { n: m.prozent })),
+        element('div', 'klein', t('Geschmacks-Übereinstimmung bei {n} gemeinsam bewerteten Titeln', { n: m.gemeinsam })));
     } else {
-      matchBox.append(element('b', '', 'Geschmacks-Match'),
-        element('div', 'klein', 'Bewertet mindestens 3 gleiche Titel, dann seht ihr, wie gut euer Geschmack passt (bisher ' + m.gemeinsam + ').'));
+      matchBox.append(element('b', '', t('Geschmacks-Match')),
+        element('div', 'klein', t('Bewertet mindestens 3 gleiche Titel, dann seht ihr, wie gut euer Geschmack passt (bisher {n}).', { n: m.gemeinsam })));
     }
     inhalt.append(matchBox);
 
@@ -151,16 +151,16 @@ async function personOeffnen(userId) {
     const meineKeys = new Set([...gesehen, ...merkliste].map((f) => schluessel(f)));
     const tipps = ihre.filter((z) => Number(z.sterne) >= 4 && !meineKeys.has(z.typ + ':' + z.tmdb_id)).slice(0, 9);
     if (tipps.length) {
-      inhalt.append(element('div', 'abschnitt', '💡 Tipps von @' + p.name));
+      inhalt.append(element('div', 'abschnitt', t('💡 Tipps von @{name}', { name: p.name })));
       const raster = element('div', 'raster');
       tipps.forEach((z) => raster.append(rasterKachel({ id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster }, z.sterne)));
       inhalt.append(raster);
     }
     if (ihreListen.length) {
-      inhalt.append(element('div', 'abschnitt', '📚 Listen'));
+      inhalt.append(element('div', 'abschnitt', t('📚 Listen')));
       ihreListen.forEach((l) => inhalt.append(listenKarte(l, false)));
     }
-    inhalt.append(element('div', 'abschnitt', '📖 Zuletzt gesehen'));
+    inhalt.append(element('div', 'abschnitt', t('📖 Zuletzt gesehen')));
     ihre.slice(0, 30).forEach((z) => inhalt.append(feedEintrag(z, p.name)));
   } catch (fehler) { inhalt.innerHTML = ''; inhalt.append(element('div', 'meldung fehler', '❌ ' + fehler.message)); }
 }
@@ -186,10 +186,10 @@ async function rundeStarten() {
 }
 
 async function rundeBeitreten() {
-  const code = (prompt('Code der Runde (6 Zeichen):') || '').trim().toUpperCase();
+  const code = (prompt(t('Code der Runde (6 Zeichen):')) || '').trim().toUpperCase();
   if (!code) return;
   const { data, error } = await sb.rpc('runde_beitreten', { p_code: code });
-  if (error) return toast('❌ ' + (/nicht gefunden/i.test(error.message) ? 'Code nicht gefunden' : error.message));
+  if (error) return toast('❌ ' + (/nicht gefunden/i.test(error.message) ? t('Code nicht gefunden') : error.message));
   rundeOeffnen(data);
 }
 
@@ -197,12 +197,12 @@ async function rundeOeffnen(r) {
   runde = r;
   rundenStapel = []; rundenSeite = 0; bekannteMatches = new Set();
   const inhalt = ebeneOeffnen(() => { clearInterval(rundenTimer); runde = null; });
-  inhalt.append(element('h2', '', '🎉 Gemeinsam wischen'));
-  inhalt.append(element('div', 'klein', 'Teile diesen Code mit deinen Freunden:'));
+  inhalt.append(element('h2', '', t('🎉 Gemeinsam wischen')));
+  inhalt.append(element('div', 'klein', t('Teile diesen Code mit deinen Freunden:')));
   inhalt.append(element('div', 'code', r.code));
-  const teilen = knopf('📤 Code teilen', 'nebenKnopf', () => {
-    const text = '🎬 Gemeinsam Film aussuchen in Sofaclub! Code: ' + r.code + '\n' + location.origin + location.pathname;
-    if (navigator.share) navigator.share({ text }).catch(() => {}); else navigator.clipboard.writeText(text).then(() => toast('📋 Kopiert'));
+  const teilen = knopf(t('📤 Code teilen'), 'nebenKnopf', () => {
+    const text = t('🎬 Gemeinsam Film aussuchen in Sofaclub! Code: {code}', { code: r.code }) + '\n' + location.origin + location.pathname;
+    if (navigator.share) navigator.share({ text }).catch(() => {}); else navigator.clipboard.writeText(text).then(() => toast(t('📋 Kopiert')));
   });
   teilen.style.width = '100%';
   inhalt.append(teilen);
@@ -300,8 +300,8 @@ async function rundeAktualisieren() {
     const namen = await namenLaden(mitglieder.map((m) => m.user_id));
     const box = $('rundenMitglieder');
     if (!box) return;
-    box.textContent = '👥 ' + mitglieder.length + ' dabei: ' + mitglieder.map((m) => m.user_id === ichId ? 'du' : (namen[m.user_id] ? '@' + namen[m.user_id] : 'Gast')).join(', ') +
-      (mitglieder.length < 2 ? ' – warte auf Freunde …' : '');
+    box.textContent = t('👥 {n} dabei:', { n: mitglieder.length }) + ' ' + mitglieder.map((m) => m.user_id === ichId ? t('du') : (namen[m.user_id] ? '@' + namen[m.user_id] : t('Gast'))).join(', ') +
+      (mitglieder.length < 2 ? ' – ' + t('warte auf Freunde …') : '');
     if (mitglieder.length < 2) return;
     const zaehlung = {};
     stimmen.forEach((s) => { const k = s.typ + ':' + s.tmdb_id; (zaehlung[k] ||= { s, n: 0 }).n++; });
@@ -310,12 +310,12 @@ async function rundeAktualisieren() {
     ziel.innerHTML = '';
     matches.forEach((m) => {
       const banner = element('div', 'matchBanner');
-      banner.append(element('div', '', '🎉 MATCH! Alle wollen:'), element('div', 'titel2', m.titel + ' (' + m.jahr + ')'));
+      banner.append(element('div', '', t('🎉 MATCH! Alle wollen:')), element('div', 'titel2', m.titel + ' (' + m.jahr + ')'));
       banner.addEventListener('click', () => detailsVonEbene({ id: m.tmdb_id, typ: m.typ, titel: m.titel, jahr: m.jahr, poster: m.poster }));
       ziel.append(banner);
       if (!bekannteMatches.has(m.k)) {
         bekannteMatches.add(m.k);
-        toast('🎉 Match: ' + m.titel);
+        toast(t('🎉 Match:') + ' ' + m.titel);
         if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
       }
     });
