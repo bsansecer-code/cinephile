@@ -40,6 +40,8 @@ Deno.serve(async (req) => {
     if (p.aktion === 'metadaten') return json({ metadaten: await metadaten(p.titel) });
     if (p.aktion === 'serienstand') return json({ stand: await serienstand(p.ids) });
     if (p.aktion === 'soundtrack') return json(await soundtrack(String(p.titel || ''), String(p.originaltitel || '')));
+    if (p.aktion === 'person') return json(await person(Number(p.id)));
+    if (p.aktion === 'start') return json({ titel: await startTitel() });
     if (p.aktion === 'anbieter') return json({ anbieter: await anbieterListe(land) });
     if (p.aktion === 'verfuegbarkeit') return json({ verfuegbar: await verfuegbarkeit(p.titel, land, dienste) });
     return json({ fehler: 'Unbekannte Aktion' }, 400);
@@ -69,7 +71,7 @@ async function details(id: number, typ: string, land: string) {
   land = /^[A-Z]{2}$/.test(land || '') ? land : 'CH';
   const art = typ === 'serie' ? 'tv' : 'movie';
   const d = await tmdb('/' + art + '/' + id + '?language=de-DE&include_video_language=de,en,null' +
-    '&append_to_response=videos,watch/providers,credits');
+    '&append_to_response=videos,watch/providers,credits,recommendations,similar');
   if (d.success === false) throw new Error('Nicht gefunden');
 
   const videos = ((d.videos && d.videos.results) || []).filter((v: any) => v.site === 'YouTube');
@@ -98,10 +100,70 @@ async function details(id: number, typ: string, land: string) {
     naechsteFolge: d.next_episode_to_air ? d.next_episode_to_air.air_date : '',
     streaming: { land, link: s.link || '', abo: anbieter([...(s.flatrate || []), ...(s.free || []), ...(s.ads || [])]),
                  leihen: anbieter(s.rent), kaufen: anbieter(s.buy) },
-    schauspieler: ((d.credits && d.credits.cast) || []).slice(0, 10).map((c: any) => ({
-      name: c.name, rolle: c.character || '', bild: c.profile_path || '',
+    schauspieler: ((d.credits && d.credits.cast) || []).slice(0, 15).map((c: any) => ({
+      id: c.id, name: c.name, rolle: c.character || '', bild: c.profile_path || '',
     })),
+    regie: (typ === 'serie'
+      ? (d.created_by || []).map((c: any) => ({ id: c.id, name: c.name, bild: c.profile_path || '', rolle: 'Idee' }))
+      : ((d.credits && d.credits.crew) || []).filter((c: any) => c.job === 'Director')
+          .map((c: any) => ({ id: c.id, name: c.name, bild: c.profile_path || '', rolle: 'Regie' }))).slice(0, 4),
+    aehnlich: [...((d.recommendations && d.recommendations.results) || []), ...((d.similar && d.similar.results) || [])]
+      .filter((r: any, i: number, alle: any[]) => r.poster_path && alle.findIndex((x: any) => x.id === r.id) === i)
+      .slice(0, 15).map((r: any) => kurzTitel(r, typ === 'serie' ? 'serie' : 'film')),
   };
+}
+
+function kurzTitel(r: any, standardTyp: string) {
+  const typ = r.media_type ? (r.media_type === 'tv' ? 'serie' : 'film') : standardTyp;
+  return { id: r.id, typ, titel: r.title || r.name, jahr: jahrVon(r), poster: r.poster_path || '', tmdb: r.vote_average || 0 };
+}
+
+// ---------- Personen-Seite (Schauspieler, Regie) ----------
+async function person(id: number) {
+  if (!id) throw new Error('Keine id');
+  const d = await tmdb('/person/' + id + '?language=de-DE&append_to_response=combined_credits');
+  if (d.success === false) throw new Error('Nicht gefunden');
+  let bio = d.biography || '';
+  if (!bio) bio = (await tmdb('/person/' + id + '?language=en-US')).biography || '';
+  const c = d.combined_credits || {};
+  const titel: Record<string, any> = {};
+  const hinzu = (r: any, rolle: string) => {
+    if (r.media_type !== 'movie' && r.media_type !== 'tv') return;
+    if (r.media_type === 'tv' && (r.genre_ids || []).some((g: number) => g === 10767 || g === 10763)) return; // Talkshows/News
+    const k = kurzTitel(r, 'film');
+    const key = k.typ + ':' + k.id;
+    if (!titel[key]) titel[key] = { ...k, rolle: '', beliebt: r.popularity || 0, stimmen: r.vote_count || 0 };
+    if (rolle && !titel[key].rolle.includes(rolle)) titel[key].rolle = titel[key].rolle ? titel[key].rolle + ', ' + rolle : rolle;
+  };
+  (c.cast || []).forEach((r: any) => hinzu(r, r.character || ''));
+  (c.crew || []).filter((r: any) => ['Director', 'Screenplay', 'Writer', 'Creator'].includes(r.job))
+    .forEach((r: any) => hinzu(r, r.job === 'Director' ? 'Regie' : r.job === 'Creator' ? 'Idee' : 'Drehbuch'));
+  const liste = Object.values(titel).filter((t: any) => t.stimmen >= 5);
+  const bekannt = [...liste].sort((a: any, b: any) => b.stimmen - a.stimmen).slice(0, 12);
+  const alle = liste.sort((a: any, b: any) => (b.jahr === '–' ? '9999' : b.jahr).localeCompare(a.jahr === '–' ? '9999' : a.jahr));
+  return {
+    id, name: d.name, bild: d.profile_path || '', bio: bio.slice(0, 3000),
+    geboren: d.birthday || '', gestorben: d.deathday || '', ort: d.place_of_birth || '',
+    bereich: d.known_for_department === 'Directing' ? 'Regie' : d.known_for_department === 'Writing' ? 'Drehbuch' : 'Schauspiel',
+    bekannt: bekannt.map(({ beliebt, stimmen, ...t }: any) => t),
+    alle: alle.slice(0, 150).map(({ beliebt, stimmen, ...t }: any) => t),
+  };
+}
+
+// ---------- Start: bekannte Titel, die viele schon gesehen haben ----------
+async function startTitel() {
+  const [f1, f2, f3, s1] = await Promise.all([1, 2, 3].map((seite) =>
+    tmdb('/discover/movie?language=de-DE&sort_by=vote_count.desc&page=' + seite))
+    .concat([tmdb('/discover/tv?language=de-DE&sort_by=vote_count.desc&page=1')]));
+  const filme = [...(f1.results || []), ...(f2.results || []), ...(f3.results || [])].map((r: any) => kurzTitel(r, 'film'));
+  const serien = (s1.results || []).map((r: any) => kurzTitel(r, 'serie'));
+  // mischen: 3 Filme, 1 Serie
+  const aus: any[] = [];
+  while (filme.length || serien.length) {
+    aus.push(...filme.splice(0, 3));
+    if (serien.length) aus.push(serien.shift());
+  }
+  return aus.filter((t) => t.poster).slice(0, 48);
 }
 
 // ---------- Entdecken (Wisch-Modus) ----------

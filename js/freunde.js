@@ -1,0 +1,323 @@
+// 👥 Cinephile – Freunde, Feed, Geschmacks-Match, Gemeinsam wischen
+// ================= 👥 Freunde-Tab =================
+async function freundeAnzeigen() {
+  const ziel = $('bereichFreunde');
+  ziel.innerHTML = '';
+
+  // 🎉 Gemeinsam wischen
+  const gross = element('div', 'grossKarte');
+  gross.append(element('h3', '', '🎉 Gemeinsam wischen'),
+    element('div', 'klein', 'Filmabend? Alle wischen dieselben Karten – sobald alle 👍 sagen, habt ihr einen Match!'));
+  const reihe = element('div', 'knopfReihe');
+  reihe.append(knopf('Runde starten', 'grosserKnopf', rundeStarten), knopf('Mit Code beitreten', 'nebenKnopf', rundeBeitreten));
+  gross.append(reihe);
+  ziel.append(gross);
+
+  if (!ich) {
+    ziel.append(element('div', 'meldung', 'Wähle einen Benutzernamen, damit Freunde dich finden können.'));
+    ziel.append(knopf('＋ Benutzername wählen', 'grosserKnopf', benutzernameWaehlen));
+    return;
+  }
+
+  // 🔍 Freunde suchen
+  ziel.append(element('div', 'abschnitt', '🔍 Freunde finden'));
+  const feld = element('input', '');
+  feld.placeholder = 'Benutzername suchen …';
+  feld.autocapitalize = 'off';
+  const treffer = element('div', '');
+  let timer = null;
+  feld.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = feld.value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+      treffer.innerHTML = '';
+      if (q.length < 2) return;
+      const leute = await pruefen(sb.from('nutzer').select('user_id, name').ilike('name', q + '%').neq('user_id', ichId).limit(10));
+      if (!leute.length) treffer.append(element('div', 'klein', 'Niemand gefunden.'));
+      leute.forEach((p) => treffer.append(personZeile(p)));
+    }, 350);
+  });
+  ziel.append(feld, treffer);
+
+  // Ich folge … + Feed
+  const feedBox = element('div', '');
+  ziel.append(feedBox);
+  feedBox.append(element('div', 'meldung', '⏳ Lade Neuigkeiten …'));
+  try {
+    const folge = await pruefen(sb.from('folgt').select('gefolgt').eq('follower', ichId));
+    const namen = await namenLaden(folge.map((f) => f.gefolgt));
+    feedBox.innerHTML = '';
+    feedBox.append(element('div', 'abschnitt', '👥 Du folgst (' + Object.keys(namen).length + ')'));
+    if (!folge.length) feedBox.append(element('div', 'klein', 'Noch niemandem. Suche oben nach dem Benutzernamen deiner Freunde.'));
+    Object.entries(namen).forEach(([user_id, name]) => feedBox.append(personZeile({ user_id, name })));
+    if (!Object.keys(namen).length) return;
+    const feed = await pruefen(sb.from('gesehen').select('*').in('user_id', Object.keys(namen))
+      .order('datum', { ascending: false }).limit(40));
+    feedBox.append(element('div', 'abschnitt', '📰 Neuigkeiten'));
+    if (!feed.length) feedBox.append(element('div', 'klein', 'Noch keine Aktivität.'));
+    feed.forEach((z) => feedBox.append(feedEintrag(z, namen[z.user_id])));
+  } catch (fehler) { feedBox.innerHTML = ''; feedBox.append(element('div', 'meldung fehler', '❌ ' + fehler.message)); }
+}
+
+function personZeile(p) {
+  const zeile = element('div', 'person2');
+  const wer = element('div', 'wer');
+  wer.append(element('b', '', '@' + p.name));
+  zeile.append(element('div', 'avatar klein', p.name[0].toUpperCase()), wer, element('span', 'klein', '›'));
+  zeile.addEventListener('click', () => personOeffnen(p.user_id));
+  return zeile;
+}
+
+function feedEintrag(z, name) {
+  const film = { id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster };
+  const zeile = element('div', 'feedEintrag');
+  zeile.append(posterBild(z.poster, 'w92'));
+  const was = element('div', 'was');
+  was.append(element('b', '', '@' + (name || '?')), document.createTextNode(' hat '), element('b', '', z.titel),
+    document.createTextNode(' bewertet: ' + sterneAnzeige(z.sterne, true)));
+  was.append(element('div', 'klein', new Date(z.datum).toLocaleDateString('de-CH')));
+  if (z.notiz) {
+    const r = element('div', z.spoiler ? 'review spoiler' : 'review', z.notiz);
+    if (z.spoiler) r.addEventListener('click', (e) => { e.stopPropagation(); r.classList.remove('spoiler'); });
+    was.append(r);
+  }
+  zeile.append(was);
+  zeile.addEventListener('click', () => detailsVonEbene(film));
+  return zeile;
+}
+
+// Geschmacks-Match: wie ähnlich bewertet ihr dieselben Titel? (mind. 3 gemeinsame)
+function geschmacksMatch(ihre) {
+  const meine = {};
+  gesehen.forEach((f) => { if (f.sterne) meine[f.typ + ':' + f.id] = Number(f.sterne); });
+  const gemeinsam = ihre.filter((z) => z.sterne && meine[z.typ + ':' + z.tmdb_id]);
+  if (gemeinsam.length < 3) return { prozent: null, gemeinsam: gemeinsam.length };
+  const abstand = gemeinsam.reduce((s, z) => s + Math.abs(Number(z.sterne) - meine[z.typ + ':' + z.tmdb_id]), 0) / gemeinsam.length;
+  return { prozent: Math.round((1 - abstand / 4) * 100), gemeinsam: gemeinsam.length };
+}
+
+async function personOeffnen(userId) {
+  const inhalt = ebeneOeffnen();
+  inhalt.append(element('div', 'meldung', '⏳ Lade Profil …'));
+  try {
+    const [[p], ihre, folgerAnzahl, ichFolge, ihreListen] = await Promise.all([
+      pruefen(sb.from('nutzer').select('*').eq('user_id', userId)),
+      pruefen(sb.from('gesehen').select('*').eq('user_id', userId).order('datum', { ascending: false })),
+      sb.from('folgt').select('*', { count: 'exact', head: true }).eq('gefolgt', userId).then((r) => r.count || 0),
+      pruefen(sb.from('folgt').select('gefolgt').eq('follower', ichId).eq('gefolgt', userId)),
+      pruefen(sb.from('listen').select('*, listen_eintraege(poster, hinzugefuegt)').eq('user_id', userId).order('erstellt', { ascending: false })),
+    ]);
+    if (!p) throw new Error('Profil nicht gefunden');
+    inhalt.innerHTML = '';
+    const kopf = element('div', 'profilKopf');
+    kopf.append(element('div', 'avatar', p.name[0].toUpperCase()));
+    const rechts = element('div', '');
+    rechts.append(element('div', 'profilName', '@' + p.name));
+    const zahlen = element('div', 'profilZahlen');
+    [[ihre.length, 'gesehen'], [folgerAnzahl, 'Follower']].forEach(([z, t]) => {
+      const d = element('div', ''); d.append(element('b', '', String(z)), document.createTextNode(t)); zahlen.append(d);
+    });
+    rechts.append(zahlen);
+    kopf.append(rechts);
+    inhalt.append(kopf);
+
+    let folgeIch = ichFolge.length > 0;
+    const folgenKnopf = knopf(folgeIch ? '✓ Du folgst' : '＋ Folgen', folgeIch ? 'nebenKnopf' : 'grosserKnopf', async () => {
+      try {
+        if (folgeIch) await pruefen(sb.from('folgt').delete().match({ follower: ichId, gefolgt: userId }));
+        else await pruefen(sb.from('folgt').insert({ gefolgt: userId }));
+        folgeIch = !folgeIch;
+        folgenKnopf.textContent = folgeIch ? '✓ Du folgst' : '＋ Folgen';
+        folgenKnopf.className = folgeIch ? 'nebenKnopf' : 'grosserKnopf';
+      } catch (f) { toast('❌ ' + f.message); }
+    });
+    if (userId !== ichId) inhalt.append(folgenKnopf);
+
+    if (p.privat) { inhalt.append(element('div', 'meldung', '🔒 Dieses Profil ist privat.')); return; }
+
+    const m = geschmacksMatch(ihre);
+    const matchBox = element('div', 'grossKarte');
+    matchBox.style.marginTop = '14px';
+    if (m.prozent !== null) {
+      matchBox.append(element('div', 'match', m.prozent + ' % Match'),
+        element('div', 'klein', 'Geschmacks-Übereinstimmung bei ' + m.gemeinsam + ' gemeinsam bewerteten Titeln'));
+    } else {
+      matchBox.append(element('b', '', 'Geschmacks-Match'),
+        element('div', 'klein', 'Bewertet mindestens 3 gleiche Titel, dann seht ihr, wie gut euer Geschmack passt (bisher ' + m.gemeinsam + ').'));
+    }
+    inhalt.append(matchBox);
+
+    // Ihre Lieblinge, die ich noch nicht kenne
+    const meineKeys = new Set([...gesehen, ...merkliste].map((f) => schluessel(f)));
+    const tipps = ihre.filter((z) => Number(z.sterne) >= 4 && !meineKeys.has(z.typ + ':' + z.tmdb_id)).slice(0, 9);
+    if (tipps.length) {
+      inhalt.append(element('div', 'abschnitt', '💡 Tipps von @' + p.name));
+      const raster = element('div', 'raster');
+      tipps.forEach((z) => raster.append(rasterKachel({ id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster }, z.sterne)));
+      inhalt.append(raster);
+    }
+    if (ihreListen.length) {
+      inhalt.append(element('div', 'abschnitt', '📚 Listen'));
+      ihreListen.forEach((l) => inhalt.append(listenKarte(l, false)));
+    }
+    inhalt.append(element('div', 'abschnitt', '📖 Zuletzt gesehen'));
+    ihre.slice(0, 30).forEach((z) => inhalt.append(feedEintrag(z, p.name)));
+  } catch (fehler) { inhalt.innerHTML = ''; inhalt.append(element('div', 'meldung fehler', '❌ ' + fehler.message)); }
+}
+
+// ================= 🎉 Gemeinsam wischen =================
+let runde = null;          // aktuelle Runde
+let rundenStapel = [];
+let rundenSeite = 0;
+let rundenTimer = null;
+let meineStimmen = new Set();
+let bekannteMatches = new Set();
+
+async function rundeStarten() {
+  try {
+    const { data, error } = await sb.rpc('runde_erstellen', {
+      p_kategorie: kategorie === 'fuerdich' ? 'beliebt' : kategorie,
+      p_land: profil.land,
+      p_dienste: nurMeine ? profil.dienste : [],
+    });
+    if (error) throw new Error(error.message);
+    rundeOeffnen(data);
+  } catch (f) { toast('❌ ' + f.message); }
+}
+
+async function rundeBeitreten() {
+  const code = (prompt('Code der Runde (6 Zeichen):') || '').trim().toUpperCase();
+  if (!code) return;
+  const { data, error } = await sb.rpc('runde_beitreten', { p_code: code });
+  if (error) return toast('❌ ' + (/nicht gefunden/i.test(error.message) ? 'Code nicht gefunden' : error.message));
+  rundeOeffnen(data);
+}
+
+async function rundeOeffnen(r) {
+  runde = r;
+  rundenStapel = []; rundenSeite = 0; bekannteMatches = new Set();
+  const inhalt = ebeneOeffnen(() => { clearInterval(rundenTimer); runde = null; });
+  inhalt.append(element('h2', '', '🎉 Gemeinsam wischen'));
+  inhalt.append(element('div', 'klein', 'Teile diesen Code mit deinen Freunden:'));
+  inhalt.append(element('div', 'code', r.code));
+  const teilen = knopf('📤 Code teilen', 'nebenKnopf', () => {
+    const text = '🎬 Gemeinsam Film aussuchen in Cinephile! Code: ' + r.code + '\n' + location.origin + location.pathname;
+    if (navigator.share) navigator.share({ text }).catch(() => {}); else navigator.clipboard.writeText(text).then(() => toast('📋 Kopiert'));
+  });
+  teilen.style.width = '100%';
+  inhalt.append(teilen);
+  inhalt.append(Object.assign(element('div', 'klein'), { id: 'rundenMitglieder' }));
+  inhalt.append(Object.assign(element('div', ''), { id: 'rundenMatches' }));
+  const stapelBox = element('div', 'stapel');
+  stapelBox.id = 'rundenStapel';
+  inhalt.append(stapelBox);
+  const knoepfe = element('div', 'swipeKnoepfe');
+  const nein = knopf('', 'rund gross', () => rundeAbstimmen(false));
+  nein.style.color = '#FF4D5E'; nein.textContent = '✕'; nein.style.fontSize = '28px';
+  const ja = knopf('', 'rund gross', () => rundeAbstimmen(true));
+  ja.style.color = '#34D399'; ja.textContent = '✓'; ja.style.fontSize = '28px';
+  knoepfe.append(nein, ja);
+  inhalt.append(knoepfe);
+  inhalt.append(element('div', 'hinweis', '→ würde ich schauen · ← eher nicht'));
+
+  try {
+    const stimmen = await pruefen(sb.from('runden_stimmen').select('tmdb_id, typ').eq('runde_id', r.id).eq('user_id', ichId));
+    meineStimmen = new Set(stimmen.map((s) => s.typ + ':' + s.tmdb_id));
+  } catch (e) { meineStimmen = new Set(); }
+  await rundenStapelFuellen();
+  rundeAktualisieren();
+  clearInterval(rundenTimer);
+  rundenTimer = setInterval(rundeAktualisieren, 4000);
+}
+
+async function rundenStapelFuellen() {
+  while (runde && rundenStapel.length < 5 && rundenSeite < 50) {
+    rundenSeite++;
+    const { titel } = await server({ aktion: 'entdecken', kategorie: runde.kategorie, seite: rundenSeite, land: runde.land, dienste: runde.dienste });
+    if (!titel.length) break;
+    titel.forEach((t) => { if (!meineStimmen.has(schluessel(t))) rundenStapel.push(t); });
+  }
+  rundenStapelZeichnen();
+}
+
+function rundenStapelZeichnen() {
+  const box = $('rundenStapel');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!rundenStapel.length) return box.append(element('div', 'meldung', 'Keine Karten mehr 🎉 Warte auf die anderen …'));
+  if (rundenStapel[1]) box.append(swipeKarte(rundenStapel[1], true));
+  const oben = swipeKarte(rundenStapel[0], true);
+  oben.classList.remove('dahinter');
+  einfachWischen(oben, rundenStapel[0]);
+  box.append(oben);
+}
+
+// Einfaches Links/Rechts-Wischen für Runden
+function einfachWischen(karte, film) {
+  let x0 = 0, dx = 0, aktiv = false;
+  karte.addEventListener('pointerdown', (e) => { aktiv = true; x0 = e.clientX; dx = 0; karte.style.transition = 'none'; karte.setPointerCapture(e.pointerId); });
+  karte.addEventListener('pointermove', (e) => {
+    if (!aktiv) return;
+    dx = e.clientX - x0;
+    karte.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 15 + 'deg)';
+  });
+  const los = () => {
+    if (!aktiv) return; aktiv = false; karte.style.transition = '';
+    if (dx > 110) return rundeAbstimmen(true);
+    if (dx < -110) return rundeAbstimmen(false);
+    if (Math.abs(dx) < 6) detailsVonEbene(film);
+    karte.style.transform = '';
+  };
+  karte.addEventListener('pointerup', los);
+  karte.addEventListener('pointercancel', los);
+}
+
+let rundeBeschaeftigt = false;
+async function rundeAbstimmen(ja) {
+  const film = rundenStapel[0];
+  if (!film || !runde || rundeBeschaeftigt) return;
+  rundeBeschaeftigt = true;
+  const karte = $('rundenStapel').lastElementChild;
+  if (karte) { karte.style.transition = 'transform .3s ease-in'; karte.style.transform = 'translateX(' + (ja ? 600 : -600) + 'px) rotate(' + (ja ? 30 : -30) + 'deg)'; }
+  meineStimmen.add(schluessel(film));
+  sb.from('runden_stimmen').upsert({ runde_id: runde.id, tmdb_id: film.id, typ: film.typ, titel: film.titel,
+    jahr: film.jahr || '', poster: film.poster || '', ja }).then(({ error }) => { if (error) toast('❌ ' + error.message); else if (ja) rundeAktualisieren(); });
+  setTimeout(() => {
+    rundenStapel.shift();
+    rundenStapelZeichnen();
+    rundeBeschaeftigt = false;
+    if (rundenStapel.length < 5) rundenStapelFuellen().catch((f) => toast('❌ ' + f.message));
+  }, 250);
+}
+
+async function rundeAktualisieren() {
+  if (!runde) return;
+  try {
+    const [mitglieder, stimmen] = await Promise.all([
+      pruefen(sb.from('runden_mitglieder').select('user_id').eq('runde_id', runde.id)),
+      pruefen(sb.from('runden_stimmen').select('user_id, tmdb_id, typ, titel, jahr, poster').eq('runde_id', runde.id).eq('ja', true)),
+    ]);
+    const namen = await namenLaden(mitglieder.map((m) => m.user_id));
+    const box = $('rundenMitglieder');
+    if (!box) return;
+    box.textContent = '👥 ' + mitglieder.length + ' dabei: ' + mitglieder.map((m) => m.user_id === ichId ? 'du' : (namen[m.user_id] ? '@' + namen[m.user_id] : 'Gast')).join(', ') +
+      (mitglieder.length < 2 ? ' – warte auf Freunde …' : '');
+    if (mitglieder.length < 2) return;
+    const zaehlung = {};
+    stimmen.forEach((s) => { const k = s.typ + ':' + s.tmdb_id; (zaehlung[k] ||= { s, n: 0 }).n++; });
+    const matches = Object.entries(zaehlung).filter(([, v]) => v.n >= mitglieder.length).map(([k, v]) => ({ k, ...v.s }));
+    const ziel = $('rundenMatches');
+    ziel.innerHTML = '';
+    matches.forEach((m) => {
+      const banner = element('div', 'matchBanner');
+      banner.append(element('div', '', '🎉 MATCH! Alle wollen:'), element('div', 'titel2', m.titel + ' (' + m.jahr + ')'));
+      banner.addEventListener('click', () => detailsVonEbene({ id: m.tmdb_id, typ: m.typ, titel: m.titel, jahr: m.jahr, poster: m.poster }));
+      ziel.append(banner);
+      if (!bekannteMatches.has(m.k)) {
+        bekannteMatches.add(m.k);
+        toast('🎉 Match: ' + m.titel);
+        if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+      }
+    });
+  } catch (e) { /* nächster Versuch in 4 s */ }
+}

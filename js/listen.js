@@ -1,0 +1,224 @@
+// 📋 Cinephile – Suche, Merkliste, Gesehen, Bausteine (Karten, Sterne)
+// ================= 🔍 Suche (Ergebnisse beim Tippen) =================
+let suchTimer = null;
+let letzteSuche = '';
+$('suchfeld').addEventListener('input', () => {
+  clearTimeout(suchTimer);
+  suchTimer = setTimeout(suchen, 450);           // kurz warten, bis du fertig getippt hast
+});
+$('suchfeld').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { clearTimeout(suchTimer); $('suchfeld').blur(); suchen(); }
+});
+
+async function suchen() {
+  const text = $('suchfeld').value.trim();
+  if (text.length < 2 || text === letzteSuche) return;
+  letzteSuche = text;
+  meldung('meldungSuche', '⏳ Suche …');
+  try {
+    const daten = await server({ aktion: 'suche', text: text });
+    if (text !== $('suchfeld').value.trim()) return;   // inzwischen weitergetippt
+    suchErgebnisse = daten.titel;
+    meldung('meldungSuche', suchErgebnisse.length === 0 ? 'Nichts gefunden 🤷' : '');
+    sucheAnzeigen();
+  } catch (fehler) {
+    letzteSuche = '';
+    meldung('meldungSuche', '❌ ' + fehler.message, true);
+  }
+}
+
+function sucheAnzeigen() {
+  $('listeSuche').innerHTML = '';
+  suchErgebnisse.forEach((film) => $('listeSuche').append(filmKarte(film, false)));
+}
+
+// ================= 📌 Merkliste =================
+function merklisteAnzeigen() {
+  $('listeMerkliste').innerHTML = '';
+  meldung('meldungMerkliste', merkliste.length === 0
+    ? 'Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.'
+    : 'Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.');
+  const imAbo = (f) => (verfuegbar[schluessel(f)] || []).length > 0;
+  const sortiert = [...merkliste].sort((a, b) => (imAbo(b) - imAbo(a)) || (new Date(b.datum) - new Date(a.datum)));
+  const anzahl = sortiert.filter(imAbo).length;
+  if (anzahl) $('listeMerkliste').append(element('div', 'abschnitt', '▶ Jetzt in deinen Abos (' + anzahl + ')'));
+  sortiert.forEach((film, i) => {
+    if (anzahl && i === anzahl) $('listeMerkliste').append(element('div', 'abschnitt', 'Weitere'));
+    $('listeMerkliste').append(filmKarte(film, false));
+  });
+}
+
+// ================= ✅ Gesehen =================
+document.querySelectorAll('#filterGesehen .chip').forEach((knopf) => {
+  knopf.addEventListener('click', () => {
+    filter = knopf.dataset.filter;
+    document.querySelectorAll('#filterGesehen .chip').forEach((k) => k.classList.toggle('aktiv', k === knopf));
+    gesehenAnzeigen();
+  });
+});
+
+function gesehenAnzeigen() {
+  $('listeGesehen').innerHTML = '';
+  const auswahl = gesehen.filter((f) => filter === 'alle' || f.typ === filter);
+  meldung('meldungGesehen', auswahl.length === 0
+    ? 'Hier ist noch nichts. Am schnellsten geht es im 🃏 Entdecken-Tab: einfach wischen!'
+    : '');
+  auswahl
+    .sort((a, b) => new Date(b.gesehenAm || b.datum) - new Date(a.gesehenAm || a.datum))
+    .forEach((film) => $('listeGesehen').append(filmKarte(film, true)));
+}
+
+// ================= Bewerten, Entfernen, Merken (in Listen) =================
+function bewerten(film, sterne) {
+  return speichern({ aktion: 'bewerten', film: film, sterne: sterne })
+    .then(() => toast(sterneAnzeige(sterne) + ' für „' + film.titel + '“ gespeichert'));
+}
+
+function entfernen(film) {
+  if (!confirm('„' + film.titel + '“ aus deiner Liste entfernen?')) return;
+  speichern({ aktion: 'entfernen', id: film.id, typ: film.typ });
+}
+
+function merkenUmschalten(film) {
+  const aktion = istGemerkt(film) ? 'vergessen' : 'merken';
+  return speichern({ aktion: aktion, film: film, id: film.id, typ: film.typ })
+    .then(() => toast(aktion === 'merken' ? '📌 Gemerkt: ' + film.titel : 'Von der Merkliste entfernt'));
+}
+
+function allesNeuZeichnen() {
+  tabBeschriftung();
+  if (!$('bereichSuche').classList.contains('versteckt')) sucheAnzeigen();
+  if (!$('bereichListen').classList.contains('versteckt')) merklisteAnzeigen();
+  if (!$('bereichProfil').classList.contains('versteckt')) profilAnzeigen();
+}
+
+// ================= Bausteine =================
+function meineSterne(film) {
+  const eintrag = gesehen.find((f) => f.id === film.id && f.typ === film.typ);
+  return eintrag ? eintrag.sterne : 0;
+}
+
+function istGemerkt(film) {
+  return merkliste.some((f) => f.id === film.id && f.typ === film.typ);
+}
+
+// ★★★½ als Text
+function sterneAnzeige(n, mitLeeren) {
+  n = Number(n) || 0;
+  const t = '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
+  return mitLeeren ? t + '☆'.repeat(5 - Math.ceil(n)) : t;
+}
+
+// Sterne-Wähler mit halben Sternen: linke Hälfte = ½, rechte Hälfte = ganz. Auch Wischen über die Sterne geht.
+// beiWahl(wert, fertig) – fertig = Finger losgelassen / getippt
+function sterneWaehler(aktuell, beiWahl, id) {
+  const box = element('div', 'sterne');
+  if (id) box.id = id;
+  const zeichnen = (wert) => {
+    box.querySelectorAll('.stern').forEach((st, i) => {
+      st.className = 'stern' + (wert >= i + 1 ? ' voll' : wert >= i + 0.5 ? ' halb' : '');
+    });
+  };
+  for (let i = 1; i <= 5; i++) box.append(element('button', 'stern', '★'));
+  const wertBei = (x) => {
+    const sterne = [...box.querySelectorAll('.stern')];
+    for (let i = 0; i < sterne.length; i++) {
+      const r = sterne[i].getBoundingClientRect();
+      if (x < r.right) return x < r.left + r.width * 0.38 ? i + 0.5 : i + 1;   // linkes Drittel = ½
+    }
+    return 5;
+  };
+  let ziehen = false, wert = aktuell;
+  box.addEventListener('pointerdown', (e) => {
+    if (!e.target.classList.contains('stern')) return;
+    e.preventDefault(); ziehen = true;
+    wert = Math.max(0.5, wertBei(e.clientX)); zeichnen(wert); beiWahl(wert, false);
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!ziehen) return;
+    const neu = Math.max(0.5, wertBei(e.clientX));
+    if (neu !== wert) { wert = neu; zeichnen(wert); beiWahl(wert, false); if (navigator.vibrate) navigator.vibrate(5); }
+  });
+  const los = () => { if (!ziehen) return; ziehen = false; beiWahl(wert, true); };
+  box.addEventListener('pointerup', los);
+  box.addEventListener('pointercancel', los);
+  box.addEventListener('click', (e) => e.stopPropagation());
+  zeichnen(aktuell);
+  return box;
+}
+
+// ⭐ in Listen & Detailseite – tippen = bewerten
+function sterneElement(film) {
+  const box = sterneWaehler(meineSterne(film) || 0, async (wert, fertig) => {
+    if (!fertig) return;
+    box.style.opacity = 0.4;
+    try { await bewerten(film, wert); } catch (e) { /* Meldung kommt schon vom Toast */ }
+    box.replaceWith(sterneElement(film));
+  });
+  return box;
+}
+
+// 📌 Merken-Knopf
+function merkKnopf(film) {
+  const gemerkt = istGemerkt(film);
+  const knopf = element('button', gemerkt ? 'merken gemerkt' : 'merken', gemerkt ? '📌 Gemerkt ✓' : '📌 Merken');
+  knopf.addEventListener('click', async () => {
+    knopf.style.opacity = 0.4;
+    try { await merkenUmschalten(film); } catch (e) { /* Meldung kommt schon vom Toast */ }
+    knopf.replaceWith(merkKnopf(film));
+  });
+  return knopf;
+}
+
+function filmKarte(film, mitEntfernen) {
+  const karte = element('div', 'karte');
+  const poster = element(film.poster ? 'img' : 'div', 'poster');
+  if (film.poster) poster.src = 'https://image.tmdb.org/t/p/w342' + film.poster;
+
+  const infos = element('div', 'infos');
+  infos.append(
+    element('div', 'typ ' + film.typ, film.typ === 'serie' ? '📺 Serie' : '🎬 Film'),
+    element('div', 'titel', film.titel),
+    element('div', 'jahr', film.jahr)
+  );
+  if (film.tmdb) infos.append(element('div', 'tmdb', 'TMDB ' + film.tmdb.toFixed(1) + ' / 10'));
+  const meine = film.meineDienste || verfuegbar[schluessel(film)];
+  if (meine && meine.length) {
+    const zeile = dienstLogos(meine);
+    zeile.prepend(element('span', '', '▶ Im Abo:'));
+    infos.append(zeile);
+  }
+  infos.append(sterneElement(film));
+  const eintrag = gesehen.find((g) => g.id === film.id && g.typ === film.typ);
+  if (mitEntfernen && eintrag && (eintrag.notiz || eintrag.gesehenAm)) {
+    const datum = eintrag.gesehenAm ? '📅 ' + new Date(eintrag.gesehenAm).toLocaleDateString('de-CH') : '';
+    infos.append(element('div', 'tagebuchZeile', [datum, eintrag.notiz ? '✍️ „' + eintrag.notiz.slice(0, 120) + (eintrag.notiz.length > 120 ? '…“' : '“') : ''].filter(Boolean).join('  ')));
+  }
+  if (!mitEntfernen && meineSterne(film) === 0) infos.append(merkKnopf(film));
+  if (mitEntfernen) {
+    const knopf = element('button', 'entfernen', '✕ Entfernen');
+    knopf.addEventListener('click', () => entfernen(film));
+    infos.append(knopf);
+  }
+  karte.append(poster, infos);
+
+  // Tippen auf die Karte (aber nicht auf Knöpfe) öffnet die Detailseite
+  karte.addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    detailsOeffnen(film);
+  });
+  return karte;
+}
+
+// Erstellt ein HTML-Element. textContent = sicher (kein fremdes HTML).
+function element(tag, klasse, text) {
+  const el = document.createElement(tag);
+  el.className = klasse;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function meldung(id, text, istFehler) {
+  $(id).className = istFehler ? 'meldung fehler' : 'meldung';
+  $(id).textContent = text;
+}
