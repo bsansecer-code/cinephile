@@ -64,13 +64,64 @@
     .filterKnopf { padding: 8px 14px; font-size: 15px; background: #2A2A2A; color: #AAA; }
     .filterKnopf.aktiv { background: white; color: black; }
 
+    /* Kopfzeile mit Länderauswahl */
+    .kopf { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .kopf h1 { margin: 0; }
+    select { font-size: 16px; padding: 8px; border-radius: 10px; border: none;
+             background: #2A2A2A; color: white; font-family: inherit; }
+
+    /* ---------- Detailseite ---------- */
+    #detail {
+      position: fixed; inset: 0; background: #141414; overflow-y: auto; z-index: 10;
+      -webkit-overflow-scrolling: touch;
+    }
+    .zurueck {
+      position: fixed; top: calc(env(safe-area-inset-top) + 12px); left: 12px; z-index: 11;
+      background: rgba(0,0,0,0.7); color: white; padding: 8px 14px; font-size: 16px;
+    }
+    .hintergrund { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #222; }
+    .detailInhalt { padding: 16px; padding-bottom: calc(env(safe-area-inset-bottom) + 40px); }
+    .detailInhalt h2 { font-size: 28px; margin: 8px 0 4px; }
+    .unterzeile { color: #AAA; margin-bottom: 12px; }
+    .bewertungen { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badge { background: #2A2A2A; padding: 8px 12px; border-radius: 10px; font-size: 15px; }
+    .badge.imdb { background: #F5C518; color: black; font-weight: bold; }
+    .abschnitt { font-size: 20px; font-weight: bold; margin: 24px 0 10px; }
+    .beschreibung { line-height: 1.5; color: #DDD; }
+    .trailer { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
+    .anbieterZeile { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .anbieter { display: flex; align-items: center; gap: 8px; background: #1F1F1F;
+                padding: 6px 10px 6px 6px; border-radius: 10px; font-size: 14px; }
+    .anbieter img { width: 32px; height: 32px; border-radius: 8px; }
+    .klein { color: #888; font-size: 13px; }
+    .spotify { display: block; text-align: center; background: #1DB954; color: black; font-weight: bold;
+               padding: 14px; border-radius: 12px; text-decoration: none; font-size: 17px; }
+    .link { color: #64B5F6; }
+    .besetzung { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+    .person { width: 90px; flex-shrink: 0; font-size: 13px; }
+    .person img, .person .leer { width: 90px; height: 120px; object-fit: cover; border-radius: 10px; background: #333; display: block; }
+    .person .rolle { color: #888; }
+    .karte { cursor: pointer; }
+    .quelle { color: #666; font-size: 12px; text-align: center; margin-top: 30px; }
+
     .meldung { color: #AAA; text-align: center; margin: 20px 0; }
     .fehler { color: #FF6B6B; }
     .versteckt { display: none; }
   </style>
 </head>
 <body>
-  <h1>🎬 Cinephile</h1>
+  <div class="kopf">
+    <h1>🎬 Cinephile</h1>
+    <select id="land" aria-label="Land für Streaming-Angebote">
+      <option value="CH">🇨🇭 CH</option>
+      <option value="DE">🇩🇪 DE</option>
+      <option value="AT">🇦🇹 AT</option>
+      <option value="IT">🇮🇹 IT</option>
+      <option value="FR">🇫🇷 FR</option>
+      <option value="GB">🇬🇧 GB</option>
+      <option value="US">🇺🇸 US</option>
+    </select>
+  </div>
 
   <!-- Anmelden (nur beim ersten Mal) -->
   <div id="anmelden" class="versteckt">
@@ -101,18 +152,34 @@
       <div id="meldungGesehen" class="meldung"></div>
       <div id="listeGesehen"></div>
     </div>
+
+    <p class="quelle">Film- und Seriendaten: TMDB · Streaming-Daten: JustWatch · Bewertungen: IMDb via OMDb</p>
   </div>
 
-  <script>
-    // 🔗 Hier die Web-App-URL aus Etappe 1 einfügen
-    const SERVER_URL = 'https://script.google.com/macros/s/AKfycby37Ds5e0jDWQyJOOsDyn4B0Z0UYeCT3sIFR57MVNi3FyVWrPjAkEAZ0_RtDSRiPbuJ/exec';
+  <!-- Detailseite (liegt über allem, solange sie offen ist) -->
+  <div id="detail" class="versteckt">
+    <button class="zurueck" id="zurueckKnopf">‹ Zurück</button>
+    <div id="detailInhalt"></div>
+  </div>
 
+  <!-- Deine Einstellungen (Server-URL) stehen in einer eigenen Datei -->
+  <script src="config.js"></script>
+
+  <script>
     const $ = (id) => document.getElementById(id);   // Abkürzung
 
     // Gedächtnis der App
     let gesehen = [];         // deine gesehenen Filme (aus der Google-Tabelle)
     let suchErgebnisse = [];  // die letzten Suchergebnisse
     let filter = 'alle';      // was im Gesehen-Tab angezeigt wird: alle, film oder serie
+    let offenerFilm = null;   // welcher Film gerade in der Detailseite offen ist
+
+    // ---------- Land (wird auf diesem Gerät gespeichert) ----------
+    $('land').value = localStorage.getItem('land') || 'CH';
+    $('land').addEventListener('change', () => {
+      localStorage.setItem('land', $('land').value);
+      if (offenerFilm) detailsOeffnen(offenerFilm);   // Streaming fürs neue Land neu laden
+    });
 
     // ---------- Start ----------
     if (localStorage.getItem('passwort')) {
@@ -272,18 +339,7 @@
         infos.append(element('div', 'tmdb', 'TMDB ' + film.tmdb.toFixed(1) + ' / 10'));
       }
 
-      // ⭐⭐⭐⭐⭐ – tippen = bewerten
-      const sterne = element('div', 'sterne');
-      const aktuell = meineSterne(film);
-      for (let i = 1; i <= 5; i++) {
-        const stern = element('button', i <= aktuell ? 'stern voll' : 'stern', '★');
-        stern.addEventListener('click', () => {
-          stern.parentElement.style.opacity = 0.4;   // zeigt: wird gespeichert …
-          bewerten(film, i);
-        });
-        sterne.append(stern);
-      }
-      infos.append(sterne);
+      infos.append(sterneElement(film));
 
       if (mitEntfernen) {
         const knopf = element('button', 'entfernen', '✕ Entfernen');
@@ -292,7 +348,191 @@
       }
 
       karte.append(poster, infos);
+
+      // Tippen auf die Karte (aber nicht auf Sterne/Knöpfe) öffnet die Detailseite
+      karte.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        detailsOeffnen(film);
+      });
       return karte;
+    }
+
+    // ⭐⭐⭐⭐⭐ – tippen = bewerten. Zeichnet sich nach dem Speichern selbst neu.
+    function sterneElement(film) {
+      const sterne = element('div', 'sterne');
+      const aktuell = meineSterne(film);
+      for (let i = 1; i <= 5; i++) {
+        const stern = element('button', i <= aktuell ? 'stern voll' : 'stern', '★');
+        stern.addEventListener('click', async () => {
+          sterne.style.opacity = 0.4;               // zeigt: wird gespeichert …
+          await bewerten(film, i);
+          sterne.replaceWith(sterneElement(film));  // mit neuer Bewertung neu zeichnen
+        });
+        sterne.append(stern);
+      }
+      return sterne;
+    }
+
+    // ---------- Detailseite ----------
+    $('zurueckKnopf').addEventListener('click', detailsSchliessen);
+
+    function detailsSchliessen() {
+      offenerFilm = null;
+      $('detail').classList.add('versteckt');
+      $('detailInhalt').innerHTML = '';             // stoppt auch den Trailer
+      document.body.style.overflow = '';
+    }
+
+    async function detailsOeffnen(film) {
+      offenerFilm = film;
+      $('detail').classList.remove('versteckt');
+      $('detail').scrollTop = 0;
+      document.body.style.overflow = 'hidden';      // Liste dahinter nicht mitscrollen
+      $('detailInhalt').innerHTML = '';
+      $('detailInhalt').append(element('div', 'meldung', '⏳ Lade Details …'));
+      $('detailInhalt').style.paddingTop = '70px';
+      try {
+        const d = await server({ aktion: 'details', id: film.id, typ: film.typ, land: $('land').value });
+        if (offenerFilm !== film) return;           // inzwischen etwas anderes geöffnet
+        $('detailInhalt').style.paddingTop = '';
+        $('detailInhalt').innerHTML = '';
+        detailsAnzeigen(d);
+      } catch (fehler) {
+        $('detailInhalt').innerHTML = '';
+        $('detailInhalt').append(element('div', 'meldung fehler', '❌ ' + fehler.message));
+      }
+    }
+
+    function detailsAnzeigen(d) {
+      const ziel = $('detailInhalt');
+
+      // Grosses Hintergrundbild
+      if (d.hintergrund || d.poster) {
+        const bild = element('img', 'hintergrund');
+        bild.src = 'https://image.tmdb.org/t/p/w780' + (d.hintergrund || d.poster);
+        ziel.append(bild);
+      }
+
+      const inhalt = element('div', 'detailInhalt');
+      if (!d.hintergrund && !d.poster) inhalt.style.paddingTop = '70px';   // Platz für den Zurück-Knopf
+      ziel.append(inhalt);
+
+      // Titel & Infozeile
+      inhalt.append(element('div', 'typ ' + d.typ, d.typ === 'serie' ? '📺 Serie' : '🎬 Film'));
+      inhalt.append(element('h2', '', d.titel));
+      const teile = [d.jahr];
+      if (d.typ === 'serie' && d.staffeln) teile.push(d.staffeln + (d.staffeln === 1 ? ' Staffel' : ' Staffeln') + ' · ' + d.folgen + ' Folgen');
+      if (d.laufzeit) teile.push(d.typ === 'serie' ? 'ca. ' + d.laufzeit + ' Min./Folge' : stunden(d.laufzeit));
+      if (d.genres.length) teile.push(d.genres.join(', '));
+      inhalt.append(element('div', 'unterzeile', teile.join(' · ')));
+      if (d.originaltitel && d.originaltitel !== d.titel) {
+        inhalt.append(element('div', 'klein', 'Originaltitel: ' + d.originaltitel));
+      }
+
+      // Bewertungen
+      const bewertungen = element('div', 'bewertungen');
+      bewertungen.style.marginTop = '12px';
+      if (d.imdb) {
+        const imdb = element('a', 'badge imdb', 'IMDb ' + d.imdb.bewertung + ' / 10');
+        imdb.href = 'https://www.imdb.com/title/' + d.imdb.id + '/';
+        imdb.target = '_blank';
+        imdb.style.textDecoration = 'none';
+        bewertungen.append(imdb);
+      }
+      bewertungen.append(element('div', 'badge', 'TMDB ' + d.tmdb.toFixed(1) + ' / 10'));
+      inhalt.append(bewertungen);
+
+      // Deine Sterne (dieselben wie in der Liste)
+      inhalt.append(element('div', 'klein', 'Deine Bewertung:'),
+                    sterneElement({ id: d.id, typ: d.typ, titel: d.titel, jahr: d.jahr, poster: d.poster }));
+
+      // Beschreibung
+      inhalt.append(element('div', 'abschnitt', 'Worum geht es?'));
+      inhalt.append(element('div', 'beschreibung', d.beschreibung || 'Keine deutsche Beschreibung vorhanden.'));
+
+      // Trailer (youtube-nocookie = datenschutzfreundlichere YouTube-Variante)
+      if (d.trailer) {
+        inhalt.append(element('div', 'abschnitt', '🎞️ Trailer'));
+        const video = element('iframe', 'trailer');
+        video.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(d.trailer) + '?playsinline=1';
+        video.allow = 'encrypted-media; picture-in-picture; fullscreen';
+        video.allowFullscreen = true;
+        inhalt.append(video);
+      }
+
+      // Wo streamen?
+      const s = d.streaming;
+      inhalt.append(element('div', 'abschnitt', '📺 Wo streamen?'));
+      // Länderauswahl direkt hier – eine Kopie der Auswahl oben, beide bleiben synchron
+      const landWahl = $('land').cloneNode(true);
+      landWahl.removeAttribute('id');
+      landWahl.value = s.land;
+      landWahl.style.marginBottom = '12px';
+      landWahl.addEventListener('change', () => {
+        $('land').value = landWahl.value;
+        localStorage.setItem('land', landWahl.value);
+        detailsOeffnen(offenerFilm);
+      });
+      inhalt.append(landWahl);
+      const gruppen = [['Im Abo', s.abo], ['Leihen', s.leihen], ['Kaufen', s.kaufen]];
+      let gefunden = false;
+      gruppen.forEach(([name, liste]) => {
+        if (!liste.length) return;
+        gefunden = true;
+        inhalt.append(element('div', 'klein', name));
+        const zeile = element('div', 'anbieterZeile');
+        liste.forEach((a) => {
+          const kasten = element('div', 'anbieter');
+          if (a.logo) {
+            const logo = element('img', '');
+            logo.src = 'https://image.tmdb.org/t/p/w92' + a.logo;
+            logo.alt = '';
+            kasten.append(logo);
+          }
+          kasten.append(element('span', '', a.name));
+          zeile.append(kasten);
+        });
+        inhalt.append(zeile);
+      });
+      if (!gefunden) {
+        inhalt.append(element('div', 'klein', 'Aktuell bei keinem Streaming-Dienst in diesem Land.'));
+      }
+      if (s.link) {
+        const mehr = element('a', 'link klein', 'Alle Angebote ansehen ↗');
+        mehr.href = s.link;
+        mehr.target = '_blank';
+        inhalt.append(mehr);
+      }
+
+      // Soundtrack auf Spotify
+      inhalt.append(element('div', 'abschnitt', '🎵 Soundtrack'));
+      const spotify = element('a', 'spotify', '▶ Soundtrack auf Spotify');
+      spotify.href = 'https://open.spotify.com/search/' + encodeURIComponent((d.originaltitel || d.titel) + ' soundtrack');
+      spotify.target = '_blank';
+      inhalt.append(spotify);
+
+      // Schauspieler
+      if (d.schauspieler.length) {
+        inhalt.append(element('div', 'abschnitt', '🎭 Besetzung'));
+        const reihe = element('div', 'besetzung');
+        d.schauspieler.forEach((p) => {
+          const person = element('div', 'person');
+          const foto = element(p.bild ? 'img' : 'div', p.bild ? '' : 'leer');
+          if (p.bild) foto.src = 'https://image.tmdb.org/t/p/w185' + p.bild;
+          person.append(foto, element('div', '', p.name), element('div', 'rolle', p.rolle));
+          reihe.append(person);
+        });
+        inhalt.append(reihe);
+      }
+
+      inhalt.append(element('p', 'quelle', 'Daten: TMDB · Streaming: JustWatch · IMDb via OMDb'));
+    }
+
+    // 169 → "2 Std. 49 Min."
+    function stunden(minuten) {
+      const h = Math.floor(minuten / 60);
+      const m = minuten % 60;
+      return (h ? h + ' Std. ' : '') + m + ' Min.';
     }
 
     // Erstellt ein HTML-Element. textContent = sicher (kein fremdes HTML).
