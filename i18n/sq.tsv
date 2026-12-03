@@ -197,7 +197,7 @@
 196	Emri i përdoruesit: @{name}
 197	✏️ Ndrysho
 198	🔒 Profil privat
-199	Kur është aktiv: askush përveç teje nuk sheh vlerësimet dhe listat e tua.
+199	Aktiv: vetëm njerëzit që ndjek i shohin vlerësimet dhe listat e tua.
 200	🔒 Profili tani është privat
 201	🌍 Profili tani është publik
 202	🍿 Çfarë ke parë tashmë?
@@ -293,3 +293,5 @@
 292	Anulo
 293	Pa vlerësim
 294	Sepse i dhe {sterne} «{titel}»
+295	🔒 Këtë e shohin vetëm njerëzit që ndjek.
+296	Vlerësimet i shohin vetëm njerëzit që ndjek @{name}.

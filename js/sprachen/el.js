@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Όνομα χρήστη: @{name}",
 "✏️ Ändern": "✏️ Αλλαγή",
 "🔒 Privates Profil": "🔒 Ιδιωτικό προφίλ",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Όταν είναι ενεργό: κανείς εκτός από σένα δεν βλέπει τις βαθμολογίες και τις λίστες σου.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Ενεργό: μόνο όσοι ακολουθείς βλέπουν τις βαθμολογίες και τις λίστες σου.",
 "🔒 Profil ist jetzt privat": "🔒 Το προφίλ είναι πλέον ιδιωτικό",
 "🌍 Profil ist jetzt öffentlich": "🌍 Το προφίλ είναι πλέον δημόσιο",
 "🍿 Was hast du schon gesehen?": "🍿 Τι έχεις ήδη δει;",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Μισά αστέρια: πάτησε την αριστερή πλευρά ενός αστεριού",
 "Abbrechen": "Ακύρωση",
 "Ohne Bewertung": "Χωρίς βαθμολογία",
-"Weil du „{titel}“ {sterne} gegeben hast": "Επειδή έδωσες {sterne} στο «{titel}»"
+"Weil du „{titel}“ {sterne} gegeben hast": "Επειδή έδωσες {sterne} στο «{titel}»",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Μόνο όσοι ακολουθείς μπορούν να το δουν.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Μόνο όσοι ακολουθεί ο/η @{name} βλέπουν τις βαθμολογίες."
 });

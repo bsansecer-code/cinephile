@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Uživatelské jméno: @{name}",
 "✏️ Ändern": "✏️ Změnit",
 "🔒 Privates Profil": "🔒 Soukromý profil",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Když je zapnuto: nikdo kromě tebe nevidí tvá hodnocení a seznamy.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Zapnuto: tvá hodnocení a seznamy vidí jen lidé, které sleduješ.",
 "🔒 Profil ist jetzt privat": "🔒 Profil je teď soukromý",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profil je teď veřejný",
 "🍿 Was hast du schon gesehen?": "🍿 Co už jsi viděl(a)?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Poloviční hvězdy: klepni na levou část hvězdy",
 "Abbrechen": "Zrušit",
 "Ohne Bewertung": "Bez hodnocení",
-"Weil du „{titel}“ {sterne} gegeben hast": "Protože jsi dal(a) „{titel}“ {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Protože jsi dal(a) „{titel}“ {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Toto vidí jen lidé, které sleduješ.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Hodnocení vidí jen lidé, které @{name} sleduje."
 });

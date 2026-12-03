@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Felhasználónév: @{name}",
 "✏️ Ändern": "✏️ Módosítás",
 "🔒 Privates Profil": "🔒 Privát profil",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Ha be van kapcsolva: rajtad kívül senki sem látja az értékeléseidet és listáidat.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Bekapcsolva: csak az általad követett emberek látják az értékeléseidet és listáidat.",
 "🔒 Profil ist jetzt privat": "🔒 A profil most privát",
 "🌍 Profil ist jetzt öffentlich": "🌍 A profil most nyilvános",
 "🍿 Was hast du schon gesehen?": "🍿 Mit láttál már?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Fél csillag: koppints a csillag bal oldalára",
 "Abbrechen": "Mégse",
 "Ohne Bewertung": "Értékelés nélkül",
-"Weil du „{titel}“ {sterne} gegeben hast": "Mert {sterne} értékelést adtál ennek: „{titel}”"
+"Weil du „{titel}“ {sterne} gegeben hast": "Mert {sterne} értékelést adtál ennek: „{titel}”",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Ezt csak az általad követett emberek látják.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Az értékeléseket csak @{name} által követett emberek látják."
 });

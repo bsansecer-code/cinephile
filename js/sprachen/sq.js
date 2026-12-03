@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Emri i përdoruesit: @{name}",
 "✏️ Ändern": "✏️ Ndrysho",
 "🔒 Privates Profil": "🔒 Profil privat",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Kur është aktiv: askush përveç teje nuk sheh vlerësimet dhe listat e tua.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Aktiv: vetëm njerëzit që ndjek i shohin vlerësimet dhe listat e tua.",
 "🔒 Profil ist jetzt privat": "🔒 Profili tani është privat",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profili tani është publik",
 "🍿 Was hast du schon gesehen?": "🍿 Çfarë ke parë tashmë?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Gjysmë ylli: prek anën e majtë të yllit",
 "Abbrechen": "Anulo",
 "Ohne Bewertung": "Pa vlerësim",
-"Weil du „{titel}“ {sterne} gegeben hast": "Sepse i dhe {sterne} «{titel}»"
+"Weil du „{titel}“ {sterne} gegeben hast": "Sepse i dhe {sterne} «{titel}»",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Këtë e shohin vetëm njerëzit që ndjek.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vlerësimet i shohin vetëm njerëzit që ndjek @{name}."
 });

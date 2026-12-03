@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Naudotojo vardas: @{name}",
 "✏️ Ändern": "✏️ Keisti",
 "🔒 Privates Profil": "🔒 Privatus profilis",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Kai įjungta: niekas, išskyrus tave, nemato tavo įvertinimų ir sąrašų.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Įjungta: tavo įvertinimus ir sąrašus mato tik žmonės, kuriuos seki.",
 "🔒 Profil ist jetzt privat": "🔒 Profilis dabar privatus",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profilis dabar viešas",
 "🍿 Was hast du schon gesehen?": "🍿 Ką jau matei?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Pusė žvaigždutės: paliesk kairę žvaigždutės pusę",
 "Abbrechen": "Atšaukti",
 "Ohne Bewertung": "Be įvertinimo",
-"Weil du „{titel}“ {sterne} gegeben hast": "Nes davei „{titel}“ {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Nes davei „{titel}“ {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Tai mato tik žmonės, kuriuos seki.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Įvertinimus mato tik žmonės, kuriuos seka @{name}."
 });

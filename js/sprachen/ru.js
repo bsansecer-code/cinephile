@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Имя пользователя: @{name}",
 "✏️ Ändern": "✏️ Изменить",
 "🔒 Privates Profil": "🔒 Закрытый профиль",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Если включено: никто, кроме тебя, не видит твоих оценок и списков.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Включено: твои оценки и списки видят только люди, на которых ты подписан.",
 "🔒 Profil ist jetzt privat": "🔒 Профиль теперь закрыт",
 "🌍 Profil ist jetzt öffentlich": "🌍 Профиль теперь открыт",
 "🍿 Was hast du schon gesehen?": "🍿 Что ты уже видел?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Пол-звезды: нажми на левую часть звезды",
 "Abbrechen": "Отмена",
 "Ohne Bewertung": "Без оценки",
-"Weil du „{titel}“ {sterne} gegeben hast": "Потому что ты поставил {sterne} «{titel}»"
+"Weil du „{titel}“ {sterne} gegeben hast": "Потому что ты поставил {sterne} «{titel}»",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Это видят только люди, на которых ты подписан.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Оценки видят только люди, на которых подписан @{name}."
 });

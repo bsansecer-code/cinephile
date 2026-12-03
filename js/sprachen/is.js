@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Notandanafn: @{name}",
 "✏️ Ändern": "✏️ Breyta",
 "🔒 Privates Profil": "🔒 Lokaður prófíll",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Þegar kveikt: enginn nema þú sér einkunnir og lista.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Kveikt: aðeins fólk sem þú fylgir sér einkunnir þínar og lista.",
 "🔒 Profil ist jetzt privat": "🔒 Prófíllinn er nú lokaður",
 "🌍 Profil ist jetzt öffentlich": "🌍 Prófíllinn er nú opinn",
 "🍿 Was hast du schon gesehen?": "🍿 Hvað hefur þú þegar séð?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Hálfar stjörnur: ýttu á vinstri hluta stjörnu",
 "Abbrechen": "Hætta við",
 "Ohne Bewertung": "Án einkunnar",
-"Weil du „{titel}“ {sterne} gegeben hast": "Af því að þú gafst „{titel}“ {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Af því að þú gafst „{titel}“ {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Aðeins fólk sem þú fylgir sér þetta.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Aðeins fólk sem @{name} fylgir sér einkunnirnar."
 });

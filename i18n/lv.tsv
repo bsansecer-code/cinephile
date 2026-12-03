@@ -197,7 +197,7 @@
 196	Lietotājvārds: @{name}
 197	✏️ Mainīt
 198	🔒 Privāts profils
-199	Kad ieslēgts: neviens, izņemot tevi, neredz tavus vērtējumus un sarakstus.
+199	Ieslēgts: tavus vērtējumus un sarakstus redz tikai cilvēki, kam tu seko.
 200	🔒 Profils tagad ir privāts
 201	🌍 Profils tagad ir publisks
 202	🍿 Ko tu jau esi redzējis?
@@ -293,3 +293,5 @@
 292	Atcelt
 293	Bez vērtējuma
 294	Jo tu devi „{titel}” {sterne}
+295	🔒 To redz tikai cilvēki, kam tu seko.
+296	Vērtējumus redz tikai cilvēki, kam seko @{name}.

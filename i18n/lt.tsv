@@ -197,7 +197,7 @@
 196	Naudotojo vardas: @{name}
 197	✏️ Keisti
 198	🔒 Privatus profilis
-199	Kai įjungta: niekas, išskyrus tave, nemato tavo įvertinimų ir sąrašų.
+199	Įjungta: tavo įvertinimus ir sąrašus mato tik žmonės, kuriuos seki.
 200	🔒 Profilis dabar privatus
 201	🌍 Profilis dabar viešas
 202	🍿 Ką jau matei?
@@ -293,3 +293,5 @@
 292	Atšaukti
 293	Be įvertinimo
 294	Nes davei „{titel}“ {sterne}
+295	🔒 Tai mato tik žmonės, kuriuos seki.
+296	Įvertinimus mato tik žmonės, kuriuos seka @{name}.

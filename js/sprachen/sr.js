@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Корисничко име: @{name}",
 "✏️ Ändern": "✏️ Промени",
 "🔒 Privates Profil": "🔒 Приватан профил",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Кад је укључено: нико осим тебе не види твоје оцене и листе.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Укључено: само људи које пратиш виде твоје оцене и листе.",
 "🔒 Profil ist jetzt privat": "🔒 Профил је сада приватан",
 "🌍 Profil ist jetzt öffentlich": "🌍 Профил је сада јаван",
 "🍿 Was hast du schon gesehen?": "🍿 Шта си већ одгледао?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Пола звездице: додирни леву страну звездице",
 "Abbrechen": "Откажи",
 "Ohne Bewertung": "Без оцене",
-"Weil du „{titel}“ {sterne} gegeben hast": "Зато што си дао/ла {sterne} наслову „{titel}“"
+"Weil du „{titel}“ {sterne} gegeben hast": "Зато што си дао/ла {sterne} наслову „{titel}“",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Ово виде само људи које пратиш.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Оцене виде само људи које @{name} прати."
 });

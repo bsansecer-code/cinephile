@@ -197,7 +197,7 @@
 196	Nome utente: @{name}
 197	✏️ Modifica
 198	🔒 Profilo privato
-199	Se attivo: nessuno tranne te vede i tuoi voti e le tue liste.
+199	Se attivo: solo le persone che segui vedono i tuoi voti e le tue liste.
 200	🔒 Il profilo ora è privato
 201	🌍 Il profilo ora è pubblico
 202	🍿 Cosa hai già visto?
@@ -293,3 +293,5 @@
 292	Annulla
 293	Senza voto
 294	Perché hai dato {sterne} a «{titel}»
+295	🔒 Solo le persone che segui possono vederlo.
+296	Solo le persone seguite da @{name} vedono i voti.

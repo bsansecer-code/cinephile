@@ -197,7 +197,7 @@
 196	Nume de utilizator: @{name}
 197	✏️ Schimbă
 198	🔒 Profil privat
-199	Când e activ: nimeni în afară de tine nu îți vede notele și listele.
+199	Activat: doar persoanele pe care le urmărești îți văd notele și listele.
 200	🔒 Profilul e acum privat
 201	🌍 Profilul e acum public
 202	🍿 Ce ai văzut deja?
@@ -293,3 +293,5 @@
 292	Anulează
 293	Fără notă
 294	Pentru că i-ai dat „{titel}” {sterne}
+295	🔒 Doar persoanele pe care le urmărești pot vedea asta.
+296	Doar persoanele urmărite de @{name} văd notele.

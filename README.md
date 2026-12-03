@@ -20,6 +20,11 @@ Filme & Serien entdecken, bewerten und mit Freunden teilen.
 | `js/extras.js` | Ebenen, Trailer, Erweiterungen der Detailseite, Datenschutz |
 | `js/personen.js` | Besetzung, Personen-Seiten, ähnliche Titel |
 | `js/start.js` | Start-Assistent, Lade-Platzhalter |
+| `js/bibliothek/` | Eigene Kopie von supabase-js 2.45.4 (MIT), damit die App keinem fremden Server (CDN) vertrauen muss |
 | `sw.js` | Offline & schneller Start |
 | `supabase/` | Datenbank-Schema und Server-Funktion |
 | `tests/` | Automatische Tests (`npm test`) |
+
+## 🔒 Privatsphäre
+
+Neue Profile sind **privat**: Nur Leute, denen du selbst folgst, sehen deine Bewertungen, Reviews und Listen. Wer sein Profil öffentlich schaltet (⚙️ → Privates Profil aus), ist für alle angemeldeten Nutzer sichtbar. Die Regeln dafür stehen in der Datenbank (Row Level Security, `supabase/schema.sql`), nicht nur in der App.

@@ -197,7 +197,7 @@
 196	Uživatelské jméno: @{name}
 197	✏️ Změnit
 198	🔒 Soukromý profil
-199	Když je zapnuto: nikdo kromě tebe nevidí tvá hodnocení a seznamy.
+199	Zapnuto: tvá hodnocení a seznamy vidí jen lidé, které sleduješ.
 200	🔒 Profil je teď soukromý
 201	🌍 Profil je teď veřejný
 202	🍿 Co už jsi viděl(a)?
@@ -293,3 +293,5 @@
 292	Zrušit
 293	Bez hodnocení
 294	Protože jsi dal(a) „{titel}“ {sterne}
+295	🔒 Toto vidí jen lidé, které sleduješ.
+296	Hodnocení vidí jen lidé, které @{name} sleduje.

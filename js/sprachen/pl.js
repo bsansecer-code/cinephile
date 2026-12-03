@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Nazwa użytkownika: @{name}",
 "✏️ Ändern": "✏️ Zmień",
 "🔒 Privates Profil": "🔒 Profil prywatny",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Gdy włączone: nikt poza tobą nie widzi twoich ocen i list.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Włączone: tylko osoby, które obserwujesz, widzą twoje oceny i listy.",
 "🔒 Profil ist jetzt privat": "🔒 Profil jest teraz prywatny",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profil jest teraz publiczny",
 "🍿 Was hast du schon gesehen?": "🍿 Co już obejrzałeś?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Pół gwiazdki: dotknij lewej strony gwiazdki",
 "Abbrechen": "Anuluj",
 "Ohne Bewertung": "Bez oceny",
-"Weil du „{titel}“ {sterne} gegeben hast": "Bo dałeś {sterne} dla „{titel}”"
+"Weil du „{titel}“ {sterne} gegeben hast": "Bo dałeś {sterne} dla „{titel}”",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Widzą to tylko osoby, które obserwujesz.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Oceny widzą tylko osoby obserwowane przez @{name}."
 });

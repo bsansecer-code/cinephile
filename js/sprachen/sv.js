@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Användarnamn: @{name}",
 "✏️ Ändern": "✏️ Ändra",
 "🔒 Privates Profil": "🔒 Privat profil",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "När på: ingen utom du ser dina betyg och listor.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "På: bara personer du följer ser dina betyg och listor.",
 "🔒 Profil ist jetzt privat": "🔒 Profilen är nu privat",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profilen är nu offentlig",
 "🍿 Was hast du schon gesehen?": "🍿 Vad har du redan sett?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Halva stjärnor: tryck på vänstra delen av en stjärna",
 "Abbrechen": "Avbryt",
 "Ohne Bewertung": "Utan betyg",
-"Weil du „{titel}“ {sterne} gegeben hast": "Eftersom du gav ”{titel}” {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Eftersom du gav ”{titel}” {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Bara personer du följer kan se detta.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Bara personer som @{name} följer ser betygen."
 });

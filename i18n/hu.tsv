@@ -197,7 +197,7 @@
 196	Felhasználónév: @{name}
 197	✏️ Módosítás
 198	🔒 Privát profil
-199	Ha be van kapcsolva: rajtad kívül senki sem látja az értékeléseidet és listáidat.
+199	Bekapcsolva: csak az általad követett emberek látják az értékeléseidet és listáidat.
 200	🔒 A profil most privát
 201	🌍 A profil most nyilvános
 202	🍿 Mit láttál már?
@@ -293,3 +293,5 @@
 292	Mégse
 293	Értékelés nélkül
 294	Mert {sterne} értékelést adtál ennek: „{titel}”
+295	🔒 Ezt csak az általad követett emberek látják.
+296	Az értékeléseket csak @{name} által követett emberek látják.

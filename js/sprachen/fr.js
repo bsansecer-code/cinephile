@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Nom d'utilisateur : @{name}",
 "✏️ Ändern": "✏️ Modifier",
 "🔒 Privates Profil": "🔒 Profil privé",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Activé : personne d'autre que toi ne voit tes notes et tes listes.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Activé : seules les personnes que tu suis voient tes notes et tes listes.",
 "🔒 Profil ist jetzt privat": "🔒 Ton profil est maintenant privé",
 "🌍 Profil ist jetzt öffentlich": "🌍 Ton profil est maintenant public",
 "🍿 Was hast du schon gesehen?": "🍿 Qu'as-tu déjà vu ?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Demi-étoiles : touche la gauche d'une étoile",
 "Abbrechen": "Annuler",
 "Ohne Bewertung": "Sans note",
-"Weil du „{titel}“ {sterne} gegeben hast": "Parce que tu as donné {sterne} à « {titel} »"
+"Weil du „{titel}“ {sterne} gegeben hast": "Parce que tu as donné {sterne} à « {titel} »",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Seules les personnes que tu suis voient ceci.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Seules les personnes que @{name} suit voient les notes."
 });

@@ -197,7 +197,7 @@
 196	Brukernavn: @{name}
 197	✏️ Endre
 198	🔒 Privat profil
-199	Når på: ingen andre enn du ser vurderingene og listene dine.
+199	På: bare personer du følger, ser vurderingene og listene dine.
 200	🔒 Profilen er nå privat
 201	🌍 Profilen er nå offentlig
 202	🍿 Hva har du allerede sett?
@@ -293,3 +293,5 @@
 292	Avbryt
 293	Uten vurdering
 294	Fordi du ga «{titel}» {sterne}
+295	🔒 Bare personer du følger, kan se dette.
+296	Bare personer som @{name} følger, ser vurderingene.

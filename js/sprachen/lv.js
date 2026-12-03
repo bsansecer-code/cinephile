@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Lietotājvārds: @{name}",
 "✏️ Ändern": "✏️ Mainīt",
 "🔒 Privates Profil": "🔒 Privāts profils",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Kad ieslēgts: neviens, izņemot tevi, neredz tavus vērtējumus un sarakstus.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Ieslēgts: tavus vērtējumus un sarakstus redz tikai cilvēki, kam tu seko.",
 "🔒 Profil ist jetzt privat": "🔒 Profils tagad ir privāts",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profils tagad ir publisks",
 "🍿 Was hast du schon gesehen?": "🍿 Ko tu jau esi redzējis?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Pusīte zvaigznes: pieskaries zvaigznes kreisajai pusei",
 "Abbrechen": "Atcelt",
 "Ohne Bewertung": "Bez vērtējuma",
-"Weil du „{titel}“ {sterne} gegeben hast": "Jo tu devi „{titel}” {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Jo tu devi „{titel}” {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 To redz tikai cilvēki, kam tu seko.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vērtējumus redz tikai cilvēki, kam seko @{name}."
 });

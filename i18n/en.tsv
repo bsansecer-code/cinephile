@@ -197,7 +197,7 @@
 196	Username: @{name}
 197	✏️ Change
 198	🔒 Private profile
-199	When on: nobody but you can see your ratings and lists.
+199	When on: only people you follow can see your ratings and lists.
 200	🔒 Profile is now private
 201	🌍 Profile is now public
 202	🍿 What have you already watched?
@@ -293,3 +293,5 @@
 292	Cancel
 293	Without rating
 294	Because you gave “{titel}” {sterne}
+295	🔒 Only people you follow can see this.
+296	Only people @{name} follows can see the ratings.

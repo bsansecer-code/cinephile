@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Nume de utilizator: @{name}",
 "✏️ Ändern": "✏️ Schimbă",
 "🔒 Privates Profil": "🔒 Profil privat",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Când e activ: nimeni în afară de tine nu îți vede notele și listele.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Activat: doar persoanele pe care le urmărești îți văd notele și listele.",
 "🔒 Profil ist jetzt privat": "🔒 Profilul e acum privat",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profilul e acum public",
 "🍿 Was hast du schon gesehen?": "🍿 Ce ai văzut deja?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Jumătăți de stea: atinge partea stângă a unei stele",
 "Abbrechen": "Anulează",
 "Ohne Bewertung": "Fără notă",
-"Weil du „{titel}“ {sterne} gegeben hast": "Pentru că i-ai dat „{titel}” {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Pentru că i-ai dat „{titel}” {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Doar persoanele pe care le urmărești pot vedea asta.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Doar persoanele urmărite de @{name} văd notele."
 });

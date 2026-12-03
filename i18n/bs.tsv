@@ -197,7 +197,7 @@
 196	Korisničko ime: @{name}
 197	✏️ Promijeni
 198	🔒 Privatni profil
-199	Kad je uključeno: niko osim tebe ne vidi tvoje ocjene i popise.
+199	Uključeno: samo ljudi koje pratiš vide tvoje ocjene i liste.
 200	🔒 Profil je sada privatan
 201	🌍 Profil je sada javan
 202	🍿 Što si već pogledao?
@@ -293,3 +293,5 @@
 292	Otkaži
 293	Bez ocjene
 294	Jer si dao/la {sterne} naslovu „{titel}“
+295	🔒 Ovo vide samo ljudi koje pratiš.
+296	Ocjene vide samo ljudi koje @{name} prati.

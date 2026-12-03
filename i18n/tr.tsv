@@ -197,7 +197,7 @@
 196	Kullanıcı adı: @{name}
 197	✏️ Değiştir
 198	🔒 Gizli profil
-199	Açıkken: puanlarını ve listelerini senden başka kimse göremez.
+199	Açıkken: puanlarını ve listelerini yalnızca takip ettiğin kişiler görür.
 200	🔒 Profil artık gizli
 201	🌍 Profil artık herkese açık
 202	🍿 Neleri izledin?
@@ -293,3 +293,5 @@
 292	İptal
 293	Puansız
 294	Çünkü “{titel}” yapımına {sterne} verdin
+295	🔒 Bunu yalnızca takip ettiğin kişiler görür.
+296	Puanları yalnızca @{name} kullanıcısının takip ettiği kişiler görür.

@@ -197,7 +197,7 @@
 196	Uporabniško ime: @{name}
 197	✏️ Spremeni
 198	🔒 Zasebni profil
-199	Ko je vklopljeno: nihče razen tebe ne vidi tvojih ocen in seznamov.
+199	Vklopljeno: tvoje ocene in sezname vidijo le ljudje, ki jim slediš.
 200	🔒 Profil je zdaj zaseben
 201	🌍 Profil je zdaj javen
 202	🍿 Kaj si že videl?
@@ -293,3 +293,5 @@
 292	Prekliči
 293	Brez ocene
 294	Ker si dal/a »{titel}« {sterne}
+295	🔒 To vidijo le ljudje, ki jim slediš.
+296	Ocene vidijo le ljudje, ki jim @{name} sledi.

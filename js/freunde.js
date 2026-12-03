@@ -100,12 +100,13 @@ async function personOeffnen(userId) {
   const inhalt = ebeneOeffnen();
   inhalt.append(element('div', 'meldung', t('⏳ Lade Profil …')));
   try {
-    const [[p], ihre, folgerAnzahl, ichFolge, ihreListen] = await Promise.all([
+    const [[p], ihre, folgerAnzahl, ichFolge, ihreListen, folgtMir] = await Promise.all([
       pruefen(sb.from('nutzer').select('*').eq('user_id', userId)),
       pruefen(sb.from('gesehen').select('*').eq('user_id', userId).order('datum', { ascending: false })),
       sb.from('folgt').select('*', { count: 'exact', head: true }).eq('gefolgt', userId).then((r) => r.count || 0),
       pruefen(sb.from('folgt').select('gefolgt').eq('follower', ichId).eq('gefolgt', userId)),
       pruefen(sb.from('listen').select('*, listen_eintraege(poster, hinzugefuegt)').eq('user_id', userId).order('erstellt', { ascending: false })),
+      pruefen(sb.from('folgt').select('follower').eq('follower', userId).eq('gefolgt', ichId)),
     ]);
     if (!p) throw new Error(t('Profil nicht gefunden'));
     inhalt.innerHTML = '';
@@ -133,7 +134,11 @@ async function personOeffnen(userId) {
     });
     if (userId !== ichId) inhalt.append(folgenKnopf);
 
-    if (p.privat) { inhalt.append(element('div', 'meldung', t('🔒 Dieses Profil ist privat.'))); return; }
+    if (p.privat && userId !== ichId && !folgtMir.length) {
+      const box = element('div', 'meldung', t('🔒 Dieses Profil ist privat.'));
+      box.append(element('div', 'klein', t('Nur Leute, denen @{name} folgt, sehen die Bewertungen.', { name: p.name })));
+      inhalt.append(box); return;
+    }
 
     const m = geschmacksMatch(ihre);
     const matchBox = element('div', 'grossKarte');

@@ -127,7 +127,8 @@ function tagebuchBox(eintrag) {
     sichern.style.opacity = 1;
   });
   box.append(zeile, text, spoilerZeile, sichern);
-  if (!ich || ich.privat) box.append(element('div', 'klein', t('🔒 Nur du siehst das.')));
+  if (!ich) box.append(element('div', 'klein', t('🔒 Nur du siehst das.')));
+  else if (ich.privat) box.append(element('div', 'klein', t('🔒 Nur Leute, denen du folgst, sehen das.')));
   else box.append(element('div', 'klein', t('🌍 Deine Follower sehen Bewertung und Review.')));
   return box;
 }
@@ -160,7 +161,7 @@ $('exportKnopf').addEventListener('click', async () => {
   try {
     const [g, m, p, n, l, f, fo] = await Promise.all([
       pruefen(sb.from('gesehen').select('*').eq('user_id', ichId)),
-      pruefen(sb.from('merkliste').select('*')),
+      pruefen(sb.from('merkliste').select('*').eq('user_id', ichId)),
       pruefen(sb.from('profil').select('*')),
       pruefen(sb.from('nutzer').select('*').eq('user_id', ichId)),
       pruefen(sb.from('listen').select('*, listen_eintraege(*)').eq('user_id', ichId)),

@@ -197,7 +197,7 @@
 196	Nazwa użytkownika: @{name}
 197	✏️ Zmień
 198	🔒 Profil prywatny
-199	Gdy włączone: nikt poza tobą nie widzi twoich ocen i list.
+199	Włączone: tylko osoby, które obserwujesz, widzą twoje oceny i listy.
 200	🔒 Profil jest teraz prywatny
 201	🌍 Profil jest teraz publiczny
 202	🍿 Co już obejrzałeś?
@@ -293,3 +293,5 @@
 292	Anuluj
 293	Bez oceny
 294	Bo dałeś {sterne} dla „{titel}”
+295	🔒 Widzą to tylko osoby, które obserwujesz.
+296	Oceny widzą tylko osoby obserwowane przez @{name}.

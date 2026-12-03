@@ -197,7 +197,7 @@
 196	Användarnamn: @{name}
 197	✏️ Ändra
 198	🔒 Privat profil
-199	När på: ingen utom du ser dina betyg och listor.
+199	På: bara personer du följer ser dina betyg och listor.
 200	🔒 Profilen är nu privat
 201	🌍 Profilen är nu offentlig
 202	🍿 Vad har du redan sett?
@@ -293,3 +293,5 @@
 292	Avbryt
 293	Utan betyg
 294	Eftersom du gav ”{titel}” {sterne}
+295	🔒 Bara personer du följer kan se detta.
+296	Bara personer som @{name} följer ser betygen.

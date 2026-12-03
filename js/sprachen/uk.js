@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Ім’я користувача: @{name}",
 "✏️ Ändern": "✏️ Змінити",
 "🔒 Privates Profil": "🔒 Приватний профіль",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Якщо ввімкнено: ніхто, крім тебе, не бачить твоїх оцінок і списків.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Увімкнено: твої оцінки та списки бачать лише люди, на яких ти підписаний.",
 "🔒 Profil ist jetzt privat": "🔒 Профіль тепер приватний",
 "🌍 Profil ist jetzt öffentlich": "🌍 Профіль тепер публічний",
 "🍿 Was hast du schon gesehen?": "🍿 Що ти вже бачив?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Пів зірки: торкнись лівої частини зірки",
 "Abbrechen": "Скасувати",
 "Ohne Bewertung": "Без оцінки",
-"Weil du „{titel}“ {sterne} gegeben hast": "Бо ти поставив {sterne} «{titel}»"
+"Weil du „{titel}“ {sterne} gegeben hast": "Бо ти поставив {sterne} «{titel}»",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Це бачать лише люди, на яких ти підписаний.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Оцінки бачать лише люди, на яких підписаний @{name}."
 });

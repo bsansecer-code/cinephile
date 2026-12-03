@@ -286,3 +286,20 @@ create policy "nur eigene" on public.ausgeblendet for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 revoke all on public.ausgeblendet from anon;
 grant select, insert, update, delete on public.ausgeblendet to authenticated;
+
+
+-- 🔒 Schritt 1 «Stabil & sicher»: privat als Standard, privat = nur Leute, denen ich folge, sehen mich
+alter table public.nutzer alter column privat set default true;
+create or replace function privat.ist_oeffentlich(u uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select u = auth.uid()
+     or exists (select 1 from public.nutzer n where n.user_id = u and not n.privat)
+     or exists (select 1 from public.folgt f where f.follower = u and f.gefolgt = auth.uid()) $$;
+revoke execute on function privat.ist_oeffentlich(uuid) from public, anon;
+grant execute on function privat.ist_oeffentlich(uuid) to authenticated;
+-- Indizes für Fremdschlüssel (schneller bei vielen Nutzern)
+create index if not exists folgt_gefolgt_idx on public.folgt (gefolgt);
+create index if not exists listen_user_idx on public.listen (user_id);
+create index if not exists runden_erstellt_von_idx on public.runden (erstellt_von);
+create index if not exists runden_mitglieder_user_idx on public.runden_mitglieder (user_id);
+create index if not exists runden_stimmen_user_idx on public.runden_stimmen (user_id);

@@ -197,7 +197,7 @@
 196	Käyttäjänimi: @{name}
 197	✏️ Muuta
 198	🔒 Yksityinen profiili
-199	Kun päällä: kukaan muu kuin sinä ei näe arvioitasi ja listojasi.
+199	Päällä: vain seuraamasi ihmiset näkevät arviosi ja listasi.
 200	🔒 Profiili on nyt yksityinen
 201	🌍 Profiili on nyt julkinen
 202	🍿 Mitä olet jo nähnyt?
@@ -293,3 +293,5 @@
 292	Peruuta
 293	Ilman arviota
 294	Koska annoit ”{titel}”-nimikkeelle {sterne}
+295	🔒 Vain seuraamasi ihmiset näkevät tämän.
+296	Vain ihmiset, joita @{name} seuraa, näkevät arviot.

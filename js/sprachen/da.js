@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Brugernavn: @{name}",
 "✏️ Ändern": "✏️ Skift",
 "🔒 Privates Profil": "🔒 Privat profil",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Når slået til: ingen andre end dig ser dine bedømmelser og lister.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Til: kun personer, du følger, kan se dine bedømmelser og lister.",
 "🔒 Profil ist jetzt privat": "🔒 Profilen er nu privat",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profilen er nu offentlig",
 "🍿 Was hast du schon gesehen?": "🍿 Hvad har du allerede set?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Halve stjerner: tryk på venstre side af en stjerne",
 "Abbrechen": "Annuller",
 "Ohne Bewertung": "Uden bedømmelse",
-"Weil du „{titel}“ {sterne} gegeben hast": "Fordi du gav “{titel}” {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Fordi du gav “{titel}” {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Kun personer, du følger, kan se dette.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Kun personer, som @{name} følger, kan se bedømmelserne."
 });

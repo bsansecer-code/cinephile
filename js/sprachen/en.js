@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Username: @{name}",
 "✏️ Ändern": "✏️ Change",
 "🔒 Privates Profil": "🔒 Private profile",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "When on: nobody but you can see your ratings and lists.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "When on: only people you follow can see your ratings and lists.",
 "🔒 Profil ist jetzt privat": "🔒 Profile is now private",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profile is now public",
 "🍿 Was hast du schon gesehen?": "🍿 What have you already watched?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Half stars: tap the left side of a star",
 "Abbrechen": "Cancel",
 "Ohne Bewertung": "Without rating",
-"Weil du „{titel}“ {sterne} gegeben hast": "Because you gave “{titel}” {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Because you gave “{titel}” {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Only people you follow can see this.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Only people @{name} follows can see the ratings."
 });

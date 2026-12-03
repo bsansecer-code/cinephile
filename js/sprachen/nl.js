@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Gebruikersnaam: @{name}",
 "✏️ Ändern": "✏️ Wijzigen",
 "🔒 Privates Profil": "🔒 Privéprofiel",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Indien aan: niemand behalve jij ziet je beoordelingen en lijsten.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Aan: alleen mensen die jij volgt zien je beoordelingen en lijsten.",
 "🔒 Profil ist jetzt privat": "🔒 Profiel is nu privé",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profiel is nu openbaar",
 "🍿 Was hast du schon gesehen?": "🍿 Wat heb je al gezien?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Halve sterren: tik op de linkerkant van een ster",
 "Abbrechen": "Annuleren",
 "Ohne Bewertung": "Zonder beoordeling",
-"Weil du „{titel}“ {sterne} gegeben hast": "Omdat je ‘{titel}’ {sterne} gaf"
+"Weil du „{titel}“ {sterne} gegeben hast": "Omdat je ‘{titel}’ {sterne} gaf",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Alleen mensen die jij volgt zien dit.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Alleen mensen die @{name} volgt zien de beoordelingen."
 });

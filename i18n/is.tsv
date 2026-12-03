@@ -197,7 +197,7 @@
 196	Notandanafn: @{name}
 197	✏️ Breyta
 198	🔒 Lokaður prófíll
-199	Þegar kveikt: enginn nema þú sér einkunnir og lista.
+199	Kveikt: aðeins fólk sem þú fylgir sér einkunnir þínar og lista.
 200	🔒 Prófíllinn er nú lokaður
 201	🌍 Prófíllinn er nú opinn
 202	🍿 Hvað hefur þú þegar séð?
@@ -293,3 +293,5 @@
 292	Hætta við
 293	Án einkunnar
 294	Af því að þú gafst „{titel}“ {sterne}
+295	🔒 Aðeins fólk sem þú fylgir sér þetta.
+296	Aðeins fólk sem @{name} fylgir sér einkunnirnar.

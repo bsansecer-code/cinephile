@@ -197,7 +197,7 @@
 196	Brugernavn: @{name}
 197	✏️ Skift
 198	🔒 Privat profil
-199	Når slået til: ingen andre end dig ser dine bedømmelser og lister.
+199	Til: kun personer, du følger, kan se dine bedømmelser og lister.
 200	🔒 Profilen er nu privat
 201	🌍 Profilen er nu offentlig
 202	🍿 Hvad har du allerede set?
@@ -293,3 +293,5 @@
 292	Annuller
 293	Uden bedømmelse
 294	Fordi du gav “{titel}” {sterne}
+295	🔒 Kun personer, du følger, kan se dette.
+296	Kun personer, som @{name} følger, kan se bedømmelserne.

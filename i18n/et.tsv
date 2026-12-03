@@ -197,7 +197,7 @@
 196	Kasutajanimi: @{name}
 197	✏️ Muuda
 198	🔒 Privaatne profiil
-199	Kui sees: keegi peale sinu ei näe sinu hindeid ega nimekirju.
+199	Sees: sinu hinnanguid ja nimekirju näevad ainult inimesed, keda jälgid.
 200	🔒 Profiil on nüüd privaatne
 201	🌍 Profiil on nüüd avalik
 202	🍿 Mida oled juba näinud?
@@ -293,3 +293,5 @@
 292	Tühista
 293	Ilma hindeta
 294	Sest andsid „{titel}“ hindeks {sterne}
+295	🔒 Seda näevad ainult inimesed, keda jälgid.
+296	Hinnanguid näevad ainult inimesed, keda @{name} jälgib.

@@ -197,7 +197,7 @@
 196	Gebruikersnaam: @{name}
 197	✏️ Wijzigen
 198	🔒 Privéprofiel
-199	Indien aan: niemand behalve jij ziet je beoordelingen en lijsten.
+199	Aan: alleen mensen die jij volgt zien je beoordelingen en lijsten.
 200	🔒 Profiel is nu privé
 201	🌍 Profiel is nu openbaar
 202	🍿 Wat heb je al gezien?
@@ -293,3 +293,5 @@
 292	Annuleren
 293	Zonder beoordeling
 294	Omdat je ‘{titel}’ {sterne} gaf
+295	🔒 Alleen mensen die jij volgt zien dit.
+296	Alleen mensen die @{name} volgt zien de beoordelingen.

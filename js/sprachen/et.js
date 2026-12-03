@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Kasutajanimi: @{name}",
 "✏️ Ändern": "✏️ Muuda",
 "🔒 Privates Profil": "🔒 Privaatne profiil",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Kui sees: keegi peale sinu ei näe sinu hindeid ega nimekirju.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Sees: sinu hinnanguid ja nimekirju näevad ainult inimesed, keda jälgid.",
 "🔒 Profil ist jetzt privat": "🔒 Profiil on nüüd privaatne",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profiil on nüüd avalik",
 "🍿 Was hast du schon gesehen?": "🍿 Mida oled juba näinud?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Pooled tärnid: puuduta tärni vasakut poolt",
 "Abbrechen": "Tühista",
 "Ohne Bewertung": "Ilma hindeta",
-"Weil du „{titel}“ {sterne} gegeben hast": "Sest andsid „{titel}“ hindeks {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Sest andsid „{titel}“ hindeks {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Seda näevad ainult inimesed, keda jälgid.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Hinnanguid näevad ainult inimesed, keda @{name} jälgib."
 });

@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Käyttäjänimi: @{name}",
 "✏️ Ändern": "✏️ Muuta",
 "🔒 Privates Profil": "🔒 Yksityinen profiili",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Kun päällä: kukaan muu kuin sinä ei näe arvioitasi ja listojasi.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Päällä: vain seuraamasi ihmiset näkevät arviosi ja listasi.",
 "🔒 Profil ist jetzt privat": "🔒 Profiili on nyt yksityinen",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profiili on nyt julkinen",
 "🍿 Was hast du schon gesehen?": "🍿 Mitä olet jo nähnyt?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Puolikkaat tähdet: napauta tähden vasenta puolta",
 "Abbrechen": "Peruuta",
 "Ohne Bewertung": "Ilman arviota",
-"Weil du „{titel}“ {sterne} gegeben hast": "Koska annoit ”{titel}”-nimikkeelle {sterne}"
+"Weil du „{titel}“ {sterne} gegeben hast": "Koska annoit ”{titel}”-nimikkeelle {sterne}",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Vain seuraamasi ihmiset näkevät tämän.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vain ihmiset, joita @{name} seuraa, näkevät arviot."
 });

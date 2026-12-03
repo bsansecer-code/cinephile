@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Nome utente: @{name}",
 "✏️ Ändern": "✏️ Modifica",
 "🔒 Privates Profil": "🔒 Profilo privato",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Se attivo: nessuno tranne te vede i tuoi voti e le tue liste.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Se attivo: solo le persone che segui vedono i tuoi voti e le tue liste.",
 "🔒 Profil ist jetzt privat": "🔒 Il profilo ora è privato",
 "🌍 Profil ist jetzt öffentlich": "🌍 Il profilo ora è pubblico",
 "🍿 Was hast du schon gesehen?": "🍿 Cosa hai già visto?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Mezze stelle: tocca la parte sinistra della stella",
 "Abbrechen": "Annulla",
 "Ohne Bewertung": "Senza voto",
-"Weil du „{titel}“ {sterne} gegeben hast": "Perché hai dato {sterne} a «{titel}»"
+"Weil du „{titel}“ {sterne} gegeben hast": "Perché hai dato {sterne} a «{titel}»",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Solo le persone che segui possono vederlo.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Solo le persone seguite da @{name} vedono i voti."
 });

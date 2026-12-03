@@ -50,16 +50,25 @@ const TITEL = [[27205, 'Inception', 5], [155, 'The Dark Knight', 4], [603, 'Matr
     pruefe((await B.$$eval('#bereichFreunde .person2 b', (e) => e.map((x) => x.textContent))).includes('@claudetesta'), 'B findet A');
     await B.locator('.person2', { hasText: 'claudetesta' }).first().tap(); await B.waitForTimeout(3000);
     const profilA = await text(B, '#ebeneInhalt');
-    pruefe(/\d+ % Match/.test(profilA), 'Geschmacks-Match wird berechnet', profilA.slice(0, 200));
+    pruefe(profilA.includes('privat'), 'Neues Profil ist standardmässig privat', profilA.slice(0, 200));
+    pruefe(await B.evaluate(async () => (await sb.from('gesehen').select('titel').neq('user_id', ichId)).data.length) === 0, 'Privat: B sieht As Bewertungen nicht');
     await B.locator('#ebeneInhalt button', { hasText: 'Folgen' }).tap(); await B.waitForTimeout(1500);
+    // A folgt B zurück → B darf As Bewertungen sehen
+    await A.evaluate(async () => { const { data } = await sb.from('nutzer').select('user_id').eq('name', 'claudetestb'); await sb.from('folgt').insert({ gefolgt: data[0].user_id }); });
+    pruefe(await B.evaluate(async () => (await sb.from('gesehen').select('titel').neq('user_id', ichId)).data.length) === 4, 'Privat: Wer zurückgefolgt wird, sieht die Bewertungen');
+    pruefe(await B.evaluate(async () => (await listen()).filme.length) === 4, 'Eigenes Tagebuch enthält keine fremden Bewertungen');
+    await B.tap('#ebeneZurueck'); await B.locator('.person2', { hasText: 'claudetesta' }).first().tap(); await B.waitForTimeout(3000);
+    const profilA2 = await text(B, '#ebeneInhalt');
+    pruefe(/\d+ % Match/.test(profilA2), 'Geschmacks-Match wird berechnet', profilA2.slice(0, 200));
     await B.tap('#ebeneZurueck'); await B.tap('[data-tab="Entdecken"]'); await B.tap('[data-tab="Freunde"]'); await B.waitForTimeout(3500);
     pruefe((await B.$$('.feedEintrag')).length === 4, 'Feed zeigt As 4 Bewertungen');
     pruefe((await B.$$('.review.spoiler')).length === 1, 'Spoiler-Review ist verschwommen');
 
-    // Privat → B sieht nichts mehr
-    await A.evaluate(() => sb.from('nutzer').update({ privat: true }).eq('user_id', ichId));
+    // A entfolgt B → B sieht nichts mehr; öffentlich → B sieht wieder alles
+    await A.evaluate(() => sb.from('folgt').delete().eq('follower', ichId));
     pruefe(await B.evaluate(async () => (await sb.from('gesehen').select('titel').neq('user_id', ichId)).data.length) === 0, 'Privates Profil ist unsichtbar');
     await A.evaluate(() => sb.from('nutzer').update({ privat: false }).eq('user_id', ichId));
+    pruefe(await B.evaluate(async () => (await sb.from('gesehen').select('titel').neq('user_id', ichId)).data.length) === 4, 'Öffentliches Profil ist sichtbar');
 
     // Gemeinsam wischen
     await A.tap('[data-tab="Freunde"]'); await A.waitForTimeout(800);

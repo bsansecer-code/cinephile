@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Nombre de usuario: @{name}",
 "✏️ Ändern": "✏️ Cambiar",
 "🔒 Privates Profil": "🔒 Perfil privado",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Activado: nadie más que tú ve tus valoraciones y listas.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Activado: solo las personas a las que sigues ven tus valoraciones y listas.",
 "🔒 Profil ist jetzt privat": "🔒 Tu perfil ahora es privado",
 "🌍 Profil ist jetzt öffentlich": "🌍 Tu perfil ahora es público",
 "🍿 Was hast du schon gesehen?": "🍿 ¿Qué has visto ya?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Medias estrellas: toca la parte izquierda de una estrella",
 "Abbrechen": "Cancelar",
 "Ohne Bewertung": "Sin valoración",
-"Weil du „{titel}“ {sterne} gegeben hast": "Porque le diste {sterne} a «{titel}»"
+"Weil du „{titel}“ {sterne} gegeben hast": "Porque le diste {sterne} a «{titel}»",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Solo las personas a las que sigues pueden ver esto.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Solo las personas a las que sigue @{name} ven las valoraciones."
 });

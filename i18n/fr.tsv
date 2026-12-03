@@ -197,7 +197,7 @@
 196	Nom d'utilisateur : @{name}
 197	✏️ Modifier
 198	🔒 Profil privé
-199	Activé : personne d'autre que toi ne voit tes notes et tes listes.
+199	Activé : seules les personnes que tu suis voient tes notes et tes listes.
 200	🔒 Ton profil est maintenant privé
 201	🌍 Ton profil est maintenant public
 202	🍿 Qu'as-tu déjà vu ?
@@ -293,3 +293,5 @@
 292	Annuler
 293	Sans note
 294	Parce que tu as donné {sterne} à « {titel} »
+295	🔒 Seules les personnes que tu suis voient ceci.
+296	Seules les personnes que @{name} suit voient les notes.

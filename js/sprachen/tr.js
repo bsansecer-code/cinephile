@@ -199,7 +199,7 @@ spracheGeladen({
 "Benutzername: @{name}": "Kullanıcı adı: @{name}",
 "✏️ Ändern": "✏️ Değiştir",
 "🔒 Privates Profil": "🔒 Gizli profil",
-"Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.": "Açıkken: puanlarını ve listelerini senden başka kimse göremez.",
+"Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.": "Açıkken: puanlarını ve listelerini yalnızca takip ettiğin kişiler görür.",
 "🔒 Profil ist jetzt privat": "🔒 Profil artık gizli",
 "🌍 Profil ist jetzt öffentlich": "🌍 Profil artık herkese açık",
 "🍿 Was hast du schon gesehen?": "🍿 Neleri izledin?",
@@ -294,5 +294,7 @@ spracheGeladen({
 "Halbe Sterne: links auf den Stern tippen": "Yarım yıldız: yıldızın soluna dokun",
 "Abbrechen": "İptal",
 "Ohne Bewertung": "Puansız",
-"Weil du „{titel}“ {sterne} gegeben hast": "Çünkü “{titel}” yapımına {sterne} verdin"
+"Weil du „{titel}“ {sterne} gegeben hast": "Çünkü “{titel}” yapımına {sterne} verdin",
+"🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Bunu yalnızca takip ettiğin kişiler görür.",
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Puanları yalnızca @{name} kullanıcısının takip ettiği kişiler görür."
 });

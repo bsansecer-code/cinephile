@@ -388,7 +388,7 @@ async function benutzernameWaehlen() {
     const name = (prompt(t('Wähle deinen Benutzernamen (3–20 Zeichen: a–z, 0–9, _):'), vorschlag) || '').trim().toLowerCase();
     if (!name) return false;
     if (!/^[a-z0-9_]{3,20}$/.test(name)) { alert(t('Nur a–z, 0–9 und _ erlaubt, 3 bis 20 Zeichen.')); vorschlag = name; continue; }
-    const { error } = await sb.from('nutzer').upsert({ name, privat: ich ? ich.privat : false });
+    const { error } = await sb.from('nutzer').upsert({ name, privat: ich ? ich.privat : true });
     if (error) {
       if (/duplicate|unique/i.test(error.message)) { alert(t('„{name}“ ist leider schon vergeben.', { name })); vorschlag = name; continue; }
       toast('❌ ' + error.message); return false;
@@ -414,7 +414,7 @@ function einstellungenProfilZeichnen() {
   ziel.append(knopf(t('✏️ Ändern'), 'nebenKnopf', benutzernameWaehlen));
   const zeile = element('label', 'umschalter');
   const text = element('div', '');
-  text.append(element('b', '', t('🔒 Privates Profil')), element('div', 'klein', t('Wenn an: Niemand ausser dir sieht deine Bewertungen und Listen.')));
+  text.append(element('b', '', t('🔒 Privates Profil')), element('div', 'klein', t('Wenn an: Nur Leute, denen du folgst, sehen deine Bewertungen und Listen.')));
   const schalter = element('input', '');
   schalter.type = 'checkbox';
   schalter.checked = ich.privat;

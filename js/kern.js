@@ -274,10 +274,14 @@ const ausDb = (z) => ({ id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr,
 async function pruefen(auftrag) { const { data, error } = await auftrag; if (error) throw new Error(error.message); return data; }
 
 async function listen() {
+  // Wichtig: nur MEINE Zeilen – Bewertungen von Freunden/öffentlichen Profilen sind auch lesbar
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) throw new Error(t('Nicht angemeldet'));
+  const meine = session.user.id;
   const [g, m, w] = await Promise.all([
-    pruefen(sb.from('gesehen').select('*').order('datum', { ascending: false })),
-    pruefen(sb.from('merkliste').select('*').order('datum', { ascending: false })),
-    pruefen(sb.from('ausgeblendet').select('tmdb_id, typ')),
+    pruefen(sb.from('gesehen').select('*').eq('user_id', meine).order('datum', { ascending: false })),
+    pruefen(sb.from('merkliste').select('*').eq('user_id', meine).order('datum', { ascending: false })),
+    pruefen(sb.from('ausgeblendet').select('tmdb_id, typ').eq('user_id', meine)),
   ]);
   return { filme: g.map(ausDb), merkliste: m.map(ausDb), weg: w.map((z) => z.typ + ':' + z.tmdb_id) };
 }
@@ -292,7 +296,7 @@ async function server(daten) {
       await pruefen(sb.from('merkliste').delete().match({ tmdb_id: f.id, typ: f.typ }));
       return listen();
     case 'entfernen':
-      await pruefen(sb.from('gesehen').delete().match({ tmdb_id: daten.id, typ: daten.typ }));
+      await pruefen(sb.from('gesehen').delete().match({ tmdb_id: daten.id, typ: daten.typ, user_id: (await sb.auth.getSession()).data.session.user.id }));
       return listen();
     case 'merken':
       await pruefen(sb.from('merkliste').upsert(zeile, { ignoreDuplicates: true }));

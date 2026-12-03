@@ -1,6 +1,6 @@
 // 📴 Sofaclub – Service Worker: schneller Start & offline nutzbar
 // App-Dateien: zuerst Internet (immer neuste Version), ohne Internet aus dem Speicher.
-// Bilder & Bibliotheken: zuerst aus dem Speicher (ändern sich nie).
+// Bilder: zuerst aus dem Speicher (ändern sich nie).
 const APP = 'sofaclub-app-v1';
 const BILDER = 'sofaclub-bilder-v1';
 
@@ -15,7 +15,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) return e.respondWith(zuerstInternet(req));
-  if (url.hostname === 'image.tmdb.org' || url.hostname === 'cdn.jsdelivr.net') return e.respondWith(zuerstSpeicher(req));
+  if (url.hostname === 'image.tmdb.org') return e.respondWith(zuerstSpeicher(req));
   // alles andere (Datenbank, Server, YouTube …) normal übers Internet
 });
 

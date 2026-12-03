@@ -197,7 +197,7 @@
 196	Nombre de usuario: @{name}
 197	✏️ Cambiar
 198	🔒 Perfil privado
-199	Activado: nadie más que tú ve tus valoraciones y listas.
+199	Activado: solo las personas a las que sigues ven tus valoraciones y listas.
 200	🔒 Tu perfil ahora es privado
 201	🌍 Tu perfil ahora es público
 202	🍿 ¿Qué has visto ya?
@@ -293,3 +293,5 @@
 292	Cancelar
 293	Sin valoración
 294	Porque le diste {sterne} a «{titel}»
+295	🔒 Solo las personas a las que sigues pueden ver esto.
+296	Solo las personas a las que sigue @{name} ven las valoraciones.
