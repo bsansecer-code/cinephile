@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Kustuta kommentaar",
 "Kommentar löschen?": "Kas kustutada kommentaar?",
 "Kommentar schreiben …": "Kirjuta kommentaar …",
-"Senden": "Saada"
+"Senden": "Saada",
+"Benachrichtigungen": "Teavitused",
+"gerade eben": "just praegu",
+"vor {n} Min.": "{n} min tagasi",
+"vor {n} Std.": "{n} t tagasi",
+"🔔 Benachrichtigungen": "🔔 Teavitused",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Veel pole midagi uut. Kui keegi sind jälgima hakkab või su hinnanguid meeldivaks märgib ja kommenteerib, näed seda siin.",
+"mag deine Bewertung von {titel}": "meeldib sinu hinnang filmile {titel}",
+"hat {titel} kommentiert:": "kommenteeris: {titel}:",
+"folgt dir jetzt": "jälgib sind nüüd"
 });

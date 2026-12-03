@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Delete comment",
 "Kommentar löschen?": "Delete comment?",
 "Kommentar schreiben …": "Write a comment …",
-"Senden": "Send"
+"Senden": "Send",
+"Benachrichtigungen": "Notifications",
+"gerade eben": "just now",
+"vor {n} Min.": "{n} min ago",
+"vor {n} Std.": "{n} h ago",
+"🔔 Benachrichtigungen": "🔔 Notifications",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Nothing new yet. When someone follows you or likes and comments on your ratings, you'll see it here.",
+"mag deine Bewertung von {titel}": "liked your rating of {titel}",
+"hat {titel} kommentiert:": "commented on {titel}:",
+"folgt dir jetzt": "started following you"
 });

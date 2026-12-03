@@ -348,3 +348,8 @@ create policy "loeschen" on public.kommentare for delete to authenticated
   using ((select auth.uid()) = user_id or (select auth.uid()) = ziel_user);
 grant select, insert, delete on public.likes, public.kommentare to authenticated;
 revoke all on public.likes, public.kommentare from anon;
+
+-- 🔔 Benachrichtigungen: bis wann habe ich gelesen? (nur für mich sichtbar, Tabelle «profil»)
+alter table public.profil add column if not exists gelesen_bis timestamptz not null default now();
+create index if not exists likes_ziel_zeit_idx on public.likes (ziel_user, erstellt desc);
+create index if not exists kommentare_ziel_zeit_idx on public.kommentare (ziel_user, erstellt desc);

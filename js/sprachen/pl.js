@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Usuń komentarz",
 "Kommentar löschen?": "Usunąć komentarz?",
 "Kommentar schreiben …": "Napisz komentarz …",
-"Senden": "Wyślij"
+"Senden": "Wyślij",
+"Benachrichtigungen": "Powiadomienia",
+"gerade eben": "przed chwilą",
+"vor {n} Min.": "{n} min temu",
+"vor {n} Std.": "{n} godz. temu",
+"🔔 Benachrichtigungen": "🔔 Powiadomienia",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Na razie nic nowego. Gdy ktoś zacznie cię obserwować albo polubi i skomentuje twoje oceny, zobaczysz to tutaj.",
+"mag deine Bewertung von {titel}": "lubi twoją ocenę {titel}",
+"hat {titel} kommentiert:": "skomentował(a) {titel}:",
+"folgt dir jetzt": "obserwuje cię"
 });

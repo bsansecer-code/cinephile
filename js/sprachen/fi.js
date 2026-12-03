@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Poista kommentti",
 "Kommentar löschen?": "Poistetaanko kommentti?",
 "Kommentar schreiben …": "Kirjoita kommentti …",
-"Senden": "Lähetä"
+"Senden": "Lähetä",
+"Benachrichtigungen": "Ilmoitukset",
+"gerade eben": "juuri nyt",
+"vor {n} Min.": "{n} min sitten",
+"vor {n} Std.": "{n} t sitten",
+"🔔 Benachrichtigungen": "🔔 Ilmoitukset",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ei vielä mitään uutta. Kun joku seuraa sinua tai tykkää arvioistasi ja kommentoi niitä, näet sen täällä.",
+"mag deine Bewertung von {titel}": "tykkää arviostasi: {titel}",
+"hat {titel} kommentiert:": "kommentoi: {titel}:",
+"folgt dir jetzt": "seuraa sinua nyt"
 });

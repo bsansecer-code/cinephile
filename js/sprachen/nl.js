@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Reactie verwijderen",
 "Kommentar löschen?": "Reactie verwijderen?",
 "Kommentar schreiben …": "Schrijf een reactie …",
-"Senden": "Versturen"
+"Senden": "Versturen",
+"Benachrichtigungen": "Meldingen",
+"gerade eben": "zojuist",
+"vor {n} Min.": "{n} min geleden",
+"vor {n} Std.": "{n} u geleden",
+"🔔 Benachrichtigungen": "🔔 Meldingen",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Nog niets nieuws. Als iemand je volgt of je beoordelingen leuk vindt en erop reageert, zie je het hier.",
+"mag deine Bewertung von {titel}": "vindt je beoordeling van {titel} leuk",
+"hat {titel} kommentiert:": "reageerde op {titel}:",
+"folgt dir jetzt": "volgt je nu"
 });

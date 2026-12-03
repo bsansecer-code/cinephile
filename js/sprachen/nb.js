@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Slett kommentar",
 "Kommentar löschen?": "Slette kommentaren?",
 "Kommentar schreiben …": "Skriv en kommentar …",
-"Senden": "Send"
+"Senden": "Send",
+"Benachrichtigungen": "Varsler",
+"gerade eben": "akkurat nå",
+"vor {n} Min.": "for {n} min siden",
+"vor {n} Std.": "for {n} t siden",
+"🔔 Benachrichtigungen": "🔔 Varsler",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ikke noe nytt ennå. Når noen følger deg eller liker og kommenterer vurderingene dine, ser du det her.",
+"mag deine Bewertung von {titel}": "liker vurderingen din av {titel}",
+"hat {titel} kommentiert:": "kommenterte {titel}:",
+"folgt dir jetzt": "følger deg nå"
 });

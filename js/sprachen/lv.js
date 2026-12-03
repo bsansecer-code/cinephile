@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Dzēst komentāru",
 "Kommentar löschen?": "Dzēst komentāru?",
 "Kommentar schreiben …": "Raksti komentāru …",
-"Senden": "Sūtīt"
+"Senden": "Sūtīt",
+"Benachrichtigungen": "Paziņojumi",
+"gerade eben": "tikko",
+"vor {n} Min.": "pirms {n} min",
+"vor {n} Std.": "pirms {n} h",
+"🔔 Benachrichtigungen": "🔔 Paziņojumi",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Vēl nekā jauna. Kad kāds tev sāks sekot vai atzīmēs un komentēs tavus vērtējumus, tu to redzēsi šeit.",
+"mag deine Bewertung von {titel}": "patīk tavs vērtējums: {titel}",
+"hat {titel} kommentiert:": "komentēja {titel}:",
+"folgt dir jetzt": "tagad tev seko"
 });

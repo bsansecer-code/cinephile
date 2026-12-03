@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Ištrinti komentarą",
 "Kommentar löschen?": "Ištrinti komentarą?",
 "Kommentar schreiben …": "Rašyk komentarą …",
-"Senden": "Siųsti"
+"Senden": "Siųsti",
+"Benachrichtigungen": "Pranešimai",
+"gerade eben": "ką tik",
+"vor {n} Min.": "prieš {n} min.",
+"vor {n} Std.": "prieš {n} val.",
+"🔔 Benachrichtigungen": "🔔 Pranešimai",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Kol kas nieko naujo. Kai kas nors pradės tave sekti ar pamėgs ir pakomentuos tavo įvertinimus, pamatysi tai čia.",
+"mag deine Bewertung von {titel}": "patinka tavo įvertinimas: {titel}",
+"hat {titel} kommentiert:": "pakomentavo {titel}:",
+"folgt dir jetzt": "dabar tave seka"
 });

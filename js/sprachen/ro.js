@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Șterge comentariul",
 "Kommentar löschen?": "Ștergi comentariul?",
 "Kommentar schreiben …": "Scrie un comentariu …",
-"Senden": "Trimite"
+"Senden": "Trimite",
+"Benachrichtigungen": "Notificări",
+"gerade eben": "chiar acum",
+"vor {n} Min.": "acum {n} min",
+"vor {n} Std.": "acum {n} h",
+"🔔 Benachrichtigungen": "🔔 Notificări",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Nimic nou încă. Când cineva te urmărește sau apreciază și comentează notele tale, vei vedea aici.",
+"mag deine Bewertung von {titel}": "apreciază nota ta pentru {titel}",
+"hat {titel} kommentiert:": "a comentat la {titel}:",
+"folgt dir jetzt": "te urmărește acum"
 });

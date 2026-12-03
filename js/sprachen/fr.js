@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Supprimer le commentaire",
 "Kommentar löschen?": "Supprimer le commentaire ?",
 "Kommentar schreiben …": "Écrire un commentaire …",
-"Senden": "Envoyer"
+"Senden": "Envoyer",
+"Benachrichtigungen": "Notifications",
+"gerade eben": "à l'instant",
+"vor {n} Min.": "il y a {n} min",
+"vor {n} Std.": "il y a {n} h",
+"🔔 Benachrichtigungen": "🔔 Notifications",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Rien de nouveau. Quand quelqu'un te suit ou aime et commente tes notes, tu le verras ici.",
+"mag deine Bewertung von {titel}": "aime ta note de {titel}",
+"hat {titel} kommentiert:": "a commenté {titel} :",
+"folgt dir jetzt": "te suit maintenant"
 });

@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Eyða athugasemd",
 "Kommentar löschen?": "Eyða athugasemd?",
 "Kommentar schreiben …": "Skrifaðu athugasemd …",
-"Senden": "Senda"
+"Senden": "Senda",
+"Benachrichtigungen": "Tilkynningar",
+"gerade eben": "rétt í þessu",
+"vor {n} Min.": "fyrir {n} mín.",
+"vor {n} Std.": "fyrir {n} klst.",
+"🔔 Benachrichtigungen": "🔔 Tilkynningar",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ekkert nýtt enn. Þegar einhver fylgir þér eða líkar við og skrifar athugasemd við einkunnir þínar sérðu það hér.",
+"mag deine Bewertung von {titel}": "líkar við einkunn þína á {titel}",
+"hat {titel} kommentiert:": "skrifaði athugasemd við {titel}:",
+"folgt dir jetzt": "fylgir þér núna"
 });

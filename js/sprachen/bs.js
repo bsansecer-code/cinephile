@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Izbriši komentar",
 "Kommentar löschen?": "Izbrisati komentar?",
 "Kommentar schreiben …": "Napiši komentar …",
-"Senden": "Pošalji"
+"Senden": "Pošalji",
+"Benachrichtigungen": "Obavještenja",
+"gerade eben": "upravo sada",
+"vor {n} Min.": "prije {n} min",
+"vor {n} Std.": "prije {n} h",
+"🔔 Benachrichtigungen": "🔔 Obavještenja",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Još ništa novo. Kad te neko zaprati ili lajka i komentariše tvoje ocjene, vidjet ćeš to ovdje.",
+"mag deine Bewertung von {titel}": "sviđa mu se tvoja ocjena za {titel}",
+"hat {titel} kommentiert:": "komentarisao/la je {titel}:",
+"folgt dir jetzt": "te sada prati"
 });

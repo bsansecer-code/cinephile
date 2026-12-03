@@ -322,3 +322,12 @@
 321	Kommentar löschen?	Delete comment?
 322	Kommentar schreiben …	Write a comment …
 323	Senden	Send
+324	Benachrichtigungen	Notifications
+325	gerade eben	just now
+326	vor {n} Min.	{n} min ago
+327	vor {n} Std.	{n} h ago
+328	🔔 Benachrichtigungen	🔔 Notifications
+329	Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.	Nothing new yet. When someone follows you or likes and comments on your ratings, you'll see it here.
+330	mag deine Bewertung von {titel}	liked your rating of {titel}
+331	hat {titel} kommentiert:	commented on {titel}:
+332	folgt dir jetzt	started following you

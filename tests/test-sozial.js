@@ -74,6 +74,19 @@ const TITEL = [[27205, 'Inception', 5], [155, 'The Dark Knight', 4], [603, 'Matr
     await eintragB.locator('.kommentarNeu button').tap(); await B.waitForTimeout(2000);
     const kom = ((await eintragB.locator('.kommentare').textContent()) || ''); pruefe(kom.includes('@claudetestb') && kom.includes('Kreisel! 🌀'), 'Kommentar erscheint mit Namen');
     pruefe((await eintragB.locator('.reaktion').nth(1).textContent()).includes('💬 1'), 'Kommentar wird gezählt');
+    // 🔔 A bekommt 3 Benachrichtigungen: Follower, Like, Kommentar
+    await A.evaluate(() => glockePruefen()); await A.waitForTimeout(500);
+    pruefe((await text(A, '#glockeZahl')) === '3' && await A.isVisible('#glockeZahl'), 'Glocke zeigt 3 neue', await text(A, '#glockeZahl'));
+    await A.tap('#glockeKnopf'); await A.waitForSelector('.benachrichtigung', { timeout: 15000 });
+    const glocke = await text(A, '#ebeneInhalt');
+    pruefe(glocke.includes('@claudetestb folgt dir jetzt'), 'Benachrichtigung: neuer Follower', glocke.slice(0, 300));
+    pruefe(glocke.includes('mag deine Bewertung von Inception'), 'Benachrichtigung: Like mit Filmtitel');
+    pruefe(glocke.includes('Kreisel! 🌀'), 'Benachrichtigung: Kommentar mit Text');
+    pruefe((await A.$$('.benachrichtigung.neu')).length === 3, 'Neue sind hervorgehoben');
+    pruefe(!(await A.isVisible('#glockeZahl')), 'Zahl verschwindet nach dem Öffnen');
+    await A.tap('#ebeneZurueck'); await A.waitForTimeout(1500);
+    await A.evaluate(() => glockePruefen()); await A.waitForTimeout(500);
+    pruefe(!(await A.isVisible('#glockeZahl')), 'Gelesen bleibt gespeichert');
     // A sieht es auf der eigenen Detailseite und kann den Kommentar entfernen
     await A.tap('[data-tab="Profil"]'); await A.tap('#profilSegmente [data-teil="Tagebuch"]'); await A.waitForTimeout(600);
     await A.locator('#listeGesehen .karte .titel', { hasText: 'Inception' }).tap();

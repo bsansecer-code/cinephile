@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Smazat komentář",
 "Kommentar löschen?": "Smazat komentář?",
 "Kommentar schreiben …": "Napiš komentář …",
-"Senden": "Odeslat"
+"Senden": "Odeslat",
+"Benachrichtigungen": "Oznámení",
+"gerade eben": "právě teď",
+"vor {n} Min.": "před {n} min",
+"vor {n} Std.": "před {n} h",
+"🔔 Benachrichtigungen": "🔔 Oznámení",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Zatím nic nového. Až tě někdo začne sledovat nebo ocení a okomentuje tvá hodnocení, uvidíš to tady.",
+"mag deine Bewertung von {titel}": "se líbí tvé hodnocení {titel}",
+"hat {titel} kommentiert:": "okomentoval(a) {titel}:",
+"folgt dir jetzt": "tě teď sleduje"
 });

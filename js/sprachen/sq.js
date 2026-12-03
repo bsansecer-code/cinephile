@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Fshi komentin",
 "Kommentar löschen?": "Ta fshij komentin?",
 "Kommentar schreiben …": "Shkruaj një koment …",
-"Senden": "Dërgo"
+"Senden": "Dërgo",
+"Benachrichtigungen": "Njoftime",
+"gerade eben": "pikërisht tani",
+"vor {n} Min.": "para {n} min",
+"vor {n} Std.": "para {n} orësh",
+"🔔 Benachrichtigungen": "🔔 Njoftime",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ende asgjë e re. Kur dikush të ndjek ose pëlqen dhe komenton vlerësimet e tua, do ta shohësh këtu.",
+"mag deine Bewertung von {titel}": "pëlqen vlerësimin tënd për {titel}",
+"hat {titel} kommentiert:": "komentoi {titel}:",
+"folgt dir jetzt": "tani të ndjek"
 });

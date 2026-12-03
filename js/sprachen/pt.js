@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Eliminar comentário",
 "Kommentar löschen?": "Eliminar comentário?",
 "Kommentar schreiben …": "Escreve um comentário …",
-"Senden": "Enviar"
+"Senden": "Enviar",
+"Benachrichtigungen": "Notificações",
+"gerade eben": "agora mesmo",
+"vor {n} Min.": "há {n} min",
+"vor {n} Std.": "há {n} h",
+"🔔 Benachrichtigungen": "🔔 Notificações",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ainda nada de novo. Quando alguém te seguir ou gostar e comentar as tuas avaliações, vês aqui.",
+"mag deine Bewertung von {titel}": "gostou da tua avaliação de {titel}",
+"hat {titel} kommentiert:": "comentou {titel}:",
+"folgt dir jetzt": "começou a seguir-te"
 });

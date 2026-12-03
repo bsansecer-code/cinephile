@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Ta bort kommentar",
 "Kommentar löschen?": "Ta bort kommentaren?",
 "Kommentar schreiben …": "Skriv en kommentar …",
-"Senden": "Skicka"
+"Senden": "Skicka",
+"Benachrichtigungen": "Aviseringar",
+"gerade eben": "nyss",
+"vor {n} Min.": "för {n} min sedan",
+"vor {n} Std.": "för {n} h sedan",
+"🔔 Benachrichtigungen": "🔔 Aviseringar",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Inget nytt än. När någon följer dig eller gillar och kommenterar dina betyg ser du det här.",
+"mag deine Bewertung von {titel}": "gillar ditt betyg av {titel}",
+"hat {titel} kommentiert:": "kommenterade {titel}:",
+"folgt dir jetzt": "följer dig nu"
 });

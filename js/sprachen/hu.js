@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Hozzászólás törlése",
 "Kommentar löschen?": "Törlöd a hozzászólást?",
 "Kommentar schreiben …": "Írj hozzászólást …",
-"Senden": "Küldés"
+"Senden": "Küldés",
+"Benachrichtigungen": "Értesítések",
+"gerade eben": "épp most",
+"vor {n} Min.": "{n} perce",
+"vor {n} Std.": "{n} órája",
+"🔔 Benachrichtigungen": "🔔 Értesítések",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Még nincs újdonság. Ha valaki követ, vagy kedveli és kommenteli az értékeléseidet, itt látod.",
+"mag deine Bewertung von {titel}": "kedveli a(z) {titel} értékelésedet",
+"hat {titel} kommentiert:": "hozzászólt: {titel}:",
+"folgt dir jetzt": "mostantól követ"
 });

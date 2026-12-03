@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Удалить комментарий",
 "Kommentar löschen?": "Удалить комментарий?",
 "Kommentar schreiben …": "Напиши комментарий …",
-"Senden": "Отправить"
+"Senden": "Отправить",
+"Benachrichtigungen": "Уведомления",
+"gerade eben": "только что",
+"vor {n} Min.": "{n} мин назад",
+"vor {n} Std.": "{n} ч назад",
+"🔔 Benachrichtigungen": "🔔 Уведомления",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Пока ничего нового. Когда кто-то подпишется на тебя или лайкнет и прокомментирует твои оценки, ты увидишь это здесь.",
+"mag deine Bewertung von {titel}": "понравилась твоя оценка {titel}",
+"hat {titel} kommentiert:": "прокомментировал(а) {titel}:",
+"folgt dir jetzt": "теперь подписан(а) на тебя"
 });

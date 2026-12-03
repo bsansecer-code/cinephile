@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Διαγραφή σχολίου",
 "Kommentar löschen?": "Διαγραφή σχολίου;",
 "Kommentar schreiben …": "Γράψε ένα σχόλιο …",
-"Senden": "Αποστολή"
+"Senden": "Αποστολή",
+"Benachrichtigungen": "Ειδοποιήσεις",
+"gerade eben": "μόλις τώρα",
+"vor {n} Min.": "πριν από {n} λεπ.",
+"vor {n} Std.": "πριν από {n} ώρ.",
+"🔔 Benachrichtigungen": "🔔 Ειδοποιήσεις",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Τίποτα νέο ακόμη. Όταν κάποιος σε ακολουθήσει ή του αρέσουν και σχολιάσει τις βαθμολογίες σου, θα το δεις εδώ.",
+"mag deine Bewertung von {titel}": "του αρέσει η βαθμολογία σου για {titel}",
+"hat {titel} kommentiert:": "σχολίασε {titel}:",
+"folgt dir jetzt": "σε ακολουθεί τώρα"
 });

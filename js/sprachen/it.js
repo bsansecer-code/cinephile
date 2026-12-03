@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Elimina commento",
 "Kommentar löschen?": "Eliminare il commento?",
 "Kommentar schreiben …": "Scrivi un commento …",
-"Senden": "Invia"
+"Senden": "Invia",
+"Benachrichtigungen": "Notifiche",
+"gerade eben": "proprio ora",
+"vor {n} Min.": "{n} min fa",
+"vor {n} Std.": "{n} h fa",
+"🔔 Benachrichtigungen": "🔔 Notifiche",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ancora niente di nuovo. Quando qualcuno ti segue o mette mi piace e commenta i tuoi voti, lo vedrai qui.",
+"mag deine Bewertung von {titel}": "ha messo mi piace al tuo voto di {titel}",
+"hat {titel} kommentiert:": "ha commentato {titel}:",
+"folgt dir jetzt": "ha iniziato a seguirti"
 });

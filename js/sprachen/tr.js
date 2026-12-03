@@ -323,5 +323,14 @@ spracheGeladen({
 "Kommentar löschen": "Yorumu sil",
 "Kommentar löschen?": "Yorum silinsin mi?",
 "Kommentar schreiben …": "Yorum yaz …",
-"Senden": "Gönder"
+"Senden": "Gönder",
+"Benachrichtigungen": "Bildirimler",
+"gerade eben": "az önce",
+"vor {n} Min.": "{n} dk önce",
+"vor {n} Std.": "{n} sa önce",
+"🔔 Benachrichtigungen": "🔔 Bildirimler",
+"Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Henüz yeni bir şey yok. Biri seni takip ettiğinde ya da puanlarını beğenip yorum yaptığında burada görürsün.",
+"mag deine Bewertung von {titel}": "{titel} puanını beğendi",
+"hat {titel} kommentiert:": "{titel} için yorum yaptı:",
+"folgt dir jetzt": "seni takip etmeye başladı"
 });
