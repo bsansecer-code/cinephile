@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Nothing new yet. When someone follows you or likes and comments on your ratings, you'll see it here.",
 "mag deine Bewertung von {titel}": "liked your rating of {titel}",
 "hat {titel} kommentiert:": "commented on {titel}:",
-"folgt dir jetzt": "started following you"
+"folgt dir jetzt": "started following you",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Block @{name}?\n\nYou won't see each other's ratings, lists or comments anymore, and you'll no longer follow each other. @{name} won't be notified.",
+"🚫 @{name} ist blockiert": "🚫 @{name} is blocked",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} unblocked",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Why are you reporting this comment? (e.g. insult, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Why are you reporting @{name}? (e.g. insult, spam, inappropriate name)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Thanks! We'll take a look.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Too many reports today. Please try again tomorrow.",
+"🚫 Blockieren": "🚫 Block",
+"⚑ Melden": "⚑ Report",
+"🚫 Du hast diese Person blockiert.": "🚫 You have blocked this person.",
+"Blockierung aufheben": "Unblock",
+"🚫 Blockiert ({n})": "🚫 Blocked ({n})",
+"Aufheben": "Unblock",
+"Kommentar melden": "Report comment"
 });

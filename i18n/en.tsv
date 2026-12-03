@@ -331,3 +331,17 @@
 330	liked your rating of {titel}
 331	commented on {titel}:
 332	started following you
+333	Block @{name}?\n\nYou won't see each other's ratings, lists or comments anymore, and you'll no longer follow each other. @{name} won't be notified.
+334	🚫 @{name} is blocked
+335	✅ @{name} unblocked
+336	Why are you reporting this comment? (e.g. insult, spam, spoiler)
+337	Why are you reporting @{name}? (e.g. insult, spam, inappropriate name)
+338	⚑ Thanks! We'll take a look.
+339	Too many reports today. Please try again tomorrow.
+340	🚫 Block
+341	⚑ Report
+342	🚫 You have blocked this person.
+343	Unblock
+344	🚫 Blocked ({n})
+345	Unblock
+346	Report comment

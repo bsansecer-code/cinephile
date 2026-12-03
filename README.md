@@ -22,6 +22,7 @@ Filme & Serien entdecken, bewerten und mit Freunden teilen.
 | `js/start.js` | Start-Assistent, Lade-Platzhalter |
 | `js/reaktionen.js` | ❤️ Likes & 💬 Kommentare zu Bewertungen (Feed, Profile, eigene Detailseite) |
 | `js/glocke.js` | 🔔 Benachrichtigungen (neue Follower, Likes, Kommentare) |
+| `js/schutz.js` | 🛡️ Blockieren & Melden (Meldungen im Supabase-Dashboard: Table Editor → `meldungen`) |
 | `js/import.js` | Import von Letterboxd (ZIP oder CSV): Bewertungen, Reviews, Merkliste |
 | `js/bibliothek/` | Eigene Kopien von supabase-js 2.45.4 und fflate 0.8.2 (ZIP lesen), beide MIT, damit die App keinem fremden Server (CDN) vertrauen muss |
 | `sw.js` | Offline & schneller Start |

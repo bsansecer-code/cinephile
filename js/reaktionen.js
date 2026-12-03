@@ -94,6 +94,12 @@ async function kommentareZeichnen(bereich, z, anzahlNeu) {
         });
         kopf.append(weg);
       }
+      if (k.user_id !== ichId) {
+        const flagge = element('button', 'kommentarWeg', '⚑');
+        flagge.setAttribute('aria-label', t('Kommentar melden'));
+        flagge.addEventListener('click', () => melden(k.user_id, namen[k.user_id] || '?', { id: k.id, text: k.text }));
+        kopf.append(flagge);
+      }
       zeile.append(kopf, element('div', 'kommentarText', k.text));
       bereich.append(zeile);
     });

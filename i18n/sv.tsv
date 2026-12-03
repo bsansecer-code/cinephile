@@ -331,3 +331,17 @@
 330	gillar ditt betyg av {titel}
 331	kommenterade {titel}:
 332	följer dig nu
+333	Blockera @{name}?\n\nNi ser inte längre varandras betyg, listor eller kommentarer och följer inte längre varandra. @{name} får ingen avisering.
+334	🚫 @{name} är blockerad
+335	✅ @{name} är inte längre blockerad
+336	Varför anmäler du den här kommentaren? (t.ex. förolämpning, spam, spoiler)
+337	Varför anmäler du @{name}? (t.ex. förolämpning, spam, olämpligt namn)
+338	⚑ Tack! Vi tittar på det.
+339	För många anmälningar i dag. Försök igen i morgon.
+340	🚫 Blockera
+341	⚑ Anmäl
+342	🚫 Du har blockerat den här personen.
+343	Häv blockering
+344	🚫 Blockerade ({n})
+345	Häv
+346	Anmäl kommentar

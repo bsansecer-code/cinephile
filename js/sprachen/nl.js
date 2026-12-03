@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Nog niets nieuws. Als iemand je volgt of je beoordelingen leuk vindt en erop reageert, zie je het hier.",
 "mag deine Bewertung von {titel}": "vindt je beoordeling van {titel} leuk",
 "hat {titel} kommentiert:": "reageerde op {titel}:",
-"folgt dir jetzt": "volgt je nu"
+"folgt dir jetzt": "volgt je nu",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "@{name} blokkeren?\n\nJullie zien elkaars beoordelingen, lijsten en reacties niet meer en volgen elkaar niet meer. @{name} krijgt geen melding.",
+"🚫 @{name} ist blockiert": "🚫 @{name} is geblokkeerd",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} gedeblokkeerd",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Waarom meld je deze reactie? (bv. belediging, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Waarom meld je @{name}? (bv. belediging, spam, ongepaste naam)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Bedankt! We kijken ernaar.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Te veel meldingen vandaag. Probeer het morgen opnieuw.",
+"🚫 Blockieren": "🚫 Blokkeren",
+"⚑ Melden": "⚑ Melden",
+"🚫 Du hast diese Person blockiert.": "🚫 Je hebt deze persoon geblokkeerd.",
+"Blockierung aufheben": "Deblokkeren",
+"🚫 Blockiert ({n})": "🚫 Geblokkeerd ({n})",
+"Aufheben": "Deblokkeren",
+"Kommentar melden": "Reactie melden"
 });

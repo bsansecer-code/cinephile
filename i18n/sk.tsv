@@ -331,3 +331,17 @@
 330	sa páči tvoje hodnotenie {titel}
 331	okomentoval(a) {titel}:
 332	ťa teraz sleduje
+333	Zablokovať @{name}?\n\nUž neuvidíte svoje hodnotenia, zoznamy ani komentáre a prestanete sa sledovať. @{name} sa to nedozvie.
+334	🚫 @{name} je zablokovaný/á
+335	✅ @{name} odblokovaný/á
+336	Prečo nahlasuješ tento komentár? (napr. urážka, spam, spoiler)
+337	Prečo nahlasuješ @{name}? (napr. urážka, spam, nevhodné meno)
+338	⚑ Ďakujeme! Pozrieme sa na to.
+339	Dnes už priveľa nahlásení. Skús to zajtra.
+340	🚫 Zablokovať
+341	⚑ Nahlásiť
+342	🚫 Túto osobu si zablokoval(a).
+343	Odblokovať
+344	🚫 Zablokovaní ({n})
+345	Odblokovať
+346	Nahlásiť komentár

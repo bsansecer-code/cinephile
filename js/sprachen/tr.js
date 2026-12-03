@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Henüz yeni bir şey yok. Biri seni takip ettiğinde ya da puanlarını beğenip yorum yaptığında burada görürsün.",
 "mag deine Bewertung von {titel}": "{titel} puanını beğendi",
 "hat {titel} kommentiert:": "{titel} için yorum yaptı:",
-"folgt dir jetzt": "seni takip etmeye başladı"
+"folgt dir jetzt": "seni takip etmeye başladı",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "@{name} engellensin mi?\n\nBirbirinizin puanlarını, listelerini ve yorumlarını artık göremezsiniz ve birbirinizi takip etmezsiniz. @{name} bildirim almaz.",
+"🚫 @{name} ist blockiert": "🚫 @{name} engellendi",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} engeli kaldırıldı",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Bu yorumu neden bildiriyorsun? (ör. hakaret, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "@{name} kullanıcısını neden bildiriyorsun? (ör. hakaret, spam, uygunsuz ad)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Teşekkürler! İnceleyeceğiz.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Bugün çok fazla bildirim yaptın. Yarın tekrar dene.",
+"🚫 Blockieren": "🚫 Engelle",
+"⚑ Melden": "⚑ Bildir",
+"🚫 Du hast diese Person blockiert.": "🚫 Bu kişiyi engelledin.",
+"Blockierung aufheben": "Engeli kaldır",
+"🚫 Blockiert ({n})": "🚫 Engellenenler ({n})",
+"Aufheben": "Kaldır",
+"Kommentar melden": "Yorumu bildir"
 });

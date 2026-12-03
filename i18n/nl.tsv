@@ -331,3 +331,17 @@
 330	vindt je beoordeling van {titel} leuk
 331	reageerde op {titel}:
 332	volgt je nu
+333	@{name} blokkeren?\n\nJullie zien elkaars beoordelingen, lijsten en reacties niet meer en volgen elkaar niet meer. @{name} krijgt geen melding.
+334	🚫 @{name} is geblokkeerd
+335	✅ @{name} gedeblokkeerd
+336	Waarom meld je deze reactie? (bv. belediging, spam, spoiler)
+337	Waarom meld je @{name}? (bv. belediging, spam, ongepaste naam)
+338	⚑ Bedankt! We kijken ernaar.
+339	Te veel meldingen vandaag. Probeer het morgen opnieuw.
+340	🚫 Blokkeren
+341	⚑ Melden
+342	🚫 Je hebt deze persoon geblokkeerd.
+343	Deblokkeren
+344	🚫 Geblokkeerd ({n})
+345	Deblokkeren
+346	Reactie melden

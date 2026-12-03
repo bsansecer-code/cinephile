@@ -331,3 +331,17 @@
 330	lubi twoją ocenę {titel}
 331	skomentował(a) {titel}:
 332	obserwuje cię
+333	Zablokować @{name}?\n\nNie będziecie już widzieć swoich ocen, list ani komentarzy i przestaniecie się obserwować. @{name} nie dostanie powiadomienia.
+334	🚫 @{name} jest zablokowany/a
+335	✅ Odblokowano @{name}
+336	Dlaczego zgłaszasz ten komentarz? (np. obraza, spam, spoiler)
+337	Dlaczego zgłaszasz @{name}? (np. obraza, spam, niestosowna nazwa)
+338	⚑ Dziękujemy! Przyjrzymy się temu.
+339	Za dużo zgłoszeń dzisiaj. Spróbuj jutro.
+340	🚫 Zablokuj
+341	⚑ Zgłoś
+342	🚫 Ta osoba jest przez ciebie zablokowana.
+343	Odblokuj
+344	🚫 Zablokowani ({n})
+345	Odblokuj
+346	Zgłoś komentarz

@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Na razie nic nowego. Gdy ktoś zacznie cię obserwować albo polubi i skomentuje twoje oceny, zobaczysz to tutaj.",
 "mag deine Bewertung von {titel}": "lubi twoją ocenę {titel}",
 "hat {titel} kommentiert:": "skomentował(a) {titel}:",
-"folgt dir jetzt": "obserwuje cię"
+"folgt dir jetzt": "obserwuje cię",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Zablokować @{name}?\n\nNie będziecie już widzieć swoich ocen, list ani komentarzy i przestaniecie się obserwować. @{name} nie dostanie powiadomienia.",
+"🚫 @{name} ist blockiert": "🚫 @{name} jest zablokowany/a",
+"✅ Blockierung von @{name} aufgehoben": "✅ Odblokowano @{name}",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Dlaczego zgłaszasz ten komentarz? (np. obraza, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Dlaczego zgłaszasz @{name}? (np. obraza, spam, niestosowna nazwa)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Dziękujemy! Przyjrzymy się temu.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Za dużo zgłoszeń dzisiaj. Spróbuj jutro.",
+"🚫 Blockieren": "🚫 Zablokuj",
+"⚑ Melden": "⚑ Zgłoś",
+"🚫 Du hast diese Person blockiert.": "🚫 Ta osoba jest przez ciebie zablokowana.",
+"Blockierung aufheben": "Odblokuj",
+"🚫 Blockiert ({n})": "🚫 Zablokowani ({n})",
+"Aufheben": "Odblokuj",
+"Kommentar melden": "Zgłoś komentarz"
 });

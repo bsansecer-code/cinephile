@@ -331,3 +331,17 @@
 330	synes om din bedømmelse af {titel}
 331	kommenterede {titel}:
 332	følger dig nu
+333	Bloker @{name}?\n\nI kan ikke længere se hinandens bedømmelser, lister eller kommentarer, og I følger ikke længere hinanden. @{name} får ikke besked.
+334	🚫 @{name} er blokeret
+335	✅ Blokering af @{name} ophævet
+336	Hvorfor anmelder du denne kommentar? (f.eks. fornærmelse, spam, spoiler)
+337	Hvorfor anmelder du @{name}? (f.eks. fornærmelse, spam, upassende navn)
+338	⚑ Tak! Vi kigger på det.
+339	For mange anmeldelser i dag. Prøv igen i morgen.
+340	🚫 Bloker
+341	⚑ Anmeld
+342	🚫 Du har blokeret denne person.
+343	Ophæv blokering
+344	🚫 Blokeret ({n})
+345	Ophæv
+346	Anmeld kommentar

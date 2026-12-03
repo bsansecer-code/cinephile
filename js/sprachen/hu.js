@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Még nincs újdonság. Ha valaki követ, vagy kedveli és kommenteli az értékeléseidet, itt látod.",
 "mag deine Bewertung von {titel}": "kedveli a(z) {titel} értékelésedet",
 "hat {titel} kommentiert:": "hozzászólt: {titel}:",
-"folgt dir jetzt": "mostantól követ"
+"folgt dir jetzt": "mostantól követ",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Letiltod @{name} felhasználót?\n\nNem látjátok többé egymás értékeléseit, listáit és hozzászólásait, és nem követitek tovább egymást. @{name} nem kap értesítést.",
+"🚫 @{name} ist blockiert": "🚫 @{name} letiltva",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} tiltása feloldva",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Miért jelented ezt a hozzászólást? (pl. sértés, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Miért jelented @{name} felhasználót? (pl. sértés, spam, nem megfelelő név)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Köszönjük! Megnézzük.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Ma már túl sok jelentést küldtél. Próbáld újra holnap.",
+"🚫 Blockieren": "🚫 Letiltás",
+"⚑ Melden": "⚑ Jelentés",
+"🚫 Du hast diese Person blockiert.": "🚫 Letiltottad ezt a személyt.",
+"Blockierung aufheben": "Tiltás feloldása",
+"🚫 Blockiert ({n})": "🚫 Letiltva ({n})",
+"Aufheben": "Feloldás",
+"Kommentar melden": "Hozzászólás jelentése"
 });

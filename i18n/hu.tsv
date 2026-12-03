@@ -331,3 +331,17 @@
 330	kedveli a(z) {titel} értékelésedet
 331	hozzászólt: {titel}:
 332	mostantól követ
+333	Letiltod @{name} felhasználót?\n\nNem látjátok többé egymás értékeléseit, listáit és hozzászólásait, és nem követitek tovább egymást. @{name} nem kap értesítést.
+334	🚫 @{name} letiltva
+335	✅ @{name} tiltása feloldva
+336	Miért jelented ezt a hozzászólást? (pl. sértés, spam, spoiler)
+337	Miért jelented @{name} felhasználót? (pl. sértés, spam, nem megfelelő név)
+338	⚑ Köszönjük! Megnézzük.
+339	Ma már túl sok jelentést küldtél. Próbáld újra holnap.
+340	🚫 Letiltás
+341	⚑ Jelentés
+342	🚫 Letiltottad ezt a személyt.
+343	Tiltás feloldása
+344	🚫 Letiltva ({n})
+345	Feloldás
+346	Hozzászólás jelentése

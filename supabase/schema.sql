@@ -353,3 +353,95 @@ revoke all on public.likes, public.kommentare from anon;
 alter table public.profil add column if not exists gelesen_bis timestamptz not null default now();
 create index if not exists likes_ziel_zeit_idx on public.likes (ziel_user, erstellt desc);
 create index if not exists kommentare_ziel_zeit_idx on public.kommentare (ziel_user, erstellt desc);
+
+-- 🚫 Blockieren & ⚑ Melden
+create table if not exists public.blockiert (
+  blocker uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  blockiert uuid not null references auth.users(id) on delete cascade,
+  seit timestamptz not null default now(),
+  primary key (blocker, blockiert),
+  check (blocker <> blockiert)
+);
+create index if not exists blockiert_blockiert_idx on public.blockiert (blockiert);
+alter table public.blockiert enable row level security;
+-- Nur ich sehe, wen ich blockiert habe (die blockierte Person erfährt es nicht)
+create policy "eigene lesen" on public.blockiert for select to authenticated using ((select auth.uid()) = blocker);
+create policy "selbst aufheben" on public.blockiert for delete to authenticated using ((select auth.uid()) = blocker);
+grant select, delete on public.blockiert to authenticated;
+revoke all on public.blockiert from anon;
+
+create or replace function privat.blockiert_zwischen(a uuid, b uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.blockiert x where (x.blocker = a and x.blockiert = b) or (x.blocker = b and x.blockiert = a)) $$;
+revoke execute on function privat.blockiert_zwischen(uuid, uuid) from public, anon;
+grant execute on function privat.blockiert_zwischen(uuid, uuid) to authenticated;
+
+-- Sichtbarkeit: Blockierte sehen sich gegenseitig nicht mehr
+create or replace function privat.ist_oeffentlich(u uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select u = auth.uid()
+     or (not privat.blockiert_zwischen(u, auth.uid()) and (
+          exists (select 1 from public.nutzer n where n.user_id = u and not n.privat)
+       or exists (select 1 from public.folgt f where f.follower = u and f.gefolgt = auth.uid()))) $$;
+
+drop policy if exists "alle lesen" on public.nutzer;
+create policy "alle lesen" on public.nutzer for select to authenticated
+  using (not privat.blockiert_zwischen(user_id, (select auth.uid())));
+drop policy if exists "selbst folgen" on public.folgt;
+create policy "selbst folgen" on public.folgt for insert to authenticated
+  with check ((select auth.uid()) = follower and not privat.blockiert_zwischen(gefolgt, (select auth.uid())));
+drop policy if exists "sichtbar lesen" on public.likes;
+create policy "sichtbar lesen" on public.likes for select to authenticated
+  using (privat.ist_oeffentlich(ziel_user) and not privat.blockiert_zwischen(user_id, (select auth.uid())));
+drop policy if exists "sichtbar lesen" on public.kommentare;
+create policy "sichtbar lesen" on public.kommentare for select to authenticated
+  using (privat.ist_oeffentlich(ziel_user) and not privat.blockiert_zwischen(user_id, (select auth.uid())));
+
+-- Blockieren: Sperre setzen + Folgen in beide Richtungen und Reaktionen auf meine Einträge entfernen
+create or replace function public.blockieren(p_user uuid) returns void
+  language plpgsql security definer set search_path = '' as
+$$ begin
+  if auth.uid() is null then raise exception 'Nicht angemeldet'; end if;
+  if p_user = auth.uid() then raise exception 'Du kannst dich nicht selbst blockieren'; end if;
+  insert into public.blockiert (blocker, blockiert) values (auth.uid(), p_user) on conflict do nothing;
+  delete from public.folgt where (follower = auth.uid() and gefolgt = p_user) or (follower = p_user and gefolgt = auth.uid());
+  delete from public.likes where user_id = p_user and ziel_user = auth.uid();
+  delete from public.kommentare where user_id = p_user and ziel_user = auth.uid();
+end $$;
+revoke execute on function public.blockieren(uuid) from public, anon;
+grant execute on function public.blockieren(uuid) to authenticated;
+
+-- Meldungen: nur einreichen, lesen nur im Supabase-Dashboard (Table Editor → meldungen)
+create table if not exists public.meldungen (
+  id uuid primary key default gen_random_uuid(),
+  melder uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  gemeldet uuid not null references auth.users(id) on delete cascade,
+  kommentar_id uuid references public.kommentare(id) on delete set null,
+  kommentar_text text check (char_length(kommentar_text) <= 1000),
+  grund text not null check (char_length(trim(grund)) between 1 and 500),
+  erstellt timestamptz not null default now(),
+  erledigt boolean not null default false
+);
+create index if not exists meldungen_offen_idx on public.meldungen (erledigt, erstellt desc);
+create index if not exists meldungen_melder_idx on public.meldungen (melder);
+create index if not exists meldungen_gemeldet_idx on public.meldungen (gemeldet);
+create index if not exists meldungen_kommentar_idx on public.meldungen (kommentar_id);
+alter table public.meldungen enable row level security;
+grant insert on public.meldungen to authenticated;
+revoke all on public.meldungen from anon;
+
+-- Meldungen: höchstens 20 pro Tag und Person (Zählung ohne Leserecht auf die Tabelle)
+create or replace function privat.meldungen_heute() returns bigint
+  language sql stable security definer set search_path = '' as
+$$ select count(*) from public.meldungen m where m.melder = auth.uid() and m.erstellt > now() - interval '1 day' $$;
+revoke execute on function privat.meldungen_heute() from public, anon;
+grant execute on function privat.meldungen_heute() to authenticated;
+drop policy if exists "selbst melden" on public.meldungen;
+create policy "selbst melden" on public.meldungen for insert to authenticated
+  with check ((select auth.uid()) = melder and gemeldet <> (select auth.uid()) and erledigt = false and privat.meldungen_heute() < 20);
+
+-- Namen von Leuten, die ICH blockiert habe, darf ich weiter sehen (für «Blockierung aufheben»)
+drop policy if exists "alle lesen" on public.nutzer;
+create policy "alle lesen" on public.nutzer for select to authenticated
+  using (not privat.blockiert_zwischen(user_id, (select auth.uid()))
+         or exists (select 1 from public.blockiert b where b.blocker = (select auth.uid()) and b.blockiert = user_id));

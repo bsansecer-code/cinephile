@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Још ништа ново. Кад те неко запрати или лајкује и коментарише твоје оцене, видећеш то овде.",
 "mag deine Bewertung von {titel}": "свиђа му се твоја оцена за {titel}",
 "hat {titel} kommentiert:": "коментарисао/ла је {titel}:",
-"folgt dir jetzt": "те сада прати"
+"folgt dir jetzt": "те сада прати",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Блокирати @{name}?\n\nВише нећете видети међусобне оцене, листе ни коментаре и више се нећете пратити. @{name} неће добити обавештење.",
+"🚫 @{name} ist blockiert": "🚫 @{name} је блокиран/а",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} је деблокиран/а",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Зашто пријављујеш овај коментар? (нпр. увреда, спам, спојлер)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Зашто пријављујеш @{name}? (нпр. увреда, спам, неприкладно име)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Хвала! Погледаћемо.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Превише пријава данас. Покушај сутра.",
+"🚫 Blockieren": "🚫 Блокирај",
+"⚑ Melden": "⚑ Пријави",
+"🚫 Du hast diese Person blockiert.": "🚫 Блокирао/ла си ову особу.",
+"Blockierung aufheben": "Деблокирај",
+"🚫 Blockiert ({n})": "🚫 Блокирани ({n})",
+"Aufheben": "Деблокирај",
+"Kommentar melden": "Пријави коментар"
 });

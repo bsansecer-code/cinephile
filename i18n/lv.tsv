@@ -331,3 +331,17 @@
 330	patīk tavs vērtējums: {titel}
 331	komentēja {titel}:
 332	tagad tev seko
+333	Bloķēt @{name}?\n\nJūs vairs neredzēsiet viens otra vērtējumus, sarakstus un komentārus un vairs nesekosiet viens otram. @{name} netiks informēts(-a).
+334	🚫 @{name} ir bloķēts(-a)
+335	✅ @{name} atbloķēts(-a)
+336	Kāpēc tu ziņo par šo komentāru? (piem., apvainojums, surogātpasts, spoileris)
+337	Kāpēc tu ziņo par @{name}? (piem., apvainojums, surogātpasts, nepiemērots vārds)
+338	⚑ Paldies! Mēs to pārbaudīsim.
+339	Šodien pārāk daudz ziņojumu. Mēģini rīt.
+340	🚫 Bloķēt
+341	⚑ Ziņot
+342	🚫 Tu esi bloķējis(-usi) šo cilvēku.
+343	Atbloķēt
+344	🚫 Bloķētie ({n})
+345	Atbloķēt
+346	Ziņot par komentāru

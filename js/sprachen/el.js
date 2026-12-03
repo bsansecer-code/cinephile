@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Τίποτα νέο ακόμη. Όταν κάποιος σε ακολουθήσει ή του αρέσουν και σχολιάσει τις βαθμολογίες σου, θα το δεις εδώ.",
 "mag deine Bewertung von {titel}": "του αρέσει η βαθμολογία σου για {titel}",
 "hat {titel} kommentiert:": "σχολίασε {titel}:",
-"folgt dir jetzt": "σε ακολουθεί τώρα"
+"folgt dir jetzt": "σε ακολουθεί τώρα",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Αποκλεισμός του/της @{name};\n\nΔεν θα βλέπετε πια ο ένας του άλλου τις βαθμολογίες, τις λίστες και τα σχόλια και δεν θα ακολουθείτε πια ο ένας τον άλλον. Ο/η @{name} δεν θα ειδοποιηθεί.",
+"🚫 @{name} ist blockiert": "🚫 Ο/η @{name} αποκλείστηκε",
+"✅ Blockierung von @{name} aufgehoben": "✅ Ο αποκλεισμός του/της @{name} άρθηκε",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Γιατί αναφέρεις αυτό το σχόλιο; (π.χ. προσβολή, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Γιατί αναφέρεις τον/την @{name}; (π.χ. προσβολή, spam, ακατάλληλο όνομα)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Ευχαριστούμε! Θα το εξετάσουμε.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Πάρα πολλές αναφορές σήμερα. Δοκίμασε αύριο.",
+"🚫 Blockieren": "🚫 Αποκλεισμός",
+"⚑ Melden": "⚑ Αναφορά",
+"🚫 Du hast diese Person blockiert.": "🚫 Έχεις αποκλείσει αυτό το άτομο.",
+"Blockierung aufheben": "Άρση αποκλεισμού",
+"🚫 Blockiert ({n})": "🚫 Αποκλεισμένοι ({n})",
+"Aufheben": "Άρση",
+"Kommentar melden": "Αναφορά σχολίου"
 });

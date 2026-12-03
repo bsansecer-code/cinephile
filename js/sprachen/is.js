@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ekkert nýtt enn. Þegar einhver fylgir þér eða líkar við og skrifar athugasemd við einkunnir þínar sérðu það hér.",
 "mag deine Bewertung von {titel}": "líkar við einkunn þína á {titel}",
 "hat {titel} kommentiert:": "skrifaði athugasemd við {titel}:",
-"folgt dir jetzt": "fylgir þér núna"
+"folgt dir jetzt": "fylgir þér núna",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Loka á @{name}?\n\nÞið sjáið ekki lengur einkunnir, lista eða athugasemdir hvors annars og fylgið ekki lengur hvort öðru. @{name} fær ekki tilkynningu.",
+"🚫 @{name} ist blockiert": "🚫 Lokað á @{name}",
+"✅ Blockierung von @{name} aufgehoben": "✅ Opnað fyrir @{name}",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Af hverju tilkynnir þú þessa athugasemd? (t.d. móðgun, ruslpóstur, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Af hverju tilkynnir þú @{name}? (t.d. móðgun, ruslpóstur, óviðeigandi nafn)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Takk! Við skoðum þetta.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Of margar tilkynningar í dag. Reyndu aftur á morgun.",
+"🚫 Blockieren": "🚫 Loka á",
+"⚑ Melden": "⚑ Tilkynna",
+"🚫 Du hast diese Person blockiert.": "🚫 Þú hefur lokað á þessa manneskju.",
+"Blockierung aufheben": "Opna fyrir",
+"🚫 Blockiert ({n})": "🚫 Lokað á ({n})",
+"Aufheben": "Opna",
+"Kommentar melden": "Tilkynna athugasemd"
 });

@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Inget nytt än. När någon följer dig eller gillar och kommenterar dina betyg ser du det här.",
 "mag deine Bewertung von {titel}": "gillar ditt betyg av {titel}",
 "hat {titel} kommentiert:": "kommenterade {titel}:",
-"folgt dir jetzt": "följer dig nu"
+"folgt dir jetzt": "följer dig nu",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Blockera @{name}?\n\nNi ser inte längre varandras betyg, listor eller kommentarer och följer inte längre varandra. @{name} får ingen avisering.",
+"🚫 @{name} ist blockiert": "🚫 @{name} är blockerad",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} är inte längre blockerad",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Varför anmäler du den här kommentaren? (t.ex. förolämpning, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Varför anmäler du @{name}? (t.ex. förolämpning, spam, olämpligt namn)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Tack! Vi tittar på det.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "För många anmälningar i dag. Försök igen i morgon.",
+"🚫 Blockieren": "🚫 Blockera",
+"⚑ Melden": "⚑ Anmäl",
+"🚫 Du hast diese Person blockiert.": "🚫 Du har blockerat den här personen.",
+"Blockierung aufheben": "Häv blockering",
+"🚫 Blockiert ({n})": "🚫 Blockerade ({n})",
+"Aufheben": "Häv",
+"Kommentar melden": "Anmäl kommentar"
 });

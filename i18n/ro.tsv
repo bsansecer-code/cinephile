@@ -331,3 +331,17 @@
 330	apreciază nota ta pentru {titel}
 331	a comentat la {titel}:
 332	te urmărește acum
+333	Blochezi pe @{name}?\n\nNu veți mai vedea notele, listele și comentariile celuilalt și nu vă veți mai urmări. @{name} nu va fi anunțat(ă).
+334	🚫 @{name} este blocat(ă)
+335	✅ @{name} a fost deblocat(ă)
+336	De ce raportezi acest comentariu? (de ex. insultă, spam, spoiler)
+337	De ce îl raportezi pe @{name}? (de ex. insultă, spam, nume nepotrivit)
+338	⚑ Mulțumim! Vom verifica.
+339	Prea multe raportări azi. Încearcă mâine.
+340	🚫 Blochează
+341	⚑ Raportează
+342	🚫 Ai blocat această persoană.
+343	Deblochează
+344	🚫 Blocați ({n})
+345	Deblochează
+346	Raportează comentariul

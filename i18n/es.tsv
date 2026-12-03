@@ -331,3 +331,17 @@
 330	le gusta tu valoración de {titel}
 331	ha comentado {titel}:
 332	ahora te sigue
+333	¿Bloquear a @{name}?\n\nNo veréis las valoraciones, listas ni comentarios del otro y dejaréis de seguiros. @{name} no recibirá ningún aviso.
+334	🚫 @{name} está bloqueado/a
+335	✅ @{name} desbloqueado/a
+336	¿Por qué denuncias este comentario? (p. ej. insulto, spam, spoiler)
+337	¿Por qué denuncias a @{name}? (p. ej. insulto, spam, nombre inapropiado)
+338	⚑ ¡Gracias! Lo revisaremos.
+339	Demasiadas denuncias hoy. Inténtalo mañana.
+340	🚫 Bloquear
+341	⚑ Denunciar
+342	🚫 Has bloqueado a esta persona.
+343	Desbloquear
+344	🚫 Bloqueados ({n})
+345	Desbloquear
+346	Denunciar comentario

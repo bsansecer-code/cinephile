@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Vēl nekā jauna. Kad kāds tev sāks sekot vai atzīmēs un komentēs tavus vērtējumus, tu to redzēsi šeit.",
 "mag deine Bewertung von {titel}": "patīk tavs vērtējums: {titel}",
 "hat {titel} kommentiert:": "komentēja {titel}:",
-"folgt dir jetzt": "tagad tev seko"
+"folgt dir jetzt": "tagad tev seko",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Bloķēt @{name}?\n\nJūs vairs neredzēsiet viens otra vērtējumus, sarakstus un komentārus un vairs nesekosiet viens otram. @{name} netiks informēts(-a).",
+"🚫 @{name} ist blockiert": "🚫 @{name} ir bloķēts(-a)",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} atbloķēts(-a)",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Kāpēc tu ziņo par šo komentāru? (piem., apvainojums, surogātpasts, spoileris)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Kāpēc tu ziņo par @{name}? (piem., apvainojums, surogātpasts, nepiemērots vārds)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Paldies! Mēs to pārbaudīsim.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Šodien pārāk daudz ziņojumu. Mēģini rīt.",
+"🚫 Blockieren": "🚫 Bloķēt",
+"⚑ Melden": "⚑ Ziņot",
+"🚫 Du hast diese Person blockiert.": "🚫 Tu esi bloķējis(-usi) šo cilvēku.",
+"Blockierung aufheben": "Atbloķēt",
+"🚫 Blockiert ({n})": "🚫 Bloķētie ({n})",
+"Aufheben": "Atbloķēt",
+"Kommentar melden": "Ziņot par komentāru"
 });

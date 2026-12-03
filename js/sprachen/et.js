@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Veel pole midagi uut. Kui keegi sind jälgima hakkab või su hinnanguid meeldivaks märgib ja kommenteerib, näed seda siin.",
 "mag deine Bewertung von {titel}": "meeldib sinu hinnang filmile {titel}",
 "hat {titel} kommentiert:": "kommenteeris: {titel}:",
-"folgt dir jetzt": "jälgib sind nüüd"
+"folgt dir jetzt": "jälgib sind nüüd",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Kas blokeerida @{name}?\n\nTe ei näe enam teineteise hinnanguid, nimekirju ega kommentaare ega jälgi enam teineteist. @{name} ei saa teadet.",
+"🚫 @{name} ist blockiert": "🚫 @{name} on blokeeritud",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} blokeering eemaldatud",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Miks sa sellest kommentaarist teatad? (nt solvang, rämpspost, sisu reetmine)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Miks sa kasutajast @{name} teatad? (nt solvang, rämpspost, sobimatu nimi)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Aitäh! Vaatame selle üle.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Täna liiga palju teateid. Proovi homme uuesti.",
+"🚫 Blockieren": "🚫 Blokeeri",
+"⚑ Melden": "⚑ Teata",
+"🚫 Du hast diese Person blockiert.": "🚫 Oled selle inimese blokeerinud.",
+"Blockierung aufheben": "Eemalda blokeering",
+"🚫 Blockiert ({n})": "🚫 Blokeeritud ({n})",
+"Aufheben": "Eemalda",
+"Kommentar melden": "Teata kommentaarist"
 });

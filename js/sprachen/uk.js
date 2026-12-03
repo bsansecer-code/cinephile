@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Поки нічого нового. Коли хтось підпишеться на тебе або вподобає й прокоментує твої оцінки, ти побачиш це тут.",
 "mag deine Bewertung von {titel}": "вподобав(-ла) твою оцінку {titel}",
 "hat {titel} kommentiert:": "прокоментував(-ла) {titel}:",
-"folgt dir jetzt": "тепер стежить за тобою"
+"folgt dir jetzt": "тепер стежить за тобою",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Заблокувати @{name}?\n\nВи більше не бачитимете оцінок, списків і коментарів одне одного та більше не стежитимете одне за одним. @{name} не отримає сповіщення.",
+"🚫 @{name} ist blockiert": "🚫 @{name} заблоковано",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} розблоковано",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Чому ти скаржишся на цей коментар? (напр. образа, спам, спойлер)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Чому ти скаржишся на @{name}? (напр. образа, спам, недоречне ім'я)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Дякуємо! Ми перевіримо.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Забагато скарг сьогодні. Спробуй завтра.",
+"🚫 Blockieren": "🚫 Заблокувати",
+"⚑ Melden": "⚑ Поскаржитися",
+"🚫 Du hast diese Person blockiert.": "🚫 Ти заблокував(-ла) цю людину.",
+"Blockierung aufheben": "Розблокувати",
+"🚫 Blockiert ({n})": "🚫 Заблоковані ({n})",
+"Aufheben": "Розблокувати",
+"Kommentar melden": "Поскаржитися на коментар"
 });

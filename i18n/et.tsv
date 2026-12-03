@@ -331,3 +331,17 @@
 330	meeldib sinu hinnang filmile {titel}
 331	kommenteeris: {titel}:
 332	jälgib sind nüüd
+333	Kas blokeerida @{name}?\n\nTe ei näe enam teineteise hinnanguid, nimekirju ega kommentaare ega jälgi enam teineteist. @{name} ei saa teadet.
+334	🚫 @{name} on blokeeritud
+335	✅ @{name} blokeering eemaldatud
+336	Miks sa sellest kommentaarist teatad? (nt solvang, rämpspost, sisu reetmine)
+337	Miks sa kasutajast @{name} teatad? (nt solvang, rämpspost, sobimatu nimi)
+338	⚑ Aitäh! Vaatame selle üle.
+339	Täna liiga palju teateid. Proovi homme uuesti.
+340	🚫 Blokeeri
+341	⚑ Teata
+342	🚫 Oled selle inimese blokeerinud.
+343	Eemalda blokeering
+344	🚫 Blokeeritud ({n})
+345	Eemalda
+346	Teata kommentaarist

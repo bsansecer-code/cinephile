@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Nada nuevo todavía. Cuando alguien te siga o le guste y comente tus valoraciones, lo verás aquí.",
 "mag deine Bewertung von {titel}": "le gusta tu valoración de {titel}",
 "hat {titel} kommentiert:": "ha comentado {titel}:",
-"folgt dir jetzt": "ahora te sigue"
+"folgt dir jetzt": "ahora te sigue",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "¿Bloquear a @{name}?\n\nNo veréis las valoraciones, listas ni comentarios del otro y dejaréis de seguiros. @{name} no recibirá ningún aviso.",
+"🚫 @{name} ist blockiert": "🚫 @{name} está bloqueado/a",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} desbloqueado/a",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "¿Por qué denuncias este comentario? (p. ej. insulto, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "¿Por qué denuncias a @{name}? (p. ej. insulto, spam, nombre inapropiado)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ ¡Gracias! Lo revisaremos.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Demasiadas denuncias hoy. Inténtalo mañana.",
+"🚫 Blockieren": "🚫 Bloquear",
+"⚑ Melden": "⚑ Denunciar",
+"🚫 Du hast diese Person blockiert.": "🚫 Has bloqueado a esta persona.",
+"Blockierung aufheben": "Desbloquear",
+"🚫 Blockiert ({n})": "🚫 Bloqueados ({n})",
+"Aufheben": "Desbloquear",
+"Kommentar melden": "Denunciar comentario"
 });

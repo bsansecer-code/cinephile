@@ -331,3 +331,17 @@
 330	pëlqen vlerësimin tënd për {titel}
 331	komentoi {titel}:
 332	tani të ndjek
+333	Të bllokohet @{name}?\n\nNuk do t'i shihni më vlerësimet, listat dhe komentet e njëri-tjetrit dhe nuk do ta ndiqni më njëri-tjetrin. @{name} nuk do të njoftohet.
+334	🚫 @{name} u bllokua
+335	✅ @{name} u zhbllokua
+336	Pse e raporton këtë koment? (p.sh. fyerje, spam, spoiler)
+337	Pse e raporton @{name}? (p.sh. fyerje, spam, emër i papërshtatshëm)
+338	⚑ Faleminderit! Do ta shqyrtojmë.
+339	Shumë raportime sot. Provo nesër.
+340	🚫 Blloko
+341	⚑ Raporto
+342	🚫 E ke bllokuar këtë person.
+343	Zhblloko
+344	🚫 Të bllokuar ({n})
+345	Zhblloko
+346	Raporto komentin

@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ei vielä mitään uutta. Kun joku seuraa sinua tai tykkää arvioistasi ja kommentoi niitä, näet sen täällä.",
 "mag deine Bewertung von {titel}": "tykkää arviostasi: {titel}",
 "hat {titel} kommentiert:": "kommentoi: {titel}:",
-"folgt dir jetzt": "seuraa sinua nyt"
+"folgt dir jetzt": "seuraa sinua nyt",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Estetäänkö @{name}?\n\nEtte enää näe toistenne arvioita, listoja tai kommentteja, ettekä enää seuraa toisianne. @{name} ei saa ilmoitusta.",
+"🚫 @{name} ist blockiert": "🚫 @{name} on estetty",
+"✅ Blockierung von @{name} aufgehoben": "✅ Käyttäjän @{name} esto poistettu",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Miksi ilmoitat tästä kommentista? (esim. loukkaus, roskaposti, juonipaljastus)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Miksi ilmoitat käyttäjästä @{name}? (esim. loukkaus, roskaposti, sopimaton nimi)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Kiitos! Tarkistamme asian.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Liikaa ilmoituksia tänään. Yritä huomenna uudelleen.",
+"🚫 Blockieren": "🚫 Estä",
+"⚑ Melden": "⚑ Ilmoita",
+"🚫 Du hast diese Person blockiert.": "🚫 Olet estänyt tämän henkilön.",
+"Blockierung aufheben": "Poista esto",
+"🚫 Blockiert ({n})": "🚫 Estetyt ({n})",
+"Aufheben": "Poista",
+"Kommentar melden": "Ilmoita kommentista"
 });

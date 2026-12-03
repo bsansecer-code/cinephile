@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Nimic nou încă. Când cineva te urmărește sau apreciază și comentează notele tale, vei vedea aici.",
 "mag deine Bewertung von {titel}": "apreciază nota ta pentru {titel}",
 "hat {titel} kommentiert:": "a comentat la {titel}:",
-"folgt dir jetzt": "te urmărește acum"
+"folgt dir jetzt": "te urmărește acum",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Blochezi pe @{name}?\n\nNu veți mai vedea notele, listele și comentariile celuilalt și nu vă veți mai urmări. @{name} nu va fi anunțat(ă).",
+"🚫 @{name} ist blockiert": "🚫 @{name} este blocat(ă)",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} a fost deblocat(ă)",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "De ce raportezi acest comentariu? (de ex. insultă, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "De ce îl raportezi pe @{name}? (de ex. insultă, spam, nume nepotrivit)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Mulțumim! Vom verifica.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Prea multe raportări azi. Încearcă mâine.",
+"🚫 Blockieren": "🚫 Blochează",
+"⚑ Melden": "⚑ Raportează",
+"🚫 Du hast diese Person blockiert.": "🚫 Ai blocat această persoană.",
+"Blockierung aufheben": "Deblochează",
+"🚫 Blockiert ({n})": "🚫 Blocați ({n})",
+"Aufheben": "Deblochează",
+"Kommentar melden": "Raportează comentariul"
 });

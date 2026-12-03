@@ -331,3 +331,17 @@
 330	ha messo mi piace al tuo voto di {titel}
 331	ha commentato {titel}:
 332	ha iniziato a seguirti
+333	Bloccare @{name}?\n\nNon vedrete più voti, liste e commenti l'uno dell'altro e non vi seguirete più. @{name} non riceverà notifiche.
+334	🚫 @{name} è bloccato/a
+335	✅ @{name} sbloccato/a
+336	Perché segnali questo commento? (es. insulto, spam, spoiler)
+337	Perché segnali @{name}? (es. insulto, spam, nome inappropriato)
+338	⚑ Grazie! Daremo un'occhiata.
+339	Troppe segnalazioni oggi. Riprova domani.
+340	🚫 Blocca
+341	⚑ Segnala
+342	🚫 Hai bloccato questa persona.
+343	Sblocca
+344	🚫 Bloccati ({n})
+345	Sblocca
+346	Segnala commento

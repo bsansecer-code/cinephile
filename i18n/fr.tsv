@@ -331,3 +331,17 @@
 330	aime ta note de {titel}
 331	a commenté {titel} :
 332	te suit maintenant
+333	Bloquer @{name} ?\n\nVous ne verrez plus les notes, listes et commentaires l'un de l'autre, et vous ne vous suivrez plus. @{name} ne sera pas prévenu·e.
+334	🚫 @{name} est bloqué·e
+335	✅ @{name} débloqué·e
+336	Pourquoi signales-tu ce commentaire ? (p. ex. insulte, spam, spoiler)
+337	Pourquoi signales-tu @{name} ? (p. ex. insulte, spam, nom inapproprié)
+338	⚑ Merci ! Nous allons vérifier.
+339	Trop de signalements aujourd'hui. Réessaie demain.
+340	🚫 Bloquer
+341	⚑ Signaler
+342	🚫 Tu as bloqué cette personne.
+343	Débloquer
+344	🚫 Bloqué·es ({n})
+345	Débloquer
+346	Signaler le commentaire

@@ -331,3 +331,17 @@
 330	{titel} puanını beğendi
 331	{titel} için yorum yaptı:
 332	seni takip etmeye başladı
+333	@{name} engellensin mi?\n\nBirbirinizin puanlarını, listelerini ve yorumlarını artık göremezsiniz ve birbirinizi takip etmezsiniz. @{name} bildirim almaz.
+334	🚫 @{name} engellendi
+335	✅ @{name} engeli kaldırıldı
+336	Bu yorumu neden bildiriyorsun? (ör. hakaret, spam, spoiler)
+337	@{name} kullanıcısını neden bildiriyorsun? (ör. hakaret, spam, uygunsuz ad)
+338	⚑ Teşekkürler! İnceleyeceğiz.
+339	Bugün çok fazla bildirim yaptın. Yarın tekrar dene.
+340	🚫 Engelle
+341	⚑ Bildir
+342	🚫 Bu kişiyi engelledin.
+343	Engeli kaldır
+344	🚫 Engellenenler ({n})
+345	Kaldır
+346	Yorumu bildir

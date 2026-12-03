@@ -425,5 +425,6 @@ function einstellungenProfilZeichnen() {
   });
   zeile.append(text, schalter);
   ziel.append(zeile);
+  blockiertListeZeichnen(ziel);
 }
 $('kontoKnopf').addEventListener('click', () => einstellungenProfilZeichnen());

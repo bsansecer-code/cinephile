@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Пока ничего нового. Когда кто-то подпишется на тебя или лайкнет и прокомментирует твои оценки, ты увидишь это здесь.",
 "mag deine Bewertung von {titel}": "понравилась твоя оценка {titel}",
 "hat {titel} kommentiert:": "прокомментировал(а) {titel}:",
-"folgt dir jetzt": "теперь подписан(а) на тебя"
+"folgt dir jetzt": "теперь подписан(а) на тебя",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Заблокировать @{name}?\n\nВы больше не будете видеть оценки, списки и комментарии друг друга и перестанете друг на друга подписываться. @{name} не получит уведомления.",
+"🚫 @{name} ist blockiert": "🚫 @{name} заблокирован(а)",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} разблокирован(а)",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Почему ты жалуешься на этот комментарий? (напр. оскорбление, спам, спойлер)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Почему ты жалуешься на @{name}? (напр. оскорбление, спам, неуместное имя)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Спасибо! Мы проверим.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Слишком много жалоб сегодня. Попробуй завтра.",
+"🚫 Blockieren": "🚫 Заблокировать",
+"⚑ Melden": "⚑ Пожаловаться",
+"🚫 Du hast diese Person blockiert.": "🚫 Ты заблокировал(а) этого человека.",
+"Blockierung aufheben": "Разблокировать",
+"🚫 Blockiert ({n})": "🚫 Заблокированные ({n})",
+"Aufheben": "Разблокировать",
+"Kommentar melden": "Пожаловаться на комментарий"
 });

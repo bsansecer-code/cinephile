@@ -331,3 +331,17 @@
 330	mu je všeč tvoja ocena za {titel}
 331	je komentiral/a {titel}:
 332	ti zdaj sledi
+333	Blokiram @{name}?\n\nNe boste več videli ocen, seznamov in komentarjev drug drugega in si ne boste več sledili. @{name} ne bo obveščen/a.
+334	🚫 @{name} je blokiran/a
+335	✅ @{name} je odblokiran/a
+336	Zakaj prijavljaš ta komentar? (npr. žalitev, vsiljena pošta, izdajanje vsebine)
+337	Zakaj prijavljaš @{name}? (npr. žalitev, vsiljena pošta, neprimerno ime)
+338	⚑ Hvala! Pogledali bomo.
+339	Danes preveč prijav. Poskusi jutri.
+340	🚫 Blokiraj
+341	⚑ Prijavi
+342	🚫 To osebo si blokiral/a.
+343	Odblokiraj
+344	🚫 Blokirani ({n})
+345	Odblokiraj
+346	Prijavi komentar

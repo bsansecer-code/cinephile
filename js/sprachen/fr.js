@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Rien de nouveau. Quand quelqu'un te suit ou aime et commente tes notes, tu le verras ici.",
 "mag deine Bewertung von {titel}": "aime ta note de {titel}",
 "hat {titel} kommentiert:": "a commenté {titel} :",
-"folgt dir jetzt": "te suit maintenant"
+"folgt dir jetzt": "te suit maintenant",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Bloquer @{name} ?\n\nVous ne verrez plus les notes, listes et commentaires l'un de l'autre, et vous ne vous suivrez plus. @{name} ne sera pas prévenu·e.",
+"🚫 @{name} ist blockiert": "🚫 @{name} est bloqué·e",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} débloqué·e",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Pourquoi signales-tu ce commentaire ? (p. ex. insulte, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Pourquoi signales-tu @{name} ? (p. ex. insulte, spam, nom inapproprié)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Merci ! Nous allons vérifier.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Trop de signalements aujourd'hui. Réessaie demain.",
+"🚫 Blockieren": "🚫 Bloquer",
+"⚑ Melden": "⚑ Signaler",
+"🚫 Du hast diese Person blockiert.": "🚫 Tu as bloqué cette personne.",
+"Blockierung aufheben": "Débloquer",
+"🚫 Blockiert ({n})": "🚫 Bloqué·es ({n})",
+"Aufheben": "Débloquer",
+"Kommentar melden": "Signaler le commentaire"
 });

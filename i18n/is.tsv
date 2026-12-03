@@ -331,3 +331,17 @@
 330	líkar við einkunn þína á {titel}
 331	skrifaði athugasemd við {titel}:
 332	fylgir þér núna
+333	Loka á @{name}?\n\nÞið sjáið ekki lengur einkunnir, lista eða athugasemdir hvors annars og fylgið ekki lengur hvort öðru. @{name} fær ekki tilkynningu.
+334	🚫 Lokað á @{name}
+335	✅ Opnað fyrir @{name}
+336	Af hverju tilkynnir þú þessa athugasemd? (t.d. móðgun, ruslpóstur, spoiler)
+337	Af hverju tilkynnir þú @{name}? (t.d. móðgun, ruslpóstur, óviðeigandi nafn)
+338	⚑ Takk! Við skoðum þetta.
+339	Of margar tilkynningar í dag. Reyndu aftur á morgun.
+340	🚫 Loka á
+341	⚑ Tilkynna
+342	🚫 Þú hefur lokað á þessa manneskju.
+343	Opna fyrir
+344	🚫 Lokað á ({n})
+345	Opna
+346	Tilkynna athugasemd

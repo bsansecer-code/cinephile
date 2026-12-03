@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Zatiaľ nič nové. Keď ťa niekto začne sledovať alebo ocení a okomentuje tvoje hodnotenia, uvidíš to tu.",
 "mag deine Bewertung von {titel}": "sa páči tvoje hodnotenie {titel}",
 "hat {titel} kommentiert:": "okomentoval(a) {titel}:",
-"folgt dir jetzt": "ťa teraz sleduje"
+"folgt dir jetzt": "ťa teraz sleduje",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Zablokovať @{name}?\n\nUž neuvidíte svoje hodnotenia, zoznamy ani komentáre a prestanete sa sledovať. @{name} sa to nedozvie.",
+"🚫 @{name} ist blockiert": "🚫 @{name} je zablokovaný/á",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} odblokovaný/á",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Prečo nahlasuješ tento komentár? (napr. urážka, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Prečo nahlasuješ @{name}? (napr. urážka, spam, nevhodné meno)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Ďakujeme! Pozrieme sa na to.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Dnes už priveľa nahlásení. Skús to zajtra.",
+"🚫 Blockieren": "🚫 Zablokovať",
+"⚑ Melden": "⚑ Nahlásiť",
+"🚫 Du hast diese Person blockiert.": "🚫 Túto osobu si zablokoval(a).",
+"Blockierung aufheben": "Odblokovať",
+"🚫 Blockiert ({n})": "🚫 Zablokovaní ({n})",
+"Aufheben": "Odblokovať",
+"Kommentar melden": "Nahlásiť komentár"
 });

@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Kol kas nieko naujo. Kai kas nors pradės tave sekti ar pamėgs ir pakomentuos tavo įvertinimus, pamatysi tai čia.",
 "mag deine Bewertung von {titel}": "patinka tavo įvertinimas: {titel}",
 "hat {titel} kommentiert:": "pakomentavo {titel}:",
-"folgt dir jetzt": "dabar tave seka"
+"folgt dir jetzt": "dabar tave seka",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Blokuoti @{name}?\n\nNebematysite vienas kito įvertinimų, sąrašų ir komentarų ir nebesekite vienas kito. @{name} nebus informuotas(-a).",
+"🚫 @{name} ist blockiert": "🚫 @{name} užblokuotas(-a)",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} atblokuotas(-a)",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Kodėl pranešai apie šį komentarą? (pvz., įžeidimas, šlamštas, siužeto atskleidimas)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Kodėl pranešai apie @{name}? (pvz., įžeidimas, šlamštas, netinkamas vardas)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Ačiū! Peržiūrėsime.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Šiandien per daug pranešimų. Bandyk rytoj.",
+"🚫 Blockieren": "🚫 Blokuoti",
+"⚑ Melden": "⚑ Pranešti",
+"🚫 Du hast diese Person blockiert.": "🚫 Šį žmogų užblokavai.",
+"Blockierung aufheben": "Atblokuoti",
+"🚫 Blockiert ({n})": "🚫 Užblokuoti ({n})",
+"Aufheben": "Atblokuoti",
+"Kommentar melden": "Pranešti apie komentarą"
 });

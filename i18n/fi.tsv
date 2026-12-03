@@ -331,3 +331,17 @@
 330	tykkää arviostasi: {titel}
 331	kommentoi: {titel}:
 332	seuraa sinua nyt
+333	Estetäänkö @{name}?\n\nEtte enää näe toistenne arvioita, listoja tai kommentteja, ettekä enää seuraa toisianne. @{name} ei saa ilmoitusta.
+334	🚫 @{name} on estetty
+335	✅ Käyttäjän @{name} esto poistettu
+336	Miksi ilmoitat tästä kommentista? (esim. loukkaus, roskaposti, juonipaljastus)
+337	Miksi ilmoitat käyttäjästä @{name}? (esim. loukkaus, roskaposti, sopimaton nimi)
+338	⚑ Kiitos! Tarkistamme asian.
+339	Liikaa ilmoituksia tänään. Yritä huomenna uudelleen.
+340	🚫 Estä
+341	⚑ Ilmoita
+342	🚫 Olet estänyt tämän henkilön.
+343	Poista esto
+344	🚫 Estetyt ({n})
+345	Poista
+346	Ilmoita kommentista

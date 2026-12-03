@@ -331,3 +331,17 @@
 330	patinka tavo įvertinimas: {titel}
 331	pakomentavo {titel}:
 332	dabar tave seka
+333	Blokuoti @{name}?\n\nNebematysite vienas kito įvertinimų, sąrašų ir komentarų ir nebesekite vienas kito. @{name} nebus informuotas(-a).
+334	🚫 @{name} užblokuotas(-a)
+335	✅ @{name} atblokuotas(-a)
+336	Kodėl pranešai apie šį komentarą? (pvz., įžeidimas, šlamštas, siužeto atskleidimas)
+337	Kodėl pranešai apie @{name}? (pvz., įžeidimas, šlamštas, netinkamas vardas)
+338	⚑ Ačiū! Peržiūrėsime.
+339	Šiandien per daug pranešimų. Bandyk rytoj.
+340	🚫 Blokuoti
+341	⚑ Pranešti
+342	🚫 Šį žmogų užblokavai.
+343	Atblokuoti
+344	🚫 Užblokuoti ({n})
+345	Atblokuoti
+346	Pranešti apie komentarą

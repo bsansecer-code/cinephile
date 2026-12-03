@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ende asgjë e re. Kur dikush të ndjek ose pëlqen dhe komenton vlerësimet e tua, do ta shohësh këtu.",
 "mag deine Bewertung von {titel}": "pëlqen vlerësimin tënd për {titel}",
 "hat {titel} kommentiert:": "komentoi {titel}:",
-"folgt dir jetzt": "tani të ndjek"
+"folgt dir jetzt": "tani të ndjek",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Të bllokohet @{name}?\n\nNuk do t'i shihni më vlerësimet, listat dhe komentet e njëri-tjetrit dhe nuk do ta ndiqni më njëri-tjetrin. @{name} nuk do të njoftohet.",
+"🚫 @{name} ist blockiert": "🚫 @{name} u bllokua",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} u zhbllokua",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Pse e raporton këtë koment? (p.sh. fyerje, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Pse e raporton @{name}? (p.sh. fyerje, spam, emër i papërshtatshëm)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Faleminderit! Do ta shqyrtojmë.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Shumë raportime sot. Provo nesër.",
+"🚫 Blockieren": "🚫 Blloko",
+"⚑ Melden": "⚑ Raporto",
+"🚫 Du hast diese Person blockiert.": "🚫 E ke bllokuar këtë person.",
+"Blockierung aufheben": "Zhblloko",
+"🚫 Blockiert ({n})": "🚫 Të bllokuar ({n})",
+"Aufheben": "Zhblloko",
+"Kommentar melden": "Raporto komentin"
 });

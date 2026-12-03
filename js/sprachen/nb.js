@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ikke noe nytt ennå. Når noen følger deg eller liker og kommenterer vurderingene dine, ser du det her.",
 "mag deine Bewertung von {titel}": "liker vurderingen din av {titel}",
 "hat {titel} kommentiert:": "kommenterte {titel}:",
-"folgt dir jetzt": "følger deg nå"
+"folgt dir jetzt": "følger deg nå",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Blokkere @{name}?\n\nDere ser ikke lenger hverandres vurderinger, lister eller kommentarer, og dere følger ikke lenger hverandre. @{name} blir ikke varslet.",
+"🚫 @{name} ist blockiert": "🚫 @{name} er blokkert",
+"✅ Blockierung von @{name} aufgehoben": "✅ Blokkering av @{name} opphevet",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Hvorfor rapporterer du denne kommentaren? (f.eks. fornærmelse, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Hvorfor rapporterer du @{name}? (f.eks. fornærmelse, spam, upassende navn)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Takk! Vi ser på det.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "For mange rapporter i dag. Prøv igjen i morgen.",
+"🚫 Blockieren": "🚫 Blokker",
+"⚑ Melden": "⚑ Rapporter",
+"🚫 Du hast diese Person blockiert.": "🚫 Du har blokkert denne personen.",
+"Blockierung aufheben": "Opphev blokkering",
+"🚫 Blockiert ({n})": "🚫 Blokkert ({n})",
+"Aufheben": "Opphev",
+"Kommentar melden": "Rapporter kommentar"
 });

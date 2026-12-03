@@ -102,6 +102,12 @@ async function personOeffnen(userId) {
   const inhalt = ebeneOeffnen();
   inhalt.append(element('div', 'meldung', t('⏳ Lade Profil …')));
   try {
+    if (userId !== ichId && await istBlockiert(userId)) {
+      const [n] = await pruefen(sb.from('nutzer').select('name').eq('user_id', userId));
+      inhalt.innerHTML = '';
+      inhalt.append(element('div', 'profilName', '@' + (n ? n.name : '?')));
+      return blockiertAnzeigen(inhalt, userId, n ? n.name : '?');
+    }
     const [[p], ihre, folgerAnzahl, ichFolge, ihreListen, folgtMir] = await Promise.all([
       pruefen(sb.from('nutzer').select('*').eq('user_id', userId)),
       pruefen(sb.from('gesehen').select('*').eq('user_id', userId).order('datum', { ascending: false })),
@@ -134,7 +140,7 @@ async function personOeffnen(userId) {
         folgenKnopf.className = folgeIch ? 'nebenKnopf' : 'grosserKnopf';
       } catch (f) { toast('❌ ' + f.message); }
     });
-    if (userId !== ichId) inhalt.append(folgenKnopf);
+    if (userId !== ichId) inhalt.append(folgenKnopf, schutzKnoepfe(userId, p.name, () => personOeffnen(userId)));
 
     if (p.privat && userId !== ichId && !folgtMir.length) {
       const box = element('div', 'meldung', t('🔒 Dieses Profil ist privat.'));

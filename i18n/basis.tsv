@@ -331,3 +331,17 @@
 330	mag deine Bewertung von {titel}	liked your rating of {titel}
 331	hat {titel} kommentiert:	commented on {titel}:
 332	folgt dir jetzt	started following you
+333	@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.	Block @{name}?\n\nYou won't see each other's ratings, lists or comments anymore, and you'll no longer follow each other. @{name} won't be notified.
+334	🚫 @{name} ist blockiert	🚫 @{name} is blocked
+335	✅ Blockierung von @{name} aufgehoben	✅ @{name} unblocked
+336	Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)	Why are you reporting this comment? (e.g. insult, spam, spoiler)
+337	Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)	Why are you reporting @{name}? (e.g. insult, spam, inappropriate name)
+338	⚑ Danke! Wir schauen uns das an.	⚑ Thanks! We'll take a look.
+339	Zu viele Meldungen heute. Versuch es morgen wieder.	Too many reports today. Please try again tomorrow.
+340	🚫 Blockieren	🚫 Block
+341	⚑ Melden	⚑ Report
+342	🚫 Du hast diese Person blockiert.	🚫 You have blocked this person.
+343	Blockierung aufheben	Unblock
+344	🚫 Blockiert ({n})	🚫 Blocked ({n})
+345	Aufheben	Unblock
+346	Kommentar melden	Report comment

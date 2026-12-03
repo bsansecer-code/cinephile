@@ -332,5 +332,19 @@ spracheGeladen({
 "Noch nichts Neues. Wenn dir jemand folgt oder deine Bewertungen liked und kommentiert, siehst du es hier.": "Ancora niente di nuovo. Quando qualcuno ti segue o mette mi piace e commenta i tuoi voti, lo vedrai qui.",
 "mag deine Bewertung von {titel}": "ha messo mi piace al tuo voto di {titel}",
 "hat {titel} kommentiert:": "ha commentato {titel}:",
-"folgt dir jetzt": "ha iniziato a seguirti"
+"folgt dir jetzt": "ha iniziato a seguirti",
+"@{name} blockieren?\n\nIhr seht eure Bewertungen, Listen und Kommentare gegenseitig nicht mehr, und ihr folgt euch nicht mehr. @{name} wird nicht benachrichtigt.": "Bloccare @{name}?\n\nNon vedrete più voti, liste e commenti l'uno dell'altro e non vi seguirete più. @{name} non riceverà notifiche.",
+"🚫 @{name} ist blockiert": "🚫 @{name} è bloccato/a",
+"✅ Blockierung von @{name} aufgehoben": "✅ @{name} sbloccato/a",
+"Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)": "Perché segnali questo commento? (es. insulto, spam, spoiler)",
+"Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)": "Perché segnali @{name}? (es. insulto, spam, nome inappropriato)",
+"⚑ Danke! Wir schauen uns das an.": "⚑ Grazie! Daremo un'occhiata.",
+"Zu viele Meldungen heute. Versuch es morgen wieder.": "Troppe segnalazioni oggi. Riprova domani.",
+"🚫 Blockieren": "🚫 Blocca",
+"⚑ Melden": "⚑ Segnala",
+"🚫 Du hast diese Person blockiert.": "🚫 Hai bloccato questa persona.",
+"Blockierung aufheben": "Sblocca",
+"🚫 Blockiert ({n})": "🚫 Bloccati ({n})",
+"Aufheben": "Sblocca",
+"Kommentar melden": "Segnala commento"
 });
