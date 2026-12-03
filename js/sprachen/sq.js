@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Pa vlerësim",
 "Weil du „{titel}“ {sterne} gegeben hast": "Sepse i dhe {sterne} «{titel}»",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Këtë e shohin vetëm njerëzit që ndjek.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vlerësimet i shohin vetëm njerëzit që ndjek @{name}."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vlerësimet i shohin vetëm njerëzit që ndjek @{name}.",
+"Datei konnte nicht gelesen werden.": "Skedari nuk mund të lexohej.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Nuk u gjet asnjë film. Zgjidh skedarin ZIP nga eksporti i Letterboxd.",
+"📥 Import von Letterboxd": "📥 Import nga Letterboxd",
+"Lese Dateien …": "Po lexohen skedarët …",
+"Gleiche Titel ab: {a} von {b}": "Po përputhen titujt: {a} nga {b}",
+"Speichere …": "Po ruhet …",
+"✅ Import fertig": "✅ Importi përfundoi",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "U importuan {g} tituj të parë dhe {m} tituj për t'u parë.",
+"Nicht gefunden ({n})": "Nuk u gjetën ({n})",
+"Zum Profil": "Te profili",
+"Du kommst von Letterboxd?": "Vjen nga Letterboxd?",
+"📥 Alles importieren": "📥 Importo gjithçka",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Nuk ka lidhje interneti. Provo sërish pas pak.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Jashtë linje – po sheh të dhëna të ruajtura",
+"✅ Wieder online": "✅ Sërish në linjë",
+"📥 Von Letterboxd importieren": "📥 Importo nga Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Në Letterboxd: Settings → Import & Export → Export Your Data. Pastaj zgjidh këtu skedarin ZIP."
 });

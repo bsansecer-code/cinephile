@@ -295,3 +295,20 @@
 294	Sepse i dhe {sterne} «{titel}»
 295	🔒 Këtë e shohin vetëm njerëzit që ndjek.
 296	Vlerësimet i shohin vetëm njerëzit që ndjek @{name}.
+297	Skedari nuk mund të lexohej.
+298	Nuk u gjet asnjë film. Zgjidh skedarin ZIP nga eksporti i Letterboxd.
+299	📥 Import nga Letterboxd
+300	Po lexohen skedarët …
+301	Po përputhen titujt: {a} nga {b}
+302	Po ruhet …
+303	✅ Importi përfundoi
+304	U importuan {g} tituj të parë dhe {m} tituj për t'u parë.
+305	Nuk u gjetën ({n})
+306	Te profili
+307	Vjen nga Letterboxd?
+308	📥 Importo gjithçka
+309	📴 Nuk ka lidhje interneti. Provo sërish pas pak.
+310	📴 Jashtë linje – po sheh të dhëna të ruajtura
+311	✅ Sërish në linjë
+312	📥 Importo nga Letterboxd
+313	Në Letterboxd: Settings → Import & Export → Export Your Data. Pastaj zgjidh këtu skedarin ZIP.

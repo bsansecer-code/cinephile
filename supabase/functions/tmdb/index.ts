@@ -58,6 +58,7 @@ async function aktionAusfuehren(p: any, db: any) {
     if (p.aktion === 'person') return json(await person(Number(p.id)));
     if (p.aktion === 'start') return json({ titel: await startTitel() });
     if (p.aktion === 'anbieter') return json({ anbieter: await anbieterListe(land) });
+    if (p.aktion === 'abgleich') return json({ treffer: await abgleich(p.liste) });
     if (p.aktion === 'verfuegbarkeit') return json({ verfuegbar: await verfuegbarkeit(p.titel, land, dienste) });
     return json({ fehler: 'Unbekannte Aktion' }, 400);
   } catch (err) {
@@ -390,4 +391,33 @@ async function soundtrack(titel: string, originaltitel: string) {
   const passt = (a: any) => a.name.toLowerCase().includes(klein) && /soundtrack|score|music from|original/i.test(a.name);
   const album = alben.find(passt) || alben.find((a: any) => a.name.toLowerCase().includes(klein)) || null;
   return { album: album ? { id: album.id, name: album.name } : null };
+}
+
+// 📥 Import (z.B. Letterboxd): Titel + Jahr → TMDB-Film. Höchstens 40 pro Anfrage.
+async function abgleich(liste: any) {
+  if (!Array.isArray(liste)) return [];
+  const eintraege = liste.slice(0, 40).map((x: any) => ({
+    name: String(x && x.name || '').slice(0, 200).trim(),
+    jahr: /^\d{4}$/.test(String(x && x.jahr || '')) ? String(x.jahr) : '',
+  }));
+  return await Promise.all(eintraege.map(async (e: any) => {
+    if (!e.name) return null;
+    try {
+      const q = '/search/movie?language=de-DE&include_adult=false&query=' + encodeURIComponent(e.name);
+      let d = e.jahr ? await tmdb(q + '&primary_release_year=' + e.jahr) : { results: [] };
+      if (!(d.results || []).length && e.jahr) d = await tmdb(q + '&year=' + e.jahr);
+      if (!(d.results || []).length) d = await tmdb(q);
+      // Bester Treffer: genau gleicher Name zuerst, sonst der bekannteste (nicht «Making of …»)
+      const norm = (x: string) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+      const punkte = (x: any) => (norm(x.title) === norm(e.name) || norm(x.original_title) === norm(e.name) ? 1e7 : 0) + (x.vote_count || 0);
+      let r = (d.results || []).slice(0, 10).sort((a: any, b: any) => punkte(b) - punkte(a))[0];
+      // Ohne Treffer als Film: vielleicht eine Serie (Letterboxd kennt Miniserien)
+      if (!r) {
+        const s = await tmdb('/search/tv?language=de-DE&query=' + encodeURIComponent(e.name) + (e.jahr ? '&first_air_date_year=' + e.jahr : ''));
+        const sr = (s.results || [])[0];
+        return sr ? { id: sr.id, typ: 'serie', titel: sr.name, jahr: jahrVon(sr), poster: sr.poster_path || '' } : null;
+      }
+      return { id: r.id, typ: 'film', titel: r.title, jahr: jahrVon(r), poster: r.poster_path || '' };
+    } catch (_) { return null; }
+  }));
 }

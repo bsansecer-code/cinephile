@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Senza voto",
 "Weil du „{titel}“ {sterne} gegeben hast": "Perché hai dato {sterne} a «{titel}»",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Solo le persone che segui possono vederlo.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Solo le persone seguite da @{name} vedono i voti."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Solo le persone seguite da @{name} vedono i voti.",
+"Datei konnte nicht gelesen werden.": "Impossibile leggere il file.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Nessun film trovato. Scegli il file ZIP dell'esportazione di Letterboxd.",
+"📥 Import von Letterboxd": "📥 Importa da Letterboxd",
+"Lese Dateien …": "Lettura dei file …",
+"Gleiche Titel ab: {a} von {b}": "Abbinamento titoli: {a} di {b}",
+"Speichere …": "Salvataggio …",
+"✅ Import fertig": "✅ Importazione completata",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "{g} titoli visti e {m} titoli da vedere importati.",
+"Nicht gefunden ({n})": "Non trovati ({n})",
+"Zum Profil": "Al profilo",
+"Du kommst von Letterboxd?": "Arrivi da Letterboxd?",
+"📥 Alles importieren": "📥 Importa tutto",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Nessuna connessione Internet. Riprova tra un attimo.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Offline – vedi i dati salvati",
+"✅ Wieder online": "✅ Di nuovo online",
+"📥 Von Letterboxd importieren": "📥 Importa da Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Su Letterboxd: Settings → Import & Export → Export Your Data. Poi scegli qui il file ZIP."
 });

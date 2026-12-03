@@ -295,3 +295,20 @@
 294	Bo dałeś {sterne} dla „{titel}”
 295	🔒 Widzą to tylko osoby, które obserwujesz.
 296	Oceny widzą tylko osoby obserwowane przez @{name}.
+297	Nie udało się odczytać pliku.
+298	Nie znaleziono filmów. Wybierz plik ZIP z eksportu Letterboxd.
+299	📥 Import z Letterboxd
+300	Odczytywanie plików …
+301	Dopasowywanie tytułów: {a} z {b}
+302	Zapisywanie …
+303	✅ Import zakończony
+304	Zaimportowano {g} obejrzanych tytułów i {m} z listy do obejrzenia.
+305	Nie znaleziono ({n})
+306	Do profilu
+307	Przychodzisz z Letterboxd?
+308	📥 Importuj wszystko
+309	📴 Brak połączenia z internetem. Spróbuj ponownie za chwilę.
+310	📴 Offline – widzisz zapisane dane
+311	✅ Znowu online
+312	📥 Importuj z Letterboxd
+313	W Letterboxd: Settings → Import & Export → Export Your Data. Potem wybierz tutaj plik ZIP.

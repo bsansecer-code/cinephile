@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Bez vērtējuma",
 "Weil du „{titel}“ {sterne} gegeben hast": "Jo tu devi „{titel}” {sterne}",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 To redz tikai cilvēki, kam tu seko.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vērtējumus redz tikai cilvēki, kam seko @{name}."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vērtējumus redz tikai cilvēki, kam seko @{name}.",
+"Datei konnte nicht gelesen werden.": "Failu neizdevās nolasīt.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Filmas netika atrastas. Izvēlies ZIP failu no Letterboxd eksporta.",
+"📥 Import von Letterboxd": "📥 Imports no Letterboxd",
+"Lese Dateien …": "Nolasu failus …",
+"Gleiche Titel ab: {a} von {b}": "Saskaņoju nosaukumus: {a} no {b}",
+"Speichere …": "Saglabāju …",
+"✅ Import fertig": "✅ Imports pabeigts",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "Importēti {g} skatīti nosaukumi un {m} nosaukumi no skatīšanās saraksta.",
+"Nicht gefunden ({n})": "Nav atrasts ({n})",
+"Zum Profil": "Uz profilu",
+"Du kommst von Letterboxd?": "Nāc no Letterboxd?",
+"📥 Alles importieren": "📥 Importēt visu",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Nav interneta savienojuma. Pamēģini vēlreiz pēc brīža.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Bezsaistē – tu redzi saglabātos datus",
+"✅ Wieder online": "✅ Atkal tiešsaistē",
+"📥 Von Letterboxd importieren": "📥 Importēt no Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd: Settings → Import & Export → Export Your Data. Pēc tam šeit izvēlies ZIP failu."
 });

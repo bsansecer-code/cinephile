@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Uten vurdering",
 "Weil du „{titel}“ {sterne} gegeben hast": "Fordi du ga «{titel}» {sterne}",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Bare personer du følger, kan se dette.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Bare personer som @{name} følger, ser vurderingene."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Bare personer som @{name} følger, ser vurderingene.",
+"Datei konnte nicht gelesen werden.": "Kunne ikke lese filen.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Fant ingen filmer. Velg ZIP-filen fra Letterboxd-eksporten din.",
+"📥 Import von Letterboxd": "📥 Import fra Letterboxd",
+"Lese Dateien …": "Leser filer …",
+"Gleiche Titel ab: {a} von {b}": "Matcher titler: {a} av {b}",
+"Speichere …": "Lagrer …",
+"✅ Import fertig": "✅ Import ferdig",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "{g} sette titler og {m} titler på se-listen importert.",
+"Nicht gefunden ({n})": "Ikke funnet ({n})",
+"Zum Profil": "Til profilen",
+"Du kommst von Letterboxd?": "Kommer du fra Letterboxd?",
+"📥 Alles importieren": "📥 Importer alt",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Ingen internettforbindelse. Prøv igjen om litt.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Frakoblet – du ser lagrede data",
+"✅ Wieder online": "✅ På nett igjen",
+"📥 Von Letterboxd importieren": "📥 Importer fra Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "På Letterboxd: Settings → Import & Export → Export Your Data. Velg deretter ZIP-filen her."
 });

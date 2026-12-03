@@ -295,3 +295,20 @@
 294	Fordi du ga «{titel}» {sterne}
 295	🔒 Bare personer du følger, kan se dette.
 296	Bare personer som @{name} følger, ser vurderingene.
+297	Kunne ikke lese filen.
+298	Fant ingen filmer. Velg ZIP-filen fra Letterboxd-eksporten din.
+299	📥 Import fra Letterboxd
+300	Leser filer …
+301	Matcher titler: {a} av {b}
+302	Lagrer …
+303	✅ Import ferdig
+304	{g} sette titler og {m} titler på se-listen importert.
+305	Ikke funnet ({n})
+306	Til profilen
+307	Kommer du fra Letterboxd?
+308	📥 Importer alt
+309	📴 Ingen internettforbindelse. Prøv igjen om litt.
+310	📴 Frakoblet – du ser lagrede data
+311	✅ På nett igjen
+312	📥 Importer fra Letterboxd
+313	På Letterboxd: Settings → Import & Export → Export Your Data. Velg deretter ZIP-filen her.

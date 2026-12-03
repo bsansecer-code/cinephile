@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Puansız",
 "Weil du „{titel}“ {sterne} gegeben hast": "Çünkü “{titel}” yapımına {sterne} verdin",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Bunu yalnızca takip ettiğin kişiler görür.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Puanları yalnızca @{name} kullanıcısının takip ettiği kişiler görür."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Puanları yalnızca @{name} kullanıcısının takip ettiği kişiler görür.",
+"Datei konnte nicht gelesen werden.": "Dosya okunamadı.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Film bulunamadı. Letterboxd dışa aktarımındaki ZIP dosyasını seç.",
+"📥 Import von Letterboxd": "📥 Letterboxd'dan içe aktar",
+"Lese Dateien …": "Dosyalar okunuyor …",
+"Gleiche Titel ab: {a} von {b}": "Başlıklar eşleştiriliyor: {a} / {b}",
+"Speichere …": "Kaydediliyor …",
+"✅ Import fertig": "✅ İçe aktarma tamamlandı",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "{g} izlenen yapım ve izleme listesinden {m} yapım aktarıldı.",
+"Nicht gefunden ({n})": "Bulunamadı ({n})",
+"Zum Profil": "Profile git",
+"Du kommst von Letterboxd?": "Letterboxd'dan mı geliyorsun?",
+"📥 Alles importieren": "📥 Hepsini içe aktar",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 İnternet bağlantısı yok. Birazdan tekrar dene.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Çevrimdışı – kayıtlı verileri görüyorsun",
+"✅ Wieder online": "✅ Yeniden çevrimiçi",
+"📥 Von Letterboxd importieren": "📥 Letterboxd'dan içe aktar",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd'da: Settings → Import & Export → Export Your Data. Sonra ZIP dosyasını burada seç."
 });

@@ -295,3 +295,20 @@
 294	Because you gave “{titel}” {sterne}
 295	🔒 Only people you follow can see this.
 296	Only people @{name} follows can see the ratings.
+297	Could not read the file.
+298	No films found. Choose the ZIP file from your Letterboxd export.
+299	📥 Import from Letterboxd
+300	Reading files …
+301	Matching titles: {a} of {b}
+302	Saving …
+303	✅ Import complete
+304	{g} watched titles and {m} watchlist titles imported.
+305	Not found ({n})
+306	Go to profile
+307	Coming from Letterboxd?
+308	📥 Import everything
+309	📴 No internet connection. Please try again in a moment.
+310	📴 Offline – you're seeing saved data
+311	✅ Back online
+312	📥 Import from Letterboxd
+313	On Letterboxd: Settings → Import & Export → Export Your Data. Then choose the ZIP file here.

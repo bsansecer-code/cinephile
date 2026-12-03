@@ -295,3 +295,20 @@
 294	Sest andsid „{titel}“ hindeks {sterne}
 295	🔒 Seda näevad ainult inimesed, keda jälgid.
 296	Hinnanguid näevad ainult inimesed, keda @{name} jälgib.
+297	Faili ei õnnestunud lugeda.
+298	Filme ei leitud. Vali Letterboxdi ekspordi ZIP-fail.
+299	📥 Import Letterboxdist
+300	Loen faile …
+301	Sobitan pealkirju: {a}/{b}
+302	Salvestan …
+303	✅ Import valmis
+304	Imporditi {g} vaadatud pealkirja ja {m} vaatamisnimekirja pealkirja.
+305	Ei leitud ({n})
+306	Profiili
+307	Tuled Letterboxdist?
+308	📥 Impordi kõik
+309	📴 Internetiühendus puudub. Proovi kohe uuesti.
+310	📴 Võrguühenduseta – näed salvestatud andmeid
+311	✅ Taas võrgus
+312	📥 Impordi Letterboxdist
+313	Letterboxdis: Settings → Import & Export → Export Your Data. Seejärel vali siin ZIP-fail.

@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Bez ocjene",
 "Weil du „{titel}“ {sterne} gegeben hast": "Jer si dao/la {sterne} naslovu „{titel}“",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Ovo vide samo ljudi koje pratiš.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Ocjene vide samo ljudi koje @{name} prati."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Ocjene vide samo ljudi koje @{name} prati.",
+"Datei konnte nicht gelesen werden.": "Datoteku nije moguće pročitati.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Nisu pronađeni filmovi. Odaberi ZIP datoteku iz Letterboxd izvoza.",
+"📥 Import von Letterboxd": "📥 Uvoz iz Letterboxda",
+"Lese Dateien …": "Čitam datoteke …",
+"Gleiche Titel ab: {a} von {b}": "Uparujem naslove: {a} od {b}",
+"Speichere …": "Spremam …",
+"✅ Import fertig": "✅ Uvoz je gotov",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "Uvezeno {g} pogledanih naslova i {m} naslova s liste za gledanje.",
+"Nicht gefunden ({n})": "Nije pronađeno ({n})",
+"Zum Profil": "Na profil",
+"Du kommst von Letterboxd?": "Dolaziš s Letterboxda?",
+"📥 Alles importieren": "📥 Uvezi sve",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Nema internet veze. Pokušaj ponovo za trenutak.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Van mreže – vidiš spremljene podatke",
+"✅ Wieder online": "✅ Ponovo na mreži",
+"📥 Von Letterboxd importieren": "📥 Uvezi iz Letterboxda",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Na Letterboxdu: Settings → Import & Export → Export Your Data. Zatim ovdje odaberi ZIP datoteku."
 });

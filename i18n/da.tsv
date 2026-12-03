@@ -295,3 +295,20 @@
 294	Fordi du gav “{titel}” {sterne}
 295	🔒 Kun personer, du følger, kan se dette.
 296	Kun personer, som @{name} følger, kan se bedømmelserne.
+297	Filen kunne ikke læses.
+298	Ingen film fundet. Vælg ZIP-filen fra din Letterboxd-eksport.
+299	📥 Import fra Letterboxd
+300	Læser filer …
+301	Matcher titler: {a} af {b}
+302	Gemmer …
+303	✅ Import færdig
+304	{g} sete titler og {m} titler på se-listen importeret.
+305	Ikke fundet ({n})
+306	Til profilen
+307	Kommer du fra Letterboxd?
+308	📥 Importér alt
+309	📴 Ingen internetforbindelse. Prøv igen om lidt.
+310	📴 Offline – du ser gemte data
+311	✅ Online igen
+312	📥 Importér fra Letterboxd
+313	På Letterboxd: Settings → Import & Export → Export Your Data. Vælg derefter ZIP-filen her.

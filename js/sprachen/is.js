@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Án einkunnar",
 "Weil du „{titel}“ {sterne} gegeben hast": "Af því að þú gafst „{titel}“ {sterne}",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Aðeins fólk sem þú fylgir sér þetta.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Aðeins fólk sem @{name} fylgir sér einkunnirnar."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Aðeins fólk sem @{name} fylgir sér einkunnirnar.",
+"Datei konnte nicht gelesen werden.": "Ekki tókst að lesa skrána.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Engar myndir fundust. Veldu ZIP-skrána úr Letterboxd-útflutningnum.",
+"📥 Import von Letterboxd": "📥 Innflutningur frá Letterboxd",
+"Lese Dateien …": "Les skrár …",
+"Gleiche Titel ab: {a} von {b}": "Para titla: {a} af {b}",
+"Speichere …": "Vista …",
+"✅ Import fertig": "✅ Innflutningi lokið",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "{g} séðir titlar og {m} titlar á áhorfslista fluttir inn.",
+"Nicht gefunden ({n})": "Fannst ekki ({n})",
+"Zum Profil": "Á prófílinn",
+"Du kommst von Letterboxd?": "Kemurðu frá Letterboxd?",
+"📥 Alles importieren": "📥 Flytja allt inn",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Engin nettenging. Reyndu aftur eftir smástund.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Ótengt – þú sérð vistuð gögn",
+"✅ Wieder online": "✅ Tengt aftur",
+"📥 Von Letterboxd importieren": "📥 Flytja inn frá Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Á Letterboxd: Settings → Import & Export → Export Your Data. Veldu svo ZIP-skrána hér."
 });

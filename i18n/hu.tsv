@@ -295,3 +295,20 @@
 294	Mert {sterne} értékelést adtál ennek: „{titel}”
 295	🔒 Ezt csak az általad követett emberek látják.
 296	Az értékeléseket csak @{name} által követett emberek látják.
+297	A fájlt nem sikerült beolvasni.
+298	Nem található film. Válaszd ki a Letterboxd-exportból származó ZIP-fájlt.
+299	📥 Importálás a Letterboxdról
+300	Fájlok olvasása …
+301	Címek párosítása: {a} / {b}
+302	Mentés …
+303	✅ Az importálás kész
+304	{g} látott és {m} megnézendő cím importálva.
+305	Nem található ({n})
+306	A profilhoz
+307	A Letterboxdról jössz?
+308	📥 Mindent importálok
+309	📴 Nincs internetkapcsolat. Próbáld újra egy kicsit később.
+310	📴 Offline – a mentett adatokat látod
+311	✅ Újra online
+312	📥 Importálás a Letterboxdról
+313	A Letterboxdon: Settings → Import & Export → Export Your Data. Ezután itt válaszd ki a ZIP-fájlt.

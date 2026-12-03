@@ -295,3 +295,20 @@
 294	Pretože si dal(a) „{titel}“ {sterne}
 295	🔒 Toto vidia len ľudia, ktorých sleduješ.
 296	Hodnotenia vidia len ľudia, ktorých @{name} sleduje.
+297	Súbor sa nepodarilo načítať.
+298	Nenašli sa žiadne filmy. Vyber súbor ZIP z exportu Letterboxd.
+299	📥 Import z Letterboxd
+300	Načítavam súbory …
+301	Párovanie titulov: {a} z {b}
+302	Ukladám …
+303	✅ Import dokončený
+304	Importovaných {g} pozretých titulov a {m} titulov zo zoznamu na pozretie.
+305	Nenájdené ({n})
+306	Na profil
+307	Prichádzaš z Letterboxd?
+308	📥 Importovať všetko
+309	📴 Žiadne pripojenie na internet. Skús to o chvíľu znova.
+310	📴 Offline – vidíš uložené údaje
+311	✅ Opäť online
+312	📥 Importovať z Letterboxd
+313	Na Letterboxd: Settings → Import & Export → Export Your Data. Potom tu vyber súbor ZIP.

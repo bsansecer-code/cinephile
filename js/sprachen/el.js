@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Χωρίς βαθμολογία",
 "Weil du „{titel}“ {sterne} gegeben hast": "Επειδή έδωσες {sterne} στο «{titel}»",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Μόνο όσοι ακολουθείς μπορούν να το δουν.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Μόνο όσοι ακολουθεί ο/η @{name} βλέπουν τις βαθμολογίες."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Μόνο όσοι ακολουθεί ο/η @{name} βλέπουν τις βαθμολογίες.",
+"Datei konnte nicht gelesen werden.": "Δεν ήταν δυνατή η ανάγνωση του αρχείου.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Δεν βρέθηκαν ταινίες. Διάλεξε το αρχείο ZIP από την εξαγωγή του Letterboxd.",
+"📥 Import von Letterboxd": "📥 Εισαγωγή από το Letterboxd",
+"Lese Dateien …": "Ανάγνωση αρχείων …",
+"Gleiche Titel ab: {a} von {b}": "Αντιστοίχιση τίτλων: {a} από {b}",
+"Speichere …": "Αποθήκευση …",
+"✅ Import fertig": "✅ Η εισαγωγή ολοκληρώθηκε",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "Εισήχθησαν {g} τίτλοι που είδες και {m} τίτλοι για να δεις.",
+"Nicht gefunden ({n})": "Δεν βρέθηκαν ({n})",
+"Zum Profil": "Στο προφίλ",
+"Du kommst von Letterboxd?": "Έρχεσαι από το Letterboxd;",
+"📥 Alles importieren": "📥 Εισαγωγή όλων",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Δεν υπάρχει σύνδεση στο διαδίκτυο. Δοκίμασε ξανά σε λίγο.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Εκτός σύνδεσης – βλέπεις αποθηκευμένα δεδομένα",
+"✅ Wieder online": "✅ Ξανά σε σύνδεση",
+"📥 Von Letterboxd importieren": "📥 Εισαγωγή από το Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Στο Letterboxd: Settings → Import & Export → Export Your Data. Μετά διάλεξε εδώ το αρχείο ZIP."
 });

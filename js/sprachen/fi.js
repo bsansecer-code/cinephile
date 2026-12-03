@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Ilman arviota",
 "Weil du „{titel}“ {sterne} gegeben hast": "Koska annoit ”{titel}”-nimikkeelle {sterne}",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Vain seuraamasi ihmiset näkevät tämän.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vain ihmiset, joita @{name} seuraa, näkevät arviot."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Vain ihmiset, joita @{name} seuraa, näkevät arviot.",
+"Datei konnte nicht gelesen werden.": "Tiedostoa ei voitu lukea.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Elokuvia ei löytynyt. Valitse Letterboxd-viennin ZIP-tiedosto.",
+"📥 Import von Letterboxd": "📥 Tuonti Letterboxdista",
+"Lese Dateien …": "Luetaan tiedostoja …",
+"Gleiche Titel ab: {a} von {b}": "Yhdistetään nimikkeitä: {a}/{b}",
+"Speichere …": "Tallennetaan …",
+"✅ Import fertig": "✅ Tuonti valmis",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "{g} katsottua nimikettä ja {m} katselulistan nimikettä tuotu.",
+"Nicht gefunden ({n})": "Ei löytynyt ({n})",
+"Zum Profil": "Profiiliin",
+"Du kommst von Letterboxd?": "Tuletko Letterboxdista?",
+"📥 Alles importieren": "📥 Tuo kaikki",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Ei internetyhteyttä. Yritä hetken päästä uudelleen.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Offline – näet tallennetut tiedot",
+"✅ Wieder online": "✅ Taas verkossa",
+"📥 Von Letterboxd importieren": "📥 Tuo Letterboxdista",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxdissa: Settings → Import & Export → Export Your Data. Valitse sitten ZIP-tiedosto tästä."
 });

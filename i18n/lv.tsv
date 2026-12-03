@@ -295,3 +295,20 @@
 294	Jo tu devi „{titel}” {sterne}
 295	🔒 To redz tikai cilvēki, kam tu seko.
 296	Vērtējumus redz tikai cilvēki, kam seko @{name}.
+297	Failu neizdevās nolasīt.
+298	Filmas netika atrastas. Izvēlies ZIP failu no Letterboxd eksporta.
+299	📥 Imports no Letterboxd
+300	Nolasu failus …
+301	Saskaņoju nosaukumus: {a} no {b}
+302	Saglabāju …
+303	✅ Imports pabeigts
+304	Importēti {g} skatīti nosaukumi un {m} nosaukumi no skatīšanās saraksta.
+305	Nav atrasts ({n})
+306	Uz profilu
+307	Nāc no Letterboxd?
+308	📥 Importēt visu
+309	📴 Nav interneta savienojuma. Pamēģini vēlreiz pēc brīža.
+310	📴 Bezsaistē – tu redzi saglabātos datus
+311	✅ Atkal tiešsaistē
+312	📥 Importēt no Letterboxd
+313	Letterboxd: Settings → Import & Export → Export Your Data. Pēc tam šeit izvēlies ZIP failu.

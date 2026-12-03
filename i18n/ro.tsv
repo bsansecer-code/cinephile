@@ -295,3 +295,20 @@
 294	Pentru că i-ai dat „{titel}” {sterne}
 295	🔒 Doar persoanele pe care le urmărești pot vedea asta.
 296	Doar persoanele urmărite de @{name} văd notele.
+297	Fișierul nu a putut fi citit.
+298	Nu s-au găsit filme. Alege fișierul ZIP din exportul Letterboxd.
+299	📥 Import din Letterboxd
+300	Se citesc fișierele …
+301	Se potrivesc titlurile: {a} din {b}
+302	Se salvează …
+303	✅ Import finalizat
+304	Au fost importate {g} titluri văzute și {m} titluri de văzut.
+305	Negăsite ({n})
+306	La profil
+307	Vii de pe Letterboxd?
+308	📥 Importă tot
+309	📴 Nu există conexiune la internet. Încearcă din nou imediat.
+310	📴 Offline – vezi datele salvate
+311	✅ Din nou online
+312	📥 Importă din Letterboxd
+313	Pe Letterboxd: Settings → Import & Export → Export Your Data. Apoi alege aici fișierul ZIP.

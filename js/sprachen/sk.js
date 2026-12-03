@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Bez hodnotenia",
 "Weil du „{titel}“ {sterne} gegeben hast": "Pretože si dal(a) „{titel}“ {sterne}",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Toto vidia len ľudia, ktorých sleduješ.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Hodnotenia vidia len ľudia, ktorých @{name} sleduje."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Hodnotenia vidia len ľudia, ktorých @{name} sleduje.",
+"Datei konnte nicht gelesen werden.": "Súbor sa nepodarilo načítať.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Nenašli sa žiadne filmy. Vyber súbor ZIP z exportu Letterboxd.",
+"📥 Import von Letterboxd": "📥 Import z Letterboxd",
+"Lese Dateien …": "Načítavam súbory …",
+"Gleiche Titel ab: {a} von {b}": "Párovanie titulov: {a} z {b}",
+"Speichere …": "Ukladám …",
+"✅ Import fertig": "✅ Import dokončený",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "Importovaných {g} pozretých titulov a {m} titulov zo zoznamu na pozretie.",
+"Nicht gefunden ({n})": "Nenájdené ({n})",
+"Zum Profil": "Na profil",
+"Du kommst von Letterboxd?": "Prichádzaš z Letterboxd?",
+"📥 Alles importieren": "📥 Importovať všetko",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Žiadne pripojenie na internet. Skús to o chvíľu znova.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Offline – vidíš uložené údaje",
+"✅ Wieder online": "✅ Opäť online",
+"📥 Von Letterboxd importieren": "📥 Importovať z Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Na Letterboxd: Settings → Import & Export → Export Your Data. Potom tu vyber súbor ZIP."
 });

@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Fără notă",
 "Weil du „{titel}“ {sterne} gegeben hast": "Pentru că i-ai dat „{titel}” {sterne}",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Doar persoanele pe care le urmărești pot vedea asta.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Doar persoanele urmărite de @{name} văd notele."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Doar persoanele urmărite de @{name} văd notele.",
+"Datei konnte nicht gelesen werden.": "Fișierul nu a putut fi citit.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Nu s-au găsit filme. Alege fișierul ZIP din exportul Letterboxd.",
+"📥 Import von Letterboxd": "📥 Import din Letterboxd",
+"Lese Dateien …": "Se citesc fișierele …",
+"Gleiche Titel ab: {a} von {b}": "Se potrivesc titlurile: {a} din {b}",
+"Speichere …": "Se salvează …",
+"✅ Import fertig": "✅ Import finalizat",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "Au fost importate {g} titluri văzute și {m} titluri de văzut.",
+"Nicht gefunden ({n})": "Negăsite ({n})",
+"Zum Profil": "La profil",
+"Du kommst von Letterboxd?": "Vii de pe Letterboxd?",
+"📥 Alles importieren": "📥 Importă tot",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Nu există conexiune la internet. Încearcă din nou imediat.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Offline – vezi datele salvate",
+"✅ Wieder online": "✅ Din nou online",
+"📥 Von Letterboxd importieren": "📥 Importă din Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Pe Letterboxd: Settings → Import & Export → Export Your Data. Apoi alege aici fișierul ZIP."
 });

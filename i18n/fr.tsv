@@ -295,3 +295,20 @@
 294	Parce que tu as donné {sterne} à « {titel} »
 295	🔒 Seules les personnes que tu suis voient ceci.
 296	Seules les personnes que @{name} suit voient les notes.
+297	Impossible de lire le fichier.
+298	Aucun film trouvé. Choisis le fichier ZIP de ton export Letterboxd.
+299	📥 Import depuis Letterboxd
+300	Lecture des fichiers …
+301	Correspondance des titres : {a} sur {b}
+302	Enregistrement …
+303	✅ Import terminé
+304	{g} titres vus et {m} titres à voir importés.
+305	Introuvables ({n})
+306	Vers le profil
+307	Tu viens de Letterboxd ?
+308	📥 Tout importer
+309	📴 Pas de connexion Internet. Réessaie dans un instant.
+310	📴 Hors ligne – tu vois les données enregistrées
+311	✅ De nouveau en ligne
+312	📥 Importer depuis Letterboxd
+313	Sur Letterboxd : Settings → Import & Export → Export Your Data. Puis choisis le fichier ZIP ici.

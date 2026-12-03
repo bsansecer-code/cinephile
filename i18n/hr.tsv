@@ -295,3 +295,20 @@
 294	Jer si dao/la {sterne} naslovu „{titel}”
 295	🔒 Ovo vide samo ljudi koje pratiš.
 296	Ocjene vide samo ljudi koje @{name} prati.
+297	Datoteku nije moguće pročitati.
+298	Nisu pronađeni filmovi. Odaberi ZIP datoteku iz Letterboxd izvoza.
+299	📥 Uvoz iz Letterboxda
+300	Čitam datoteke …
+301	Uparujem naslove: {a} od {b}
+302	Spremam …
+303	✅ Uvoz je gotov
+304	Uvezeno {g} pogledanih naslova i {m} naslova s popisa za gledanje.
+305	Nije pronađeno ({n})
+306	Na profil
+307	Dolaziš s Letterboxda?
+308	📥 Uvezi sve
+309	📴 Nema internetske veze. Pokušaj ponovno za trenutak.
+310	📴 Izvan mreže – vidiš spremljene podatke
+311	✅ Ponovno na mreži
+312	📥 Uvezi iz Letterboxda
+313	Na Letterboxdu: Settings → Import & Export → Export Your Data. Zatim ovdje odaberi ZIP datoteku.

@@ -295,3 +295,20 @@
 294	Koska annoit ”{titel}”-nimikkeelle {sterne}
 295	🔒 Vain seuraamasi ihmiset näkevät tämän.
 296	Vain ihmiset, joita @{name} seuraa, näkevät arviot.
+297	Tiedostoa ei voitu lukea.
+298	Elokuvia ei löytynyt. Valitse Letterboxd-viennin ZIP-tiedosto.
+299	📥 Tuonti Letterboxdista
+300	Luetaan tiedostoja …
+301	Yhdistetään nimikkeitä: {a}/{b}
+302	Tallennetaan …
+303	✅ Tuonti valmis
+304	{g} katsottua nimikettä ja {m} katselulistan nimikettä tuotu.
+305	Ei löytynyt ({n})
+306	Profiiliin
+307	Tuletko Letterboxdista?
+308	📥 Tuo kaikki
+309	📴 Ei internetyhteyttä. Yritä hetken päästä uudelleen.
+310	📴 Offline – näet tallennetut tiedot
+311	✅ Taas verkossa
+312	📥 Tuo Letterboxdista
+313	Letterboxdissa: Settings → Import & Export → Export Your Data. Valitse sitten ZIP-tiedosto tästä.

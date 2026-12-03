@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Ilma hindeta",
 "Weil du „{titel}“ {sterne} gegeben hast": "Sest andsid „{titel}“ hindeks {sterne}",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Seda näevad ainult inimesed, keda jälgid.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Hinnanguid näevad ainult inimesed, keda @{name} jälgib."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Hinnanguid näevad ainult inimesed, keda @{name} jälgib.",
+"Datei konnte nicht gelesen werden.": "Faili ei õnnestunud lugeda.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Filme ei leitud. Vali Letterboxdi ekspordi ZIP-fail.",
+"📥 Import von Letterboxd": "📥 Import Letterboxdist",
+"Lese Dateien …": "Loen faile …",
+"Gleiche Titel ab: {a} von {b}": "Sobitan pealkirju: {a}/{b}",
+"Speichere …": "Salvestan …",
+"✅ Import fertig": "✅ Import valmis",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "Imporditi {g} vaadatud pealkirja ja {m} vaatamisnimekirja pealkirja.",
+"Nicht gefunden ({n})": "Ei leitud ({n})",
+"Zum Profil": "Profiili",
+"Du kommst von Letterboxd?": "Tuled Letterboxdist?",
+"📥 Alles importieren": "📥 Impordi kõik",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Internetiühendus puudub. Proovi kohe uuesti.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Võrguühenduseta – näed salvestatud andmeid",
+"✅ Wieder online": "✅ Taas võrgus",
+"📥 Von Letterboxd importieren": "📥 Impordi Letterboxdist",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxdis: Settings → Import & Export → Export Your Data. Seejärel vali siin ZIP-fail."
 });

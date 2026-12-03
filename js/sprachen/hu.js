@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Értékelés nélkül",
 "Weil du „{titel}“ {sterne} gegeben hast": "Mert {sterne} értékelést adtál ennek: „{titel}”",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Ezt csak az általad követett emberek látják.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Az értékeléseket csak @{name} által követett emberek látják."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Az értékeléseket csak @{name} által követett emberek látják.",
+"Datei konnte nicht gelesen werden.": "A fájlt nem sikerült beolvasni.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Nem található film. Válaszd ki a Letterboxd-exportból származó ZIP-fájlt.",
+"📥 Import von Letterboxd": "📥 Importálás a Letterboxdról",
+"Lese Dateien …": "Fájlok olvasása …",
+"Gleiche Titel ab: {a} von {b}": "Címek párosítása: {a} / {b}",
+"Speichere …": "Mentés …",
+"✅ Import fertig": "✅ Az importálás kész",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "{g} látott és {m} megnézendő cím importálva.",
+"Nicht gefunden ({n})": "Nem található ({n})",
+"Zum Profil": "A profilhoz",
+"Du kommst von Letterboxd?": "A Letterboxdról jössz?",
+"📥 Alles importieren": "📥 Mindent importálok",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Nincs internetkapcsolat. Próbáld újra egy kicsit később.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Offline – a mentett adatokat látod",
+"✅ Wieder online": "✅ Újra online",
+"📥 Von Letterboxd importieren": "📥 Importálás a Letterboxdról",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "A Letterboxdon: Settings → Import & Export → Export Your Data. Ezután itt válaszd ki a ZIP-fájlt."
 });

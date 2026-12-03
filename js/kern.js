@@ -271,7 +271,12 @@ async function alteDatenUebernehmen() {
 const ausDb = (z) => ({ id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster,
                         sterne: z.sterne == null ? null : Number(z.sterne), notiz: z.notiz, datum: z.datum, gesehenAm: z.gesehen_am,
                         spoiler: z.spoiler, laufzeit: z.laufzeit, genres: z.genres });
-async function pruefen(auftrag) { const { data, error } = await auftrag; if (error) throw new Error(error.message); return data; }
+const NETZFEHLER = /Failed to fetch|NetworkError|Load failed|Failed to send/i;
+async function pruefen(auftrag) {
+  const { data, error } = await auftrag;
+  if (error) throw new Error(NETZFEHLER.test(error.message) ? t('📴 Keine Internetverbindung. Versuch es gleich nochmal.') : error.message);
+  return data;
+}
 
 async function listen() {
   // Wichtig: nur MEINE Zeilen – Bewertungen von Freunden/öffentlichen Profilen sind auch lesbar
@@ -285,6 +290,20 @@ async function listen() {
   ]);
   return { filme: g.map(ausDb), merkliste: m.map(ausDb), weg: w.map((z) => z.typ + ':' + z.tmdb_id) };
 }
+
+// Antworten, die sich kaum ändern, 10 Minuten merken (schneller beim Zurück-Navigieren)
+const NUR_LESEN = ['details', 'person', 'suche', 'anbieter', 'start', 'soundtrack'];
+const serverCache = new Map();
+
+// 📴 Offline-Hinweis oben
+function offlineAnzeigen() {
+  let b = $('offlineBalken');
+  if (navigator.onLine) { if (b) b.remove(); return; }
+  if (!b) { b = element('div', '', t('📴 Offline – du siehst gespeicherte Daten')); b.id = 'offlineBalken'; document.body.append(b); }
+}
+window.addEventListener('online', () => { offlineAnzeigen(); toast(t('✅ Wieder online')); });
+window.addEventListener('offline', offlineAnzeigen);
+window.addEventListener('load', offlineAnzeigen);
 
 async function server(daten) {
   const f = daten.film || {};
@@ -316,13 +335,25 @@ async function server(daten) {
       return listen();
     default: {
       const body = { land: profil.land, dienste: profil.dienste, sprache: TMDB_SPRACHE, ...daten };
+      const merken = NUR_LESEN.includes(daten.aktion);
+      const k = JSON.stringify(body);
+      const alt = merken && serverCache.get(k);
+      if (alt && Date.now() - alt.zeit < 10 * 60 * 1000) return alt.daten;
+      if (!navigator.onLine) throw new Error(t('📴 Keine Internetverbindung. Versuch es gleich nochmal.'));
       const { data, error } = await sb.functions.invoke('tmdb', { body });
       if (error) {
+        if (/FetchError|Failed to send|Failed to fetch|NetworkError|Load failed/i.test(error.name + ' ' + error.message)) {
+          throw new Error(t('📴 Keine Internetverbindung. Versuch es gleich nochmal.'));
+        }
         let text = error.message;
         try { text = (await error.context.json()).fehler || text; } catch (e) { /* egal */ }
         throw new Error(text);
       }
       if (data.fehler) throw new Error(data.fehler);
+      if (merken) {
+        serverCache.set(k, { zeit: Date.now(), daten: data });
+        if (serverCache.size > 150) serverCache.delete(serverCache.keys().next().value);
+      }
       return data;
     }
   }

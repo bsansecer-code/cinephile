@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Be įvertinimo",
 "Weil du „{titel}“ {sterne} gegeben hast": "Nes davei „{titel}“ {sterne}",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Tai mato tik žmonės, kuriuos seki.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Įvertinimus mato tik žmonės, kuriuos seka @{name}."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Įvertinimus mato tik žmonės, kuriuos seka @{name}.",
+"Datei konnte nicht gelesen werden.": "Nepavyko perskaityti failo.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Filmų nerasta. Pasirink ZIP failą iš Letterboxd eksporto.",
+"📥 Import von Letterboxd": "📥 Importas iš Letterboxd",
+"Lese Dateien …": "Skaitomi failai …",
+"Gleiche Titel ab: {a} von {b}": "Derinami pavadinimai: {a} iš {b}",
+"Speichere …": "Išsaugoma …",
+"✅ Import fertig": "✅ Importas baigtas",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "Importuota {g} žiūrėtų ir {m} norimų žiūrėti pavadinimų.",
+"Nicht gefunden ({n})": "Nerasta ({n})",
+"Zum Profil": "Į profilį",
+"Du kommst von Letterboxd?": "Atkeliauji iš Letterboxd?",
+"📥 Alles importieren": "📥 Importuoti viską",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Nėra interneto ryšio. Pabandyk dar kartą po akimirkos.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Neprisijungus – matai išsaugotus duomenis",
+"✅ Wieder online": "✅ Vėl prisijungta",
+"📥 Von Letterboxd importieren": "📥 Importuoti iš Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd: Settings → Import & Export → Export Your Data. Tada čia pasirink ZIP failą."
 });

@@ -295,3 +295,20 @@
 294	Af því að þú gafst „{titel}“ {sterne}
 295	🔒 Aðeins fólk sem þú fylgir sér þetta.
 296	Aðeins fólk sem @{name} fylgir sér einkunnirnar.
+297	Ekki tókst að lesa skrána.
+298	Engar myndir fundust. Veldu ZIP-skrána úr Letterboxd-útflutningnum.
+299	📥 Innflutningur frá Letterboxd
+300	Les skrár …
+301	Para titla: {a} af {b}
+302	Vista …
+303	✅ Innflutningi lokið
+304	{g} séðir titlar og {m} titlar á áhorfslista fluttir inn.
+305	Fannst ekki ({n})
+306	Á prófílinn
+307	Kemurðu frá Letterboxd?
+308	📥 Flytja allt inn
+309	📴 Engin nettenging. Reyndu aftur eftir smástund.
+310	📴 Ótengt – þú sérð vistuð gögn
+311	✅ Tengt aftur
+312	📥 Flytja inn frá Letterboxd
+313	Á Letterboxd: Settings → Import & Export → Export Your Data. Veldu svo ZIP-skrána hér.

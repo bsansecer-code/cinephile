@@ -16,6 +16,11 @@ async function startZeigen() {
   const weiter = knopf(t('Überspringen'), 'nebenKnopf', () => startBeenden(bewertet));
   leiste.append(spur, zaehler, weiter);
   inhalt.append(leiste);
+  const wechsel = element('div', 'klein', t('Du kommst von Letterboxd?') + ' ');
+  const link = element('button', 'link', t('📥 Alles importieren'));
+  link.addEventListener('click', () => { localStorage.setItem('startFertig', '1'); $('ebeneZurueck').classList.remove('versteckt'); letterboxdWaehlen(); });
+  wechsel.append(link);
+  inhalt.append(wechsel);
 
   const raster = element('div', 'raster');
   for (let i = 0; i < 12; i++) raster.append(element('div', 'rasterKachel skelett'));

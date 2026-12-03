@@ -296,5 +296,22 @@ spracheGeladen({
 "Ohne Bewertung": "Zonder beoordeling",
 "Weil du „{titel}“ {sterne} gegeben hast": "Omdat je ‘{titel}’ {sterne} gaf",
 "🔒 Nur Leute, denen du folgst, sehen das.": "🔒 Alleen mensen die jij volgt zien dit.",
-"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Alleen mensen die @{name} volgt zien de beoordelingen."
+"Nur Leute, denen @{name} folgt, sehen die Bewertungen.": "Alleen mensen die @{name} volgt zien de beoordelingen.",
+"Datei konnte nicht gelesen werden.": "Bestand kon niet worden gelezen.",
+"Keine Filme gefunden. Wähle die ZIP-Datei aus dem Letterboxd-Export.": "Geen films gevonden. Kies het ZIP-bestand van je Letterboxd-export.",
+"📥 Import von Letterboxd": "📥 Importeren uit Letterboxd",
+"Lese Dateien …": "Bestanden lezen …",
+"Gleiche Titel ab: {a} von {b}": "Titels koppelen: {a} van {b}",
+"Speichere …": "Opslaan …",
+"✅ Import fertig": "✅ Import voltooid",
+"{g} gesehene Titel und {m} auf der Merkliste übernommen.": "{g} geziene titels en {m} titels op je kijklijst geïmporteerd.",
+"Nicht gefunden ({n})": "Niet gevonden ({n})",
+"Zum Profil": "Naar profiel",
+"Du kommst von Letterboxd?": "Kom je van Letterboxd?",
+"📥 Alles importieren": "📥 Alles importeren",
+"📴 Keine Internetverbindung. Versuch es gleich nochmal.": "📴 Geen internetverbinding. Probeer het zo opnieuw.",
+"📴 Offline – du siehst gespeicherte Daten": "📴 Offline – je ziet opgeslagen gegevens",
+"✅ Wieder online": "✅ Weer online",
+"📥 Von Letterboxd importieren": "📥 Importeren uit Letterboxd",
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Op Letterboxd: Settings → Import & Export → Export Your Data. Kies daarna hier het ZIP-bestand."
 });

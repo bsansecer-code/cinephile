@@ -295,3 +295,20 @@
 294	Çünkü “{titel}” yapımına {sterne} verdin
 295	🔒 Bunu yalnızca takip ettiğin kişiler görür.
 296	Puanları yalnızca @{name} kullanıcısının takip ettiği kişiler görür.
+297	Dosya okunamadı.
+298	Film bulunamadı. Letterboxd dışa aktarımındaki ZIP dosyasını seç.
+299	📥 Letterboxd'dan içe aktar
+300	Dosyalar okunuyor …
+301	Başlıklar eşleştiriliyor: {a} / {b}
+302	Kaydediliyor …
+303	✅ İçe aktarma tamamlandı
+304	{g} izlenen yapım ve izleme listesinden {m} yapım aktarıldı.
+305	Bulunamadı ({n})
+306	Profile git
+307	Letterboxd'dan mı geliyorsun?
+308	📥 Hepsini içe aktar
+309	📴 İnternet bağlantısı yok. Birazdan tekrar dene.
+310	📴 Çevrimdışı – kayıtlı verileri görüyorsun
+311	✅ Yeniden çevrimiçi
+312	📥 Letterboxd'dan içe aktar
+313	Letterboxd'da: Settings → Import & Export → Export Your Data. Sonra ZIP dosyasını burada seç.
