@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Poista esto",
 "🚫 Blockiert ({n})": "🚫 Estetyt ({n})",
 "Aufheben": "Poista",
-"Kommentar melden": "Ilmoita kommentista"
+"Kommentar melden": "Ilmoita kommentista",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Lisää Sofaclub ensin Koti-valikkoon (Jaa → ”Lisää Koti-valikkoon”) ja avaa se sieltä.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Tämä laite ei tue push-ilmoituksia.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Push-ilmoitukset on poistettu käytöstä laitteen asetuksista.",
+"🔔 Push-Nachrichten sind an": "🔔 Push-ilmoitukset ovat päällä",
+"🔕 Push-Nachrichten sind aus": "🔕 Push-ilmoitukset ovat pois päältä",
+"📲 Push-Nachrichten": "📲 Push-ilmoitukset",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Uusista seuraajista, tykkäyksistä ja kommenteista – myös kun sovellus on suljettu.",
+"📲 Push-Nachrichten einschalten": "📲 Ota push-ilmoitukset käyttöön"
 });

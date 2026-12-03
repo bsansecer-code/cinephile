@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Odblokiraj",
 "🚫 Blockiert ({n})": "🚫 Blokirani ({n})",
 "Aufheben": "Odblokiraj",
-"Kommentar melden": "Prijavi komentar"
+"Kommentar melden": "Prijavi komentar",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Najprej dodaj Sofaclub na začetni zaslon (Deli → »Dodaj na začetni zaslon«) in ga odpiraj od tam.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Ta naprava ne podpira potisnih obvestil.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Potisna obvestila so izklopljena v nastavitvah naprave.",
+"🔔 Push-Nachrichten sind an": "🔔 Potisna obvestila so vklopljena",
+"🔕 Push-Nachrichten sind aus": "🔕 Potisna obvestila so izklopljena",
+"📲 Push-Nachrichten": "📲 Potisna obvestila",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Za nove sledilce, všečke in komentarje – tudi ko je aplikacija zaprta.",
+"📲 Push-Nachrichten einschalten": "📲 Vklopi potisna obvestila"
 });

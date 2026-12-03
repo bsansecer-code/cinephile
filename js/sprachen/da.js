@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Ophæv blokering",
 "🚫 Blockiert ({n})": "🚫 Blokeret ({n})",
 "Aufheben": "Ophæv",
-"Kommentar melden": "Anmeld kommentar"
+"Kommentar melden": "Anmeld kommentar",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Føj først Sofaclub til hjemmeskærmen (Del → ”Føj til hjemmeskærm”), og åbn den derfra.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Denne enhed understøtter ikke push-notifikationer.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Push-notifikationer er slået fra i enhedens indstillinger.",
+"🔔 Push-Nachrichten sind an": "🔔 Push-notifikationer er slået til",
+"🔕 Push-Nachrichten sind aus": "🔕 Push-notifikationer er slået fra",
+"📲 Push-Nachrichten": "📲 Push-notifikationer",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Ved nye følgere, likes og kommentarer – også når appen er lukket.",
+"📲 Push-Nachrichten einschalten": "📲 Slå push-notifikationer til"
 });

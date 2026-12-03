@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Odblokovať",
 "🚫 Blockiert ({n})": "🚫 Zablokovaní ({n})",
 "Aufheben": "Odblokovať",
-"Kommentar melden": "Nahlásiť komentár"
+"Kommentar melden": "Nahlásiť komentár",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Najprv pridaj Sofaclub na plochu (Zdieľať → „Pridať na plochu“) a otváraj ho odtiaľ.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Toto zariadenie nepodporuje push upozornenia.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Push upozornenia sú vypnuté v nastaveniach zariadenia.",
+"🔔 Push-Nachrichten sind an": "🔔 Push upozornenia sú zapnuté",
+"🔕 Push-Nachrichten sind aus": "🔕 Push upozornenia sú vypnuté",
+"📲 Push-Nachrichten": "📲 Push upozornenia",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Pri nových sledovateľoch, lajkoch a komentároch – aj keď je aplikácia zatvorená.",
+"📲 Push-Nachrichten einschalten": "📲 Zapnúť push upozornenia"
 });

@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Atblokuoti",
 "🚫 Blockiert ({n})": "🚫 Užblokuoti ({n})",
 "Aufheben": "Atblokuoti",
-"Kommentar melden": "Pranešti apie komentarą"
+"Kommentar melden": "Pranešti apie komentarą",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Pirmiausia pridėk Sofaclub prie pradžios ekrano (Bendrinti → „Įtraukti į pradžios ekraną“) ir atidaryk iš ten.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Šis įrenginys nepalaiko tiesioginių pranešimų.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Tiesioginiai pranešimai išjungti įrenginio nustatymuose.",
+"🔔 Push-Nachrichten sind an": "🔔 Tiesioginiai pranešimai įjungti",
+"🔕 Push-Nachrichten sind aus": "🔕 Tiesioginiai pranešimai išjungti",
+"📲 Push-Nachrichten": "📲 Tiesioginiai pranešimai",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Apie naujus sekėjus, patiktukus ir komentarus – net kai programėlė uždaryta.",
+"📲 Push-Nachrichten einschalten": "📲 Įjungti tiesioginius pranešimus"
 });

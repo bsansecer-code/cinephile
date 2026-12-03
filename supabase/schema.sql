@@ -445,3 +445,49 @@ drop policy if exists "alle lesen" on public.nutzer;
 create policy "alle lesen" on public.nutzer for select to authenticated
   using (not privat.blockiert_zwischen(user_id, (select auth.uid()))
          or exists (select 1 from public.blockiert b where b.blocker = (select auth.uid()) and b.blockiert = user_id));
+
+-- 📲 Push-Nachrichten: Geräte-Abos + Auslöser bei Like, Kommentar, neuem Follower
+create extension if not exists pg_net;
+
+create table if not exists public.push_abos (
+  endpoint text primary key check (char_length(endpoint) <= 1000 and endpoint like 'https://%'),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  p256dh text not null check (char_length(p256dh) <= 200),
+  auth text not null check (char_length(auth) <= 100),
+  vorlagen jsonb not null default '{}' check (pg_column_size(vorlagen) <= 4000),
+  erstellt timestamptz not null default now()
+);
+create index if not exists push_abos_user_idx on public.push_abos (user_id);
+alter table public.push_abos enable row level security;
+create policy "nur eigene" on public.push_abos for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+grant select, insert, update, delete on public.push_abos to authenticated;
+revoke all on public.push_abos from anon;
+
+-- Ruft die Server-Funktion «push» auf (im Hintergrund, blockiert das Speichern nicht)
+create or replace function privat.push_ausloesen() returns trigger
+  language plpgsql security definer set search_path = '' as
+$$ declare geheim text;
+begin
+  select decrypted_secret into geheim from vault.decrypted_secrets where name = 'push_geheimnis' limit 1;
+  if geheim is null then return new; end if;
+  perform net.http_post(
+    url := 'https://duhljpuvpaocqpwwtwyf.supabase.co/functions/v1/push',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-push-geheimnis', geheim),
+    body := jsonb_build_object('tabelle', tg_table_name, 'zeile', to_jsonb(new)),
+    timeout_milliseconds := 5000);
+  return new;
+exception when others then return new;   -- Push darf nie das Speichern verhindern
+end $$;
+revoke execute on function privat.push_ausloesen() from public, anon, authenticated;
+
+drop trigger if exists push_like on public.likes;
+create trigger push_like after insert on public.likes for each row execute function privat.push_ausloesen();
+drop trigger if exists push_kommentar on public.kommentare;
+create trigger push_kommentar after insert on public.kommentare for each row execute function privat.push_ausloesen();
+drop trigger if exists push_folgt on public.folgt;
+create trigger push_folgt after insert on public.folgt for each row execute function privat.push_ausloesen();
+
+-- Server-Funktion «push» liest Abos und räumt ungültige auf
+grant select, delete on public.push_abos to service_role;
+grant select on public.nutzer, public.gesehen to service_role;

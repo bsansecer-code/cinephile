@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Odblokuj",
 "🚫 Blockiert ({n})": "🚫 Zablokowani ({n})",
 "Aufheben": "Odblokuj",
-"Kommentar melden": "Zgłoś komentarz"
+"Kommentar melden": "Zgłoś komentarz",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Najpierw dodaj Sofaclub do ekranu początkowego (Udostępnij → „Do ekranu początk.”) i otwórz go stamtąd.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "To urządzenie nie obsługuje powiadomień push.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Powiadomienia push są wyłączone w ustawieniach urządzenia.",
+"🔔 Push-Nachrichten sind an": "🔔 Powiadomienia push włączone",
+"🔕 Push-Nachrichten sind aus": "🔕 Powiadomienia push wyłączone",
+"📲 Push-Nachrichten": "📲 Powiadomienia push",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "O nowych obserwujących, polubieniach i komentarzach – nawet gdy aplikacja jest zamknięta.",
+"📲 Push-Nachrichten einschalten": "📲 Włącz powiadomienia push"
 });

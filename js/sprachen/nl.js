@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Deblokkeren",
 "🚫 Blockiert ({n})": "🚫 Geblokkeerd ({n})",
 "Aufheben": "Deblokkeren",
-"Kommentar melden": "Reactie melden"
+"Kommentar melden": "Reactie melden",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Zet Sofaclub eerst op je beginscherm (Deel → ‘Zet op beginscherm’) en open het van daaruit.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Dit apparaat ondersteunt geen pushmeldingen.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Pushmeldingen staan uit in de instellingen van je apparaat.",
+"🔔 Push-Nachrichten sind an": "🔔 Pushmeldingen staan aan",
+"🔕 Push-Nachrichten sind aus": "🔕 Pushmeldingen staan uit",
+"📲 Push-Nachrichten": "📲 Pushmeldingen",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Bij nieuwe volgers, likes en reacties – ook als de app dicht is.",
+"📲 Push-Nachrichten einschalten": "📲 Pushmeldingen aanzetten"
 });

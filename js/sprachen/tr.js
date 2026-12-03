@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Engeli kaldır",
 "🚫 Blockiert ({n})": "🚫 Engellenenler ({n})",
 "Aufheben": "Kaldır",
-"Kommentar melden": "Yorumu bildir"
+"Kommentar melden": "Yorumu bildir",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Önce Sofaclub'ı ana ekrana ekle (Paylaş → “Ana Ekrana Ekle”) ve oradan aç.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Bu cihaz anlık bildirimleri desteklemiyor.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Anlık bildirimler cihaz ayarlarında kapalı.",
+"🔔 Push-Nachrichten sind an": "🔔 Anlık bildirimler açık",
+"🔕 Push-Nachrichten sind aus": "🔕 Anlık bildirimler kapalı",
+"📲 Push-Nachrichten": "📲 Anlık bildirimler",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Yeni takipçiler, beğeniler ve yorumlar için – uygulama kapalıyken bile.",
+"📲 Push-Nachrichten einschalten": "📲 Anlık bildirimleri aç"
 });

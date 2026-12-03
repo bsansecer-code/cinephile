@@ -49,3 +49,21 @@ async function zuerstSpeicher(req) {
   }
   return antwort;
 }
+
+// 📲 Push-Nachrichten (Like, Kommentar, neuer Follower)
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (f) { d = { text: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.titel || 'Sofaclub', {
+    body: d.text || '', icon: 'icon.png', badge: 'icon.png', tag: 'sofaclub', renotify: true, data: { ziel: d.ziel || '' },
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = new URL('./?glocke=1', self.registration.scope).href;
+  e.waitUntil((async () => {
+    const fenster = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const f of fenster) { f.postMessage({ aktion: 'glocke' }); return f.focus(); }
+    return self.clients.openWindow(url);
+  })());
+});

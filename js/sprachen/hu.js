@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Tiltás feloldása",
 "🚫 Blockiert ({n})": "🚫 Letiltva ({n})",
 "Aufheben": "Feloldás",
-"Kommentar melden": "Hozzászólás jelentése"
+"Kommentar melden": "Hozzászólás jelentése",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Előbb add hozzá a Sofaclubot a Főképernyőhöz (Megosztás → „Főképernyőhöz adás”), és onnan nyisd meg.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Ez az eszköz nem támogatja a push értesítéseket.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "A push értesítések ki vannak kapcsolva az eszköz beállításaiban.",
+"🔔 Push-Nachrichten sind an": "🔔 A push értesítések be vannak kapcsolva",
+"🔕 Push-Nachrichten sind aus": "🔕 A push értesítések ki vannak kapcsolva",
+"📲 Push-Nachrichten": "📲 Push értesítések",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Új követőkről, kedvelésekről és hozzászólásokról – akkor is, ha az app zárva van.",
+"📲 Push-Nachrichten einschalten": "📲 Push értesítések bekapcsolása"
 });

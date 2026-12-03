@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Zhblloko",
 "🚫 Blockiert ({n})": "🚫 Të bllokuar ({n})",
 "Aufheben": "Zhblloko",
-"Kommentar melden": "Raporto komentin"
+"Kommentar melden": "Raporto komentin",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Shto fillimisht Sofaclub në ekranin bazë (Ndaj → „Shto në ekranin bazë”) dhe hape prej andej.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Kjo pajisje nuk i mbështet njoftimet push.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Njoftimet push janë të çaktivizuara te cilësimet e pajisjes.",
+"🔔 Push-Nachrichten sind an": "🔔 Njoftimet push janë aktive",
+"🔕 Push-Nachrichten sind aus": "🔕 Njoftimet push janë joaktive",
+"📲 Push-Nachrichten": "📲 Njoftime push",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Për ndjekës të rinj, pëlqime dhe komente – edhe kur aplikacioni është i mbyllur.",
+"📲 Push-Nachrichten einschalten": "📲 Aktivizo njoftimet push"
 });

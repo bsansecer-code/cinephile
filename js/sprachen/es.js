@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Desbloquear",
 "🚫 Blockiert ({n})": "🚫 Bloqueados ({n})",
 "Aufheben": "Desbloquear",
-"Kommentar melden": "Denunciar comentario"
+"Kommentar melden": "Denunciar comentario",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Primero añade Sofaclub a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrelo desde ahí.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Este dispositivo no admite notificaciones push.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Las notificaciones push están desactivadas en los ajustes del dispositivo.",
+"🔔 Push-Nachrichten sind an": "🔔 Notificaciones push activadas",
+"🔕 Push-Nachrichten sind aus": "🔕 Notificaciones push desactivadas",
+"📲 Push-Nachrichten": "📲 Notificaciones push",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Para nuevos seguidores, me gusta y comentarios, incluso con la app cerrada.",
+"📲 Push-Nachrichten einschalten": "📲 Activar notificaciones push"
 });

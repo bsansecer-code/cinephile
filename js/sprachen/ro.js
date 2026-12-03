@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Deblochează",
 "🚫 Blockiert ({n})": "🚫 Blocați ({n})",
 "Aufheben": "Deblochează",
-"Kommentar melden": "Raportează comentariul"
+"Kommentar melden": "Raportează comentariul",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Adaugă mai întâi Sofaclub pe ecranul principal (Partajează → „Adaugă pe ecranul principal”) și deschide-l de acolo.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Acest dispozitiv nu acceptă notificări push.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Notificările push sunt dezactivate în setările dispozitivului.",
+"🔔 Push-Nachrichten sind an": "🔔 Notificările push sunt activate",
+"🔕 Push-Nachrichten sind aus": "🔕 Notificările push sunt dezactivate",
+"📲 Push-Nachrichten": "📲 Notificări push",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Pentru urmăritori noi, aprecieri și comentarii – chiar și când aplicația e închisă.",
+"📲 Push-Nachrichten einschalten": "📲 Activează notificările push"
 });

@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Eemalda blokeering",
 "🚫 Blockiert ({n})": "🚫 Blokeeritud ({n})",
 "Aufheben": "Eemalda",
-"Kommentar melden": "Teata kommentaarist"
+"Kommentar melden": "Teata kommentaarist",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Lisa Sofaclub esmalt avakuvale (Jaga → „Lisa avakuvale”) ja ava see sealt.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "See seade ei toeta tõuketeavitusi.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Tõuketeavitused on seadme seadetes välja lülitatud.",
+"🔔 Push-Nachrichten sind an": "🔔 Tõuketeavitused on sees",
+"🔕 Push-Nachrichten sind aus": "🔕 Tõuketeavitused on väljas",
+"📲 Push-Nachrichten": "📲 Tõuketeavitused",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Uute jälgijate, meeldimiste ja kommentaaride kohta – ka siis, kui rakendus on suletud.",
+"📲 Push-Nachrichten einschalten": "📲 Lülita tõuketeavitused sisse"
 });

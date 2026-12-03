@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Άρση αποκλεισμού",
 "🚫 Blockiert ({n})": "🚫 Αποκλεισμένοι ({n})",
 "Aufheben": "Άρση",
-"Kommentar melden": "Αναφορά σχολίου"
+"Kommentar melden": "Αναφορά σχολίου",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Πρόσθεσε πρώτα το Sofaclub στην οθόνη Αφετηρίας (Κοινοποίηση → «Προσθήκη στην οθόνη Αφετηρίας») και άνοιξέ το από εκεί.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Αυτή η συσκευή δεν υποστηρίζει ειδοποιήσεις push.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Οι ειδοποιήσεις push είναι απενεργοποιημένες στις ρυθμίσεις της συσκευής.",
+"🔔 Push-Nachrichten sind an": "🔔 Οι ειδοποιήσεις push είναι ενεργές",
+"🔕 Push-Nachrichten sind aus": "🔕 Οι ειδοποιήσεις push είναι ανενεργές",
+"📲 Push-Nachrichten": "📲 Ειδοποιήσεις push",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Για νέους ακολούθους, likes και σχόλια – ακόμη κι όταν η εφαρμογή είναι κλειστή.",
+"📲 Push-Nachrichten einschalten": "📲 Ενεργοποίηση ειδοποιήσεων push"
 });

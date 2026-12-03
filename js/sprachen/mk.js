@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Одблокирај",
 "🚫 Blockiert ({n})": "🚫 Блокирани ({n})",
 "Aufheben": "Одблокирај",
-"Kommentar melden": "Пријави коментар"
+"Kommentar melden": "Пријави коментар",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Прво додај го Sofaclub на почетниот екран (Сподели → „Додај на почетен екран“) и отворај го оттаму.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Овој уред не поддржува push известувања.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Push известувањата се исклучени во поставките на уредот.",
+"🔔 Push-Nachrichten sind an": "🔔 Push известувањата се вклучени",
+"🔕 Push-Nachrichten sind aus": "🔕 Push известувањата се исклучени",
+"📲 Push-Nachrichten": "📲 Push известувања",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "За нови следбеници, лајкови и коментари – дури и кога апликацијата е затворена.",
+"📲 Push-Nachrichten einschalten": "📲 Вклучи push известувања"
 });

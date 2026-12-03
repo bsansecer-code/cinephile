@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Häv blockering",
 "🚫 Blockiert ({n})": "🚫 Blockerade ({n})",
 "Aufheben": "Häv",
-"Kommentar melden": "Anmäl kommentar"
+"Kommentar melden": "Anmäl kommentar",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Lägg först till Sofaclub på hemskärmen (Dela → ”Lägg till på hemskärmen”) och öppna den därifrån.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Den här enheten stöder inte pushnotiser.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Pushnotiser är avstängda i enhetens inställningar.",
+"🔔 Push-Nachrichten sind an": "🔔 Pushnotiser är på",
+"🔕 Push-Nachrichten sind aus": "🔕 Pushnotiser är av",
+"📲 Push-Nachrichten": "📲 Pushnotiser",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Vid nya följare, gillningar och kommentarer – även när appen är stängd.",
+"📲 Push-Nachrichten einschalten": "📲 Slå på pushnotiser"
 });

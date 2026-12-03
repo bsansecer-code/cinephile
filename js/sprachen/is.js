@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Opna fyrir",
 "🚫 Blockiert ({n})": "🚫 Lokað á ({n})",
 "Aufheben": "Opna",
-"Kommentar melden": "Tilkynna athugasemd"
+"Kommentar melden": "Tilkynna athugasemd",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Bættu Sofaclub fyrst við heimaskjáinn (Deila → „Bæta á heimaskjá“) og opnaðu það þaðan.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Þetta tæki styður ekki ýtitilkynningar.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Slökkt er á ýtitilkynningum í stillingum tækisins.",
+"🔔 Push-Nachrichten sind an": "🔔 Kveikt á ýtitilkynningum",
+"🔕 Push-Nachrichten sind aus": "🔕 Slökkt á ýtitilkynningum",
+"📲 Push-Nachrichten": "📲 Ýtitilkynningar",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Við nýja fylgjendur, „líkar við“ og athugasemdir – líka þegar appið er lokað.",
+"📲 Push-Nachrichten einschalten": "📲 Kveikja á ýtitilkynningum"
 });

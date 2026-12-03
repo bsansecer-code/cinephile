@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Розблокувати",
 "🚫 Blockiert ({n})": "🚫 Заблоковані ({n})",
 "Aufheben": "Розблокувати",
-"Kommentar melden": "Поскаржитися на коментар"
+"Kommentar melden": "Поскаржитися на коментар",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Спершу додай Sofaclub на початковий екран (Поширити → «На початковий екран») і відкривай його звідти.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Цей пристрій не підтримує push-сповіщення.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Push-сповіщення вимкнено в налаштуваннях пристрою.",
+"🔔 Push-Nachrichten sind an": "🔔 Push-сповіщення увімкнено",
+"🔕 Push-Nachrichten sind aus": "🔕 Push-сповіщення вимкнено",
+"📲 Push-Nachrichten": "📲 Push-сповіщення",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Про нових підписників, вподобання та коментарі – навіть коли застосунок закрито.",
+"📲 Push-Nachrichten einschalten": "📲 Увімкнути push-сповіщення"
 });

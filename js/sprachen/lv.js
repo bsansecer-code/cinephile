@@ -346,5 +346,13 @@ spracheGeladen({
 "Blockierung aufheben": "Atbloķēt",
 "🚫 Blockiert ({n})": "🚫 Bloķētie ({n})",
 "Aufheben": "Atbloķēt",
-"Kommentar melden": "Ziņot par komentāru"
+"Kommentar melden": "Ziņot par komentāru",
+"📲 Lege Sofaclub zuerst auf den Home-Bildschirm (Teilen → „Zum Home-Bildschirm“) und öffne es von dort.": "📲 Vispirms pievieno Sofaclub sākuma ekrānam (Kopīgot → “Pievienot sākuma ekranam”) un atver to no turienes.",
+"Dieses Gerät unterstützt keine Push-Nachrichten.": "Šī ierīce neatbalsta push paziņojumus.",
+"Push-Nachrichten sind in den Geräte-Einstellungen ausgeschaltet.": "Push paziņojumi ir izslēgti ierīces iestatījumos.",
+"🔔 Push-Nachrichten sind an": "🔔 Push paziņojumi ir ieslēgti",
+"🔕 Push-Nachrichten sind aus": "🔕 Push paziņojumi ir izslēgti",
+"📲 Push-Nachrichten": "📲 Push paziņojumi",
+"Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.": "Par jauniem sekotājiem, atzīmēm “patīk” un komentāriem – arī tad, ja lietotne ir aizvērta.",
+"📲 Push-Nachrichten einschalten": "📲 Ieslēgt push paziņojumus"
 });

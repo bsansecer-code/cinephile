@@ -49,6 +49,14 @@ async function glockeOeffnen() {
   const inhalt = ebeneOeffnen();
   const nr = ebeneNr;
   inhalt.append(element('h2', '', t('🔔 Benachrichtigungen')));
+  // Push noch nicht an? Kleiner Hinweis oben
+  pushAbo().then((abo) => {
+    if (abo && Notification.permission === 'granted') return;
+    const karte = element('div', 'grossKarte');
+    karte.append(element('div', 'klein', t('Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.')));
+    karte.append(knopf(t('📲 Push-Nachrichten einschalten'), 'grosserKnopf', async () => { if (await pushEinschalten()) karte.remove(); }));
+    inhalt.insertBefore(karte, inhalt.children[1] || null);
+  }).catch(() => {});
   inhalt.append(element('div', 'meldung', t('⏳ Lade …')));
   try {
     const liste = await benachrichtigungenLaden();
