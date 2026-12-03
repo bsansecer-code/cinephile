@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Offline – näet tallennetut tiedot",
 "✅ Wieder online": "✅ Taas verkossa",
 "📥 Von Letterboxd importieren": "📥 Tuo Letterboxdista",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxdissa: Settings → Import & Export → Export Your Data. Valitse sitten ZIP-tiedosto tästä."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxdissa: Settings → Import & Export → Export Your Data. Valitse sitten ZIP-tiedosto tästä.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Valitse ensin käyttäjänimi (⚙️ Asetukset).",
+"Gefällt mir": "Tykkää",
+"Kommentare": "Kommentit",
+"{n} Personen gefällt das": "{n} tykkää tästä",
+"⏳ Lade …": "⏳ Ladataan …",
+"Noch keine Kommentare.": "Ei vielä kommentteja.",
+"Kommentar löschen": "Poista kommentti",
+"Kommentar löschen?": "Poistetaanko kommentti?",
+"Kommentar schreiben …": "Kirjoita kommentti …",
+"Senden": "Lähetä"
 });

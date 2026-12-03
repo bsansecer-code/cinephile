@@ -303,3 +303,48 @@ create index if not exists listen_user_idx on public.listen (user_id);
 create index if not exists runden_erstellt_von_idx on public.runden (erstellt_von);
 create index if not exists runden_mitglieder_user_idx on public.runden_mitglieder (user_id);
 create index if not exists runden_stimmen_user_idx on public.runden_stimmen (user_id);
+
+-- ❤️ Likes & 💬 Kommentare zu Bewertungen/Reviews (Zeilen in «gesehen»)
+create or replace function privat.hat_namen() returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.nutzer n where n.user_id = auth.uid()) $$;
+revoke execute on function privat.hat_namen() from public, anon;
+grant execute on function privat.hat_namen() to authenticated;
+
+create table if not exists public.likes (
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  ziel_user uuid not null,
+  typ text not null,
+  tmdb_id integer not null,
+  erstellt timestamptz not null default now(),
+  primary key (user_id, ziel_user, typ, tmdb_id),
+  foreign key (ziel_user, typ, tmdb_id) references public.gesehen (user_id, typ, tmdb_id) on delete cascade
+);
+create index if not exists likes_ziel_idx on public.likes (ziel_user, typ, tmdb_id);
+alter table public.likes enable row level security;
+create policy "sichtbar lesen" on public.likes for select to authenticated using (privat.ist_oeffentlich(ziel_user));
+create policy "selbst liken" on public.likes for insert to authenticated
+  with check ((select auth.uid()) = user_id and privat.hat_namen() and privat.ist_oeffentlich(ziel_user));
+create policy "selbst entliken" on public.likes for delete to authenticated using ((select auth.uid()) = user_id);
+
+create table if not exists public.kommentare (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  ziel_user uuid not null,
+  typ text not null,
+  tmdb_id integer not null,
+  text text not null check (char_length(trim(text)) between 1 and 1000),
+  erstellt timestamptz not null default now(),
+  foreign key (ziel_user, typ, tmdb_id) references public.gesehen (user_id, typ, tmdb_id) on delete cascade
+);
+create index if not exists kommentare_ziel_idx on public.kommentare (ziel_user, typ, tmdb_id);
+create index if not exists kommentare_user_idx on public.kommentare (user_id);
+alter table public.kommentare enable row level security;
+create policy "sichtbar lesen" on public.kommentare for select to authenticated using (privat.ist_oeffentlich(ziel_user));
+create policy "selbst kommentieren" on public.kommentare for insert to authenticated
+  with check ((select auth.uid()) = user_id and privat.hat_namen() and privat.ist_oeffentlich(ziel_user));
+-- Löschen: eigener Kommentar, oder Kommentar unter meiner eigenen Bewertung
+create policy "loeschen" on public.kommentare for delete to authenticated
+  using ((select auth.uid()) = user_id or (select auth.uid()) = ziel_user);
+grant select, insert, delete on public.likes, public.kommentare to authenticated;
+revoke all on public.likes, public.kommentare from anon;

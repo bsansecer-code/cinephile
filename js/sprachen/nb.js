@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Frakoblet – du ser lagrede data",
 "✅ Wieder online": "✅ På nett igjen",
 "📥 Von Letterboxd importieren": "📥 Importer fra Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "På Letterboxd: Settings → Import & Export → Export Your Data. Velg deretter ZIP-filen her."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "På Letterboxd: Settings → Import & Export → Export Your Data. Velg deretter ZIP-filen her.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Velg et brukernavn først (⚙️ Innstillinger).",
+"Gefällt mir": "Lik",
+"Kommentare": "Kommentarer",
+"{n} Personen gefällt das": "{n} personer liker dette",
+"⏳ Lade …": "⏳ Laster …",
+"Noch keine Kommentare.": "Ingen kommentarer ennå.",
+"Kommentar löschen": "Slett kommentar",
+"Kommentar löschen?": "Slette kommentaren?",
+"Kommentar schreiben …": "Skriv en kommentar …",
+"Senden": "Send"
 });

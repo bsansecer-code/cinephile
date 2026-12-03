@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Офлайн – ти бачиш збережені дані",
 "✅ Wieder online": "✅ Знову онлайн",
 "📥 Von Letterboxd importieren": "📥 Імпорт з Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "У Letterboxd: Settings → Import & Export → Export Your Data. Потім вибери тут ZIP-файл."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "У Letterboxd: Settings → Import & Export → Export Your Data. Потім вибери тут ZIP-файл.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Спочатку вибери ім'я користувача (⚙️ Налаштування).",
+"Gefällt mir": "Подобається",
+"Kommentare": "Коментарі",
+"{n} Personen gefällt das": "Подобається людям: {n}",
+"⏳ Lade …": "⏳ Завантаження …",
+"Noch keine Kommentare.": "Ще немає коментарів.",
+"Kommentar löschen": "Видалити коментар",
+"Kommentar löschen?": "Видалити коментар?",
+"Kommentar schreiben …": "Напиши коментар …",
+"Senden": "Надіслати"
 });

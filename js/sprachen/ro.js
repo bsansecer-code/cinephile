@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Offline – vezi datele salvate",
 "✅ Wieder online": "✅ Din nou online",
 "📥 Von Letterboxd importieren": "📥 Importă din Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Pe Letterboxd: Settings → Import & Export → Export Your Data. Apoi alege aici fișierul ZIP."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Pe Letterboxd: Settings → Import & Export → Export Your Data. Apoi alege aici fișierul ZIP.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Alege mai întâi un nume de utilizator (⚙️ Setări).",
+"Gefällt mir": "Îmi place",
+"Kommentare": "Comentarii",
+"{n} Personen gefällt das": "{n} persoane apreciază asta",
+"⏳ Lade …": "⏳ Se încarcă …",
+"Noch keine Kommentare.": "Încă nu există comentarii.",
+"Kommentar löschen": "Șterge comentariul",
+"Kommentar löschen?": "Ștergi comentariul?",
+"Kommentar schreiben …": "Scrie un comentariu …",
+"Senden": "Trimite"
 });

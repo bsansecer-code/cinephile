@@ -20,6 +20,7 @@ Filme & Serien entdecken, bewerten und mit Freunden teilen.
 | `js/extras.js` | Ebenen, Trailer, Erweiterungen der Detailseite, Datenschutz |
 | `js/personen.js` | Besetzung, Personen-Seiten, ähnliche Titel |
 | `js/start.js` | Start-Assistent, Lade-Platzhalter |
+| `js/reaktionen.js` | ❤️ Likes & 💬 Kommentare zu Bewertungen (Feed, Profile, eigene Detailseite) |
 | `js/import.js` | Import von Letterboxd (ZIP oder CSV): Bewertungen, Reviews, Merkliste |
 | `js/bibliothek/` | Eigene Kopien von supabase-js 2.45.4 und fflate 0.8.2 (ZIP lesen), beide MIT, damit die App keinem fremden Server (CDN) vertrauen muss |
 | `sw.js` | Offline & schneller Start |

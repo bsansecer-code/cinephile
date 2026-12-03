@@ -64,9 +64,33 @@ const TITEL = [[27205, 'Inception', 5], [155, 'The Dark Knight', 4], [603, 'Matr
     pruefe((await B.$$('.feedEintrag')).length === 4, 'Feed zeigt As 4 Bewertungen');
     pruefe((await B.$$('.review.spoiler')).length === 1, 'Spoiler-Review ist verschwommen');
 
+    // ❤️ Like & 💬 Kommentar von B zu As Inception-Review
+    const eintragB = B.locator('.feedEintrag', { hasText: 'Inception' }).first();
+    await eintragB.locator('.reaktion').first().tap(); await B.waitForTimeout(1200);
+    pruefe((await eintragB.locator('.reaktion').first().textContent()).includes('❤️ 1'), 'Like wird gezählt');
+    pruefe(!(await B.isVisible('#detail:not(.versteckt)')), 'Like-Tipp öffnet nicht die Detailseite');
+    await eintragB.locator('.reaktion').nth(1).tap(); await B.waitForSelector('.kommentarNeu input', { timeout: 10000 });
+    await eintragB.locator('.kommentarNeu input').fill('Ja, der Kreisel! 🌀');
+    await eintragB.locator('.kommentarNeu button').tap(); await B.waitForTimeout(2000);
+    const kom = ((await eintragB.locator('.kommentare').textContent()) || ''); pruefe(kom.includes('@claudetestb') && kom.includes('Kreisel! 🌀'), 'Kommentar erscheint mit Namen');
+    pruefe((await eintragB.locator('.reaktion').nth(1).textContent()).includes('💬 1'), 'Kommentar wird gezählt');
+    // A sieht es auf der eigenen Detailseite und kann den Kommentar entfernen
+    await A.tap('[data-tab="Profil"]'); await A.tap('#profilSegmente [data-teil="Tagebuch"]'); await A.waitForTimeout(600);
+    await A.locator('#listeGesehen .karte .titel', { hasText: 'Inception' }).tap();
+    await A.waitForSelector('.tagebuchBox .reaktion', { timeout: 15000 });
+    const leisteA = await text(A, '.tagebuchBox .reaktionsLeiste');
+    pruefe(/1/.test(leisteA), 'A sieht das Like auf der eigenen Seite', leisteA);
+    await A.locator('.tagebuchBox .reaktion').nth(1).tap(); await A.waitForSelector('.tagebuchBox .kommentarWeg', { timeout: 10000 });
+    await A.tap('.tagebuchBox .kommentarWeg'); await A.waitForTimeout(2000);
+    pruefe((await text(A, '.tagebuchBox .kommentare')).includes('Noch keine Kommentare'), 'A entfernt Kommentar unter eigener Bewertung');
+    await A.tap('#zurueckKnopf');
+
     // A entfolgt B → B sieht nichts mehr; öffentlich → B sieht wieder alles
     await A.evaluate(() => sb.from('folgt').delete().eq('follower', ichId));
     pruefe(await B.evaluate(async () => (await sb.from('gesehen').select('titel').neq('user_id', ichId)).data.length) === 0, 'Privates Profil ist unsichtbar');
+    pruefe(await B.evaluate(async () => (await sb.from('likes').select('*').neq('ziel_user', ichId)).data.length) === 0, 'Likes bei privatem Profil unsichtbar');
+    pruefe(await B.evaluate(async () => { const { data } = await sb.from('nutzer').select('user_id').eq('name', 'claudetesta');
+      return !!(await sb.from('kommentare').insert({ ziel_user: data[0].user_id, typ: 'film', tmdb_id: 155, text: 'heimlich' })).error; }), 'Kommentieren bei privatem Profil gesperrt');
     await A.evaluate(() => sb.from('nutzer').update({ privat: false }).eq('user_id', ichId));
     pruefe(await B.evaluate(async () => (await sb.from('gesehen').select('titel').neq('user_id', ichId)).data.length) === 4, 'Öffentliches Profil ist sichtbar');
 

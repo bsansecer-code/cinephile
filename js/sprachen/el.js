@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Εκτός σύνδεσης – βλέπεις αποθηκευμένα δεδομένα",
 "✅ Wieder online": "✅ Ξανά σε σύνδεση",
 "📥 Von Letterboxd importieren": "📥 Εισαγωγή από το Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Στο Letterboxd: Settings → Import & Export → Export Your Data. Μετά διάλεξε εδώ το αρχείο ZIP."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Στο Letterboxd: Settings → Import & Export → Export Your Data. Μετά διάλεξε εδώ το αρχείο ZIP.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Διάλεξε πρώτα όνομα χρήστη (⚙️ Ρυθμίσεις).",
+"Gefällt mir": "Μου αρέσει",
+"Kommentare": "Σχόλια",
+"{n} Personen gefällt das": "Αρέσει σε {n} άτομα",
+"⏳ Lade …": "⏳ Φόρτωση …",
+"Noch keine Kommentare.": "Δεν υπάρχουν ακόμη σχόλια.",
+"Kommentar löschen": "Διαγραφή σχολίου",
+"Kommentar löschen?": "Διαγραφή σχολίου;",
+"Kommentar schreiben …": "Γράψε ένα σχόλιο …",
+"Senden": "Αποστολή"
 });

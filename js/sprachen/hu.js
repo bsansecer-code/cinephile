@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Offline – a mentett adatokat látod",
 "✅ Wieder online": "✅ Újra online",
 "📥 Von Letterboxd importieren": "📥 Importálás a Letterboxdról",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "A Letterboxdon: Settings → Import & Export → Export Your Data. Ezután itt válaszd ki a ZIP-fájlt."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "A Letterboxdon: Settings → Import & Export → Export Your Data. Ezután itt válaszd ki a ZIP-fájlt.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Előbb válassz felhasználónevet (⚙️ Beállítások).",
+"Gefällt mir": "Tetszik",
+"Kommentare": "Hozzászólások",
+"{n} Personen gefällt das": "{n} embernek tetszik",
+"⏳ Lade …": "⏳ Betöltés …",
+"Noch keine Kommentare.": "Még nincs hozzászólás.",
+"Kommentar löschen": "Hozzászólás törlése",
+"Kommentar löschen?": "Törlöd a hozzászólást?",
+"Kommentar schreiben …": "Írj hozzászólást …",
+"Senden": "Küldés"
 });

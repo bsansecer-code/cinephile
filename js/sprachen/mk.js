@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Офлајн – гледаш зачувани податоци",
 "✅ Wieder online": "✅ Повторно онлајн",
 "📥 Von Letterboxd importieren": "📥 Увези од Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "На Letterboxd: Settings → Import & Export → Export Your Data. Потоа избери ја ZIP датотеката тука."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "На Letterboxd: Settings → Import & Export → Export Your Data. Потоа избери ја ZIP датотеката тука.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Прво избери корисничко име (⚙️ Поставки).",
+"Gefällt mir": "Ми се допаѓа",
+"Kommentare": "Коментари",
+"{n} Personen gefällt das": "Им се допаѓа на {n} луѓе",
+"⏳ Lade …": "⏳ Се вчитува …",
+"Noch keine Kommentare.": "Сè уште нема коментари.",
+"Kommentar löschen": "Избриши коментар",
+"Kommentar löschen?": "Да се избрише коментарот?",
+"Kommentar schreiben …": "Напиши коментар …",
+"Senden": "Испрати"
 });

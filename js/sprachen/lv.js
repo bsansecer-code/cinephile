@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Bezsaistē – tu redzi saglabātos datus",
 "✅ Wieder online": "✅ Atkal tiešsaistē",
 "📥 Von Letterboxd importieren": "📥 Importēt no Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd: Settings → Import & Export → Export Your Data. Pēc tam šeit izvēlies ZIP failu."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd: Settings → Import & Export → Export Your Data. Pēc tam šeit izvēlies ZIP failu.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Vispirms izvēlies lietotājvārdu (⚙️ Iestatījumi).",
+"Gefällt mir": "Patīk",
+"Kommentare": "Komentāri",
+"{n} Personen gefällt das": "Patīk {n} cilvēkiem",
+"⏳ Lade …": "⏳ Ielādē …",
+"Noch keine Kommentare.": "Vēl nav komentāru.",
+"Kommentar löschen": "Dzēst komentāru",
+"Kommentar löschen?": "Dzēst komentāru?",
+"Kommentar schreiben …": "Raksti komentāru …",
+"Senden": "Sūtīt"
 });

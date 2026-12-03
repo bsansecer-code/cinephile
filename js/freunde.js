@@ -55,7 +55,8 @@ async function freundeAnzeigen() {
       .order('datum', { ascending: false }).limit(40));
     feedBox.append(element('div', 'abschnitt', t('📰 Neuigkeiten')));
     if (!feed.length) feedBox.append(element('div', 'klein', t('Noch keine Aktivität.')));
-    feed.forEach((z) => feedBox.append(feedEintrag(z, namen[z.user_id])));
+    const info = await reaktionenLaden(feed).catch(() => ({}));
+    feed.forEach((z) => feedBox.append(feedEintrag(z, namen[z.user_id], info[reaktionsSchluessel(z.user_id, z.typ, z.tmdb_id)])));
   } catch (fehler) { feedBox.innerHTML = ''; feedBox.append(element('div', 'meldung fehler', '❌ ' + fehler.message)); }
 }
 
@@ -68,7 +69,7 @@ function personZeile(p) {
   return zeile;
 }
 
-function feedEintrag(z, name) {
+function feedEintrag(z, name, info) {
   const film = { id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster };
   const zeile = element('div', 'feedEintrag');
   zeile.append(posterBild(z.poster, 'w92'));
@@ -81,6 +82,7 @@ function feedEintrag(z, name) {
     if (z.spoiler) r.addEventListener('click', (e) => { e.stopPropagation(); r.classList.remove('spoiler'); });
     was.append(r);
   }
+  was.append(reaktionsLeiste(z, info));
   zeile.append(was);
   zeile.addEventListener('click', () => detailsVonEbene(film));
   return zeile;
@@ -166,7 +168,9 @@ async function personOeffnen(userId) {
       ihreListen.forEach((l) => inhalt.append(listenKarte(l, false)));
     }
     inhalt.append(element('div', 'abschnitt', t('📖 Zuletzt gesehen')));
-    ihre.slice(0, 30).forEach((z) => inhalt.append(feedEintrag(z, p.name)));
+    const zuletzt = ihre.slice(0, 30);
+    const info = await reaktionenLaden(zuletzt).catch(() => ({}));
+    zuletzt.forEach((z) => inhalt.append(feedEintrag(z, p.name, info[reaktionsSchluessel(z.user_id, z.typ, z.tmdb_id)])));
   } catch (fehler) { inhalt.innerHTML = ''; inhalt.append(element('div', 'meldung fehler', '❌ ' + fehler.message)); }
 }
 

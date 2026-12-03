@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Izvan mreže – vidiš spremljene podatke",
 "✅ Wieder online": "✅ Ponovno na mreži",
 "📥 Von Letterboxd importieren": "📥 Uvezi iz Letterboxda",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Na Letterboxdu: Settings → Import & Export → Export Your Data. Zatim ovdje odaberi ZIP datoteku."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Na Letterboxdu: Settings → Import & Export → Export Your Data. Zatim ovdje odaberi ZIP datoteku.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Najprije odaberi korisničko ime (⚙️ Postavke).",
+"Gefällt mir": "Sviđa mi se",
+"Kommentare": "Komentari",
+"{n} Personen gefällt das": "Broj osoba kojima se sviđa: {n}",
+"⏳ Lade …": "⏳ Učitavanje …",
+"Noch keine Kommentare.": "Još nema komentara.",
+"Kommentar löschen": "Izbriši komentar",
+"Kommentar löschen?": "Izbrisati komentar?",
+"Kommentar schreiben …": "Napiši komentar …",
+"Senden": "Pošalji"
 });

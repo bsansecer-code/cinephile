@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Offline – vidíš uložené údaje",
 "✅ Wieder online": "✅ Opäť online",
 "📥 Von Letterboxd importieren": "📥 Importovať z Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Na Letterboxd: Settings → Import & Export → Export Your Data. Potom tu vyber súbor ZIP."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Na Letterboxd: Settings → Import & Export → Export Your Data. Potom tu vyber súbor ZIP.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Najprv si vyber používateľské meno (⚙️ Nastavenia).",
+"Gefällt mir": "Páči sa mi",
+"Kommentare": "Komentáre",
+"{n} Personen gefällt das": "Počet ľudí, ktorým sa to páči: {n}",
+"⏳ Lade …": "⏳ Načítavam …",
+"Noch keine Kommentare.": "Zatiaľ žiadne komentáre.",
+"Kommentar löschen": "Vymazať komentár",
+"Kommentar löschen?": "Vymazať komentár?",
+"Kommentar schreiben …": "Napíš komentár …",
+"Senden": "Odoslať"
 });

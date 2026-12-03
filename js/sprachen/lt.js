@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Neprisijungus – matai išsaugotus duomenis",
 "✅ Wieder online": "✅ Vėl prisijungta",
 "📥 Von Letterboxd importieren": "📥 Importuoti iš Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd: Settings → Import & Export → Export Your Data. Tada čia pasirink ZIP failą."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd: Settings → Import & Export → Export Your Data. Tada čia pasirink ZIP failą.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Pirmiausia pasirink naudotojo vardą (⚙️ Nustatymai).",
+"Gefällt mir": "Patinka",
+"Kommentare": "Komentarai",
+"{n} Personen gefällt das": "Patinka žmonėms: {n}",
+"⏳ Lade …": "⏳ Įkeliama …",
+"Noch keine Kommentare.": "Komentarų dar nėra.",
+"Kommentar löschen": "Ištrinti komentarą",
+"Kommentar löschen?": "Ištrinti komentarą?",
+"Kommentar schreiben …": "Rašyk komentarą …",
+"Senden": "Siųsti"
 });

@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Ótengt – þú sérð vistuð gögn",
 "✅ Wieder online": "✅ Tengt aftur",
 "📥 Von Letterboxd importieren": "📥 Flytja inn frá Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Á Letterboxd: Settings → Import & Export → Export Your Data. Veldu svo ZIP-skrána hér."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Á Letterboxd: Settings → Import & Export → Export Your Data. Veldu svo ZIP-skrána hér.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Veldu fyrst notandanafn (⚙️ Stillingar).",
+"Gefällt mir": "Líkar við",
+"Kommentare": "Athugasemdir",
+"{n} Personen gefällt das": "{n} líkar þetta",
+"⏳ Lade …": "⏳ Hleð …",
+"Noch keine Kommentare.": "Engar athugasemdir enn.",
+"Kommentar löschen": "Eyða athugasemd",
+"Kommentar löschen?": "Eyða athugasemd?",
+"Kommentar schreiben …": "Skrifaðu athugasemd …",
+"Senden": "Senda"
 });

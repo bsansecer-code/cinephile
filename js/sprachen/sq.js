@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Jashtë linje – po sheh të dhëna të ruajtura",
 "✅ Wieder online": "✅ Sërish në linjë",
 "📥 Von Letterboxd importieren": "📥 Importo nga Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Në Letterboxd: Settings → Import & Export → Export Your Data. Pastaj zgjidh këtu skedarin ZIP."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Në Letterboxd: Settings → Import & Export → Export Your Data. Pastaj zgjidh këtu skedarin ZIP.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Zgjidh fillimisht një emër përdoruesi (⚙️ Cilësimet).",
+"Gefällt mir": "Pëlqej",
+"Kommentare": "Komente",
+"{n} Personen gefällt das": "{n} vetëve u pëlqen",
+"⏳ Lade …": "⏳ Po ngarkohet …",
+"Noch keine Kommentare.": "Ende pa komente.",
+"Kommentar löschen": "Fshi komentin",
+"Kommentar löschen?": "Ta fshij komentin?",
+"Kommentar schreiben …": "Shkruaj një koment …",
+"Senden": "Dërgo"
 });

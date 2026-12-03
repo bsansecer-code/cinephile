@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Offline – je ziet opgeslagen gegevens",
 "✅ Wieder online": "✅ Weer online",
 "📥 Von Letterboxd importieren": "📥 Importeren uit Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Op Letterboxd: Settings → Import & Export → Export Your Data. Kies daarna hier het ZIP-bestand."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Op Letterboxd: Settings → Import & Export → Export Your Data. Kies daarna hier het ZIP-bestand.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Kies eerst een gebruikersnaam (⚙️ Instellingen).",
+"Gefällt mir": "Vind ik leuk",
+"Kommentare": "Reacties",
+"{n} Personen gefällt das": "{n} mensen vinden dit leuk",
+"⏳ Lade …": "⏳ Laden …",
+"Noch keine Kommentare.": "Nog geen reacties.",
+"Kommentar löschen": "Reactie verwijderen",
+"Kommentar löschen?": "Reactie verwijderen?",
+"Kommentar schreiben …": "Schrijf een reactie …",
+"Senden": "Versturen"
 });

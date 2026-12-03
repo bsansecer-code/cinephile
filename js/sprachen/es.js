@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Sin conexión – ves los datos guardados",
 "✅ Wieder online": "✅ Conectado de nuevo",
 "📥 Von Letterboxd importieren": "📥 Importar desde Letterboxd",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "En Letterboxd: Settings → Import & Export → Export Your Data. Luego elige aquí el archivo ZIP."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "En Letterboxd: Settings → Import & Export → Export Your Data. Luego elige aquí el archivo ZIP.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Elige primero un nombre de usuario (⚙️ Ajustes).",
+"Gefällt mir": "Me gusta",
+"Kommentare": "Comentarios",
+"{n} Personen gefällt das": "A {n} personas les gusta",
+"⏳ Lade …": "⏳ Cargando …",
+"Noch keine Kommentare.": "Aún no hay comentarios.",
+"Kommentar löschen": "Eliminar comentario",
+"Kommentar löschen?": "¿Eliminar comentario?",
+"Kommentar schreiben …": "Escribe un comentario …",
+"Senden": "Enviar"
 });

@@ -126,7 +126,7 @@ function tagebuchBox(eintrag) {
     } catch (e) { /* Toast kommt von speichern */ }
     sichern.style.opacity = 1;
   });
-  box.append(zeile, text, spoilerZeile, sichern);
+  box.append(zeile, text, spoilerZeile, sichern, eigeneReaktionen(eintrag));
   if (!ich) box.append(element('div', 'klein', t('🔒 Nur du siehst das.')));
   else if (ich.privat) box.append(element('div', 'klein', t('🔒 Nur Leute, denen du folgst, sehen das.')));
   else box.append(element('div', 'klein', t('🌍 Deine Follower sehen Bewertung und Review.')));
@@ -159,7 +159,7 @@ function staffelBereich(d, kurz) {
 // ================= 🔐 Datenschutz: Export & Konto löschen =================
 $('exportKnopf').addEventListener('click', async () => {
   try {
-    const [g, m, p, n, l, f, fo] = await Promise.all([
+    const [g, m, p, n, l, f, fo, li, ko] = await Promise.all([
       pruefen(sb.from('gesehen').select('*').eq('user_id', ichId)),
       pruefen(sb.from('merkliste').select('*').eq('user_id', ichId)),
       pruefen(sb.from('profil').select('*')),
@@ -167,10 +167,12 @@ $('exportKnopf').addEventListener('click', async () => {
       pruefen(sb.from('listen').select('*, listen_eintraege(*)').eq('user_id', ichId)),
       pruefen(sb.from('fortschritt').select('*')),
       pruefen(sb.from('folgt').select('*').eq('follower', ichId)),
+      pruefen(sb.from('likes').select('*').eq('user_id', ichId)),
+      pruefen(sb.from('kommentare').select('*').eq('user_id', ichId)),
     ]);
     const { data } = await sb.auth.getUser();
     const daten = { exportiert: new Date().toISOString(), email: data.user.email, nutzer: n, profil: p,
-      gesehen: g, merkliste: m, listen: l, serienFortschritt: f, folgt: fo };
+      gesehen: g, merkliste: m, listen: l, serienFortschritt: f, folgt: fo, likes: li, kommentare: ko };
     const datei = new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' });
     const link = element('a', '');
     link.href = URL.createObjectURL(datei);

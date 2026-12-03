@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Çevrimdışı – kayıtlı verileri görüyorsun",
 "✅ Wieder online": "✅ Yeniden çevrimiçi",
 "📥 Von Letterboxd importieren": "📥 Letterboxd'dan içe aktar",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd'da: Settings → Import & Export → Export Your Data. Sonra ZIP dosyasını burada seç."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxd'da: Settings → Import & Export → Export Your Data. Sonra ZIP dosyasını burada seç.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Önce bir kullanıcı adı seç (⚙️ Ayarlar).",
+"Gefällt mir": "Beğen",
+"Kommentare": "Yorumlar",
+"{n} Personen gefällt das": "{n} kişi bunu beğendi",
+"⏳ Lade …": "⏳ Yükleniyor …",
+"Noch keine Kommentare.": "Henüz yorum yok.",
+"Kommentar löschen": "Yorumu sil",
+"Kommentar löschen?": "Yorum silinsin mi?",
+"Kommentar schreiben …": "Yorum yaz …",
+"Senden": "Gönder"
 });

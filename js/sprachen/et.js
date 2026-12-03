@@ -313,5 +313,15 @@ spracheGeladen({
 "📴 Offline – du siehst gespeicherte Daten": "📴 Võrguühenduseta – näed salvestatud andmeid",
 "✅ Wieder online": "✅ Taas võrgus",
 "📥 Von Letterboxd importieren": "📥 Impordi Letterboxdist",
-"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxdis: Settings → Import & Export → Export Your Data. Seejärel vali siin ZIP-fail."
+"Bei Letterboxd: Settings → Import & Export → Export Your Data. Dann die ZIP-Datei hier auswählen.": "Letterboxdis: Settings → Import & Export → Export Your Data. Seejärel vali siin ZIP-fail.",
+"Wähle zuerst einen Benutzernamen (⚙️ Einstellungen).": "Vali kõigepealt kasutajanimi (⚙️ Seaded).",
+"Gefällt mir": "Meeldib",
+"Kommentare": "Kommentaarid",
+"{n} Personen gefällt das": "Meeldib {n} inimesele",
+"⏳ Lade …": "⏳ Laadin …",
+"Noch keine Kommentare.": "Kommentaare veel pole.",
+"Kommentar löschen": "Kustuta kommentaar",
+"Kommentar löschen?": "Kas kustutada kommentaar?",
+"Kommentar schreiben …": "Kirjuta kommentaar …",
+"Senden": "Saada"
 });
