@@ -82,3 +82,7 @@ button.link { background: none; border: none; padding: 0; font: inherit; cursor:
 .benachrichtigung .kommentarText { margin-top: 4px; }
 .schutzReihe { display: flex; gap: 18px; justify-content: center; margin: 10px 0 4px; font-size: 13px; }
 .schutzReihe .link { color: #999; text-decoration: none; }
+
+/* 📤 Teilen */
+.einladungHinweis { margin-top: 20px; font-weight: 600; }
+.teilenVorschau { display: block; width: 100%; max-width: 330px; margin: 10px auto 16px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }

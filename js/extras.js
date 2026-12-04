@@ -126,7 +126,9 @@ function tagebuchBox(eintrag) {
     } catch (e) { /* Toast kommt von speichern */ }
     sichern.style.opacity = 1;
   });
-  box.append(zeile, text, spoilerZeile, sichern, eigeneReaktionen(eintrag));
+  const teilen = knopf(t('📤 Als Bild teilen'), 'nebenKnopf', () => bewertungTeilen({ ...eintrag, notiz: text.value.trim(), spoiler: spoiler.checked }));
+  teilen.style.cssText = 'width:100%;margin-top:10px';
+  box.append(zeile, text, spoilerZeile, sichern, teilen, eigeneReaktionen(eintrag));
   if (!ich) box.append(element('div', 'klein', t('🔒 Nur du siehst das.')));
   else if (ich.privat) box.append(element('div', 'klein', t('🔒 Nur Leute, denen du folgst, sehen das.')));
   else box.append(element('div', 'klein', t('🌍 Deine Follower sehen Bewertung und Review.')));
@@ -196,5 +198,6 @@ $('loeschenKnopf').addEventListener('click', async () => {
 // Beim Start: meinen Benutzernamen laden
 sb.auth.getSession().then(({ data }) => { if (data.session) ichLaden().then(() => {
   if (!$('bereichProfil').classList.contains('versteckt')) profilKopfZeichnen();
+  einladungAnnehmen();
 }).catch(() => {}); });
-sb.auth.onAuthStateChange((ereignis) => { if (ereignis === 'SIGNED_IN') setTimeout(() => ichLaden().catch(() => {}), 0); });
+sb.auth.onAuthStateChange((ereignis) => { if (ereignis === 'SIGNED_IN') setTimeout(() => ichLaden().then(einladungAnnehmen).catch(() => {}), 0); });

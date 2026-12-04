@@ -288,6 +288,14 @@ function statistikZeichnen(ziel) {
     kachel(String(st.diesesJahr.length), t('Titel in {jahr}', { jahr: st.jahr }))
   );
   ziel.append(kacheln);
+  if (st.diesesJahr.length) {
+    const rueck = element('div', 'grossKarte');
+    rueck.style.marginTop = '14px';
+    rueck.append(element('h3', '', t('🎉 Dein Sofaclub-Jahr {jahr}', { jahr: st.jahr })),
+      element('div', 'klein', t('Deine Zahlen und Highlights als Bild – perfekt für die Instagram-Story.')),
+      knopf(t('📤 Jahresrückblick {jahr} teilen', { jahr: st.jahr }), 'grosserKnopf', jahrTeilen));
+    ziel.append(rueck);
+  }
 
   const balken = (titel, eintraege, max) => {
     ziel.append(element('div', 'abschnitt', titel));
@@ -308,15 +316,6 @@ function statistikZeichnen(ziel) {
     st.top.forEach((f) => raster.append(rasterKachel(f, 5)));
     ziel.append(raster);
   }
-  const teilen = knopf(t('📤 Jahresrückblick {jahr} teilen', { jahr: st.jahr }), 'grosserKnopf', () => {
-    const text = t('🎬 Mein Sofaclub-Jahr {jahr}: {n} Titel, {h} Stunden insgesamt', { jahr: st.jahr, n: st.diesesJahr.length, h: Math.round(st.minuten / 60) }) +
-      (st.topGenres.length ? ', ' + t('Lieblingsgenre: {g}', { g: st.topGenres[0][0] }) : '') +
-      (st.top.length ? '. ' + t('Top-Titel: {liste}', { liste: st.top.slice(0, 3).map((f) => f.titel).join(', ') }) : '') + ' 🍿';
-    if (navigator.share) navigator.share({ text }).catch(() => {});
-    else { navigator.clipboard.writeText(text).then(() => toast(t('📋 Text kopiert'))); }
-  });
-  teilen.style.marginTop = '20px';
-  ziel.append(teilen);
 }
 
 // ---------- 📺 Serien-Fortschritt ----------

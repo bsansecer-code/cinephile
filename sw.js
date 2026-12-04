@@ -15,6 +15,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) return e.respondWith(zuerstInternet(req));
+  if (url.hostname === 'image.tmdb.org' && url.searchParams.has('teilen')) return; // fürs Teilen-Bild frisch mit CORS laden
   if (url.hostname === 'image.tmdb.org') return e.respondWith(zuerstSpeicher(req));
   // alles andere (Datenbank, Server, YouTube …) normal übers Internet
 });

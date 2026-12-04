@@ -38,6 +38,9 @@ async function freundeAnzeigen() {
     }, 350);
   });
   ziel.append(feld, treffer);
+  const einladen = knopf(t('📨 Freunde zu Sofaclub einladen'), 'nebenKnopf', freundeEinladen);
+  einladen.style.cssText = 'width:100%;margin-top:12px';
+  ziel.append(einladen);
 
   // Ich folge … + Feed
   const feedBox = element('div', '');
