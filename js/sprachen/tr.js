@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Görsel olarak paylaş",
 "📤 Teilen": "📤 Paylaş",
 "📨 Freunde zu Sofaclub einladen": "📨 Arkadaşlarını Sofaclub'a davet et",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Bağlantı kopyalandı – WhatsApp vb.'ye yapıştır."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Bağlantı kopyalandı – WhatsApp vb.'ye yapıştır.",
+"{titel} läuft jetzt auf {dienst}": "{titel} artık {dienst} üzerinde",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Listendeki bir yapım aboneliklerine geldiğinde burada görürsün.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Ve listendeki bir yapım aboneliklerine geldiğinde.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Bir yapım aboneliklerine geldiğinde sana haber veririz."
 });

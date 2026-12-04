@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Distribuie ca imagine",
 "📤 Teilen": "📤 Distribuie",
 "📨 Freunde zu Sofaclub einladen": "📨 Invită prieteni pe Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link copiat – lipește-l în WhatsApp etc."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link copiat – lipește-l în WhatsApp etc.",
+"{titel} läuft jetzt auf {dienst}": "{titel} e acum pe {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Când un titlu din lista ta apare pe abonamentele tale, îl vezi aici.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Și când un titlu din lista ta apare pe abonamentele tale.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Când un titlu apare pe abonamentele tale, te anunțăm."
 });

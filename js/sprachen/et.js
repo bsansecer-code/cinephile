@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Jaga pildina",
 "📤 Teilen": "📤 Jaga",
 "📨 Freunde zu Sofaclub einladen": "📨 Kutsu sõpru Sofaclubi",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link kopeeritud – kleebi see WhatsAppi jne."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link kopeeritud – kleebi see WhatsAppi jne.",
+"{titel} läuft jetzt auf {dienst}": "{titel} on nüüd teenuses {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kui sinu nimekirja pealkiri jõuab sinu teenustesse, näed seda siin.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Ja kui sinu nimekirja pealkiri jõuab sinu teenustesse.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kui pealkiri jõuab sinu teenustesse, anname teada."
 });

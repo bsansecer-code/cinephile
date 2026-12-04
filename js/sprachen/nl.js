@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Delen als afbeelding",
 "📤 Teilen": "📤 Delen",
 "📨 Freunde zu Sofaclub einladen": "📨 Vrienden uitnodigen voor Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link gekopieerd – plak hem in WhatsApp & co."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link gekopieerd – plak hem in WhatsApp & co.",
+"{titel} läuft jetzt auf {dienst}": "{titel} staat nu op {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Komt een titel van je lijst bij je abonnementen, dan zie je dat hier.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 En als een titel van je lijst bij je abonnementen komt.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Komt een titel bij je abonnementen, dan laten we het je weten."
 });

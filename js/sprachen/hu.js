@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Megosztás képként",
 "📤 Teilen": "📤 Megosztás",
 "📨 Freunde zu Sofaclub einladen": "📨 Barátok meghívása a Sofaclubra",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link kimásolva – illeszd be WhatsAppba stb."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link kimásolva – illeszd be WhatsAppba stb.",
+"{titel} läuft jetzt auf {dienst}": "{titel} már elérhető itt: {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Ha a listád egyik címe megjelenik az előfizetéseidben, itt látod.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 És ha a listád egyik címe megjelenik az előfizetéseidben.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Ha egy cím megjelenik az előfizetéseidben, szólunk."
 });

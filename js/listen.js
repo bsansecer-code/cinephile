@@ -41,6 +41,7 @@ function merklisteAnzeigen() {
   const imAbo = (f) => (verfuegbar[schluessel(f)] || []).length > 0;
   const sortiert = [...merkliste].sort((a, b) => (imAbo(b) - imAbo(a)) || (new Date(b.datum) - new Date(a.datum)));
   const anzahl = sortiert.filter(imAbo).length;
+  if (merkliste.length && profil.dienste.length) $('listeMerkliste').append(element('div', 'klein alarmHinweis', t('🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.')));
   if (anzahl) $('listeMerkliste').append(element('div', 'abschnitt', t('▶ Jetzt in deinen Abos ({n})', { n: anzahl })));
   sortiert.forEach((film, i) => {
     if (anzahl && i === anzahl) $('listeMerkliste').append(element('div', 'abschnitt', t('Weitere')));

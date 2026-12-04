@@ -217,6 +217,7 @@ async function appStarten() {
   $('kontoKnopf').classList.remove('versteckt');
   $('glockeKnopf').classList.remove('versteckt');
   setTimeout(glockePruefen, 1500);
+  setTimeout(pushAuffrischen, 4000);
   tabZeigen(localStorage.getItem('tab') || 'Entdecken');
   // ⚡ Sofort-Start: zuletzt gespeicherte Listen sofort zeigen, dann im Hintergrund aktualisieren
   const { data: { session } } = await sb.auth.getSession();

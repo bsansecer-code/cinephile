@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Podijeli kao sliku",
 "📤 Teilen": "📤 Podijeli",
 "📨 Freunde zu Sofaclub einladen": "📨 Pozovi prijatelje na Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link kopiran – zalijepi ga u WhatsApp i sl."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link kopiran – zalijepi ga u WhatsApp i sl.",
+"{titel} läuft jetzt auf {dienst}": "{titel} je sada na {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kad naslov s tvoje liste stigne na tvoje servise, vidjet ćeš to ovdje.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 I kad naslov s tvoje liste stigne na tvoje servise.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kad naslov stigne na tvoje servise, javit ćemo ti."
 });

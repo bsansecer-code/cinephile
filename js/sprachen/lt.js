@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Dalintis paveikslėliu",
 "📤 Teilen": "📤 Dalintis",
 "📨 Freunde zu Sofaclub einladen": "📨 Pakviesti draugus į Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Nuoroda nukopijuota – įklijuok ją į WhatsApp ir pan."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Nuoroda nukopijuota – įklijuok ją į WhatsApp ir pan.",
+"{titel} läuft jetzt auf {dienst}": "{titel} dabar yra {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kai pavadinimas iš tavo sąrašo atsiras tavo prenumeratose, pamatysi tai čia.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Ir kai pavadinimas iš tavo sąrašo atsiras tavo prenumeratose.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kai pavadinimas atsiras tavo prenumeratose, pranešime."
 });

@@ -16,6 +16,25 @@ async function pushAbo() {
   return reg ? reg.pushManager.getSubscription() : null;
 }
 
+// Texte in meiner Sprache mitschicken – der Server setzt nur noch Name, Titel und Dienst ein
+const pushVorlagen = () => ({
+  like: '{name} ' + t('mag deine Bewertung von {titel}'),
+  kommentar: '{name} ' + t('hat {titel} kommentiert:') + ' {text}',
+  folgt: '{name} ' + t('folgt dir jetzt'),
+  dienst: '🍿 ' + t('{titel} läuft jetzt auf {dienst}'),
+});
+async function aboSpeichern(abo) {
+  const j = abo.toJSON();
+  await pruefen(sb.from('push_abos').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, vorlagen: pushVorlagen() }));
+}
+// Beim Start: bestehendes Abo mit aktuellen Texten (Sprache, neue Arten) auffrischen
+async function pushAuffrischen() {
+  try {
+    const abo = await pushAbo();
+    if (abo && Notification.permission === 'granted' && (await meineId())) await aboSpeichern(abo);
+  } catch (e) { /* egal */ }
+}
+
 async function pushEinschalten() {
   if (!pushMoeglich()) {
     toast(istIos() && !imHomeBildschirm()
@@ -29,16 +48,7 @@ async function pushEinschalten() {
     const reg = await navigator.serviceWorker.ready;
     const abo = (await reg.pushManager.getSubscription()) ||
       await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: schluesselAlsBytes(VAPID_OEFFENTLICH) });
-    const j = abo.toJSON();
-    // Texte in meiner Sprache mitschicken – der Server setzt nur noch Name und Titel ein
-    await pruefen(sb.from('push_abos').upsert({
-      endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth,
-      vorlagen: {
-        like: '{name} ' + t('mag deine Bewertung von {titel}'),
-        kommentar: '{name} ' + t('hat {titel} kommentiert:') + ' {text}',
-        folgt: '{name} ' + t('folgt dir jetzt'),
-      },
-    }));
+    await aboSpeichern(abo);
     toast(t('🔔 Push-Nachrichten sind an'));
     return true;
   } catch (f) { toast('❌ ' + f.message); return false; }
@@ -63,7 +73,8 @@ async function pushBereichZeichnen() {
   const zeile = element('label', 'umschalter');
   const text = element('div', '');
   text.append(element('b', '', t('📲 Push-Nachrichten')),
-    element('div', 'klein', t('Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.')));
+    element('div', 'klein', t('Bei neuen Followern, Likes und Kommentaren – auch wenn die App zu ist.')),
+    element('div', 'klein', t('🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.')));
   const schalter = element('input', '');
   schalter.type = 'checkbox';
   schalter.checked = !!(await pushAbo().catch(() => null)) && Notification.permission === 'granted';

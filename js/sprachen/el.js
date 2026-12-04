@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Κοινοποίηση ως εικόνα",
 "📤 Teilen": "📤 Κοινοποίηση",
 "📨 Freunde zu Sofaclub einladen": "📨 Προσκάλεσε φίλους στο Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Ο σύνδεσμος αντιγράφηκε – επικόλλησέ τον στο WhatsApp κ.λπ."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Ο σύνδεσμος αντιγράφηκε – επικόλλησέ τον στο WhatsApp κ.λπ.",
+"{titel} läuft jetzt auf {dienst}": "Το {titel} είναι τώρα στο {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Όταν ένας τίτλος της λίστας σου έρθει στις συνδρομές σου, θα το δεις εδώ.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Και όταν ένας τίτλος της λίστας σου έρθει στις συνδρομές σου.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Όταν ένας τίτλος έρθει στις συνδρομές σου, θα σε ενημερώσουμε."
 });

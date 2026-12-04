@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Sdílet jako obrázek",
 "📤 Teilen": "📤 Sdílet",
 "📨 Freunde zu Sofaclub einladen": "📨 Pozvat přátele na Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Odkaz zkopírován – vlož ho do WhatsAppu apod."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Odkaz zkopírován – vlož ho do WhatsAppu apod.",
+"{titel} läuft jetzt auf {dienst}": "{titel} je teď na {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Když se titul z tvého seznamu objeví v tvých službách, uvidíš to tady.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 A když se titul z tvého seznamu objeví v tvých službách.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Když se titul objeví v tvých službách, dáme ti vědět."
 });

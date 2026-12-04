@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Share as image",
 "📤 Teilen": "📤 Share",
 "📨 Freunde zu Sofaclub einladen": "📨 Invite friends to Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link copied – paste it into WhatsApp & co."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link copied – paste it into WhatsApp & co.",
+"{titel} läuft jetzt auf {dienst}": "{titel} is now on {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 When a title from your watchlist arrives on your services, you'll see it here.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 And when a title from your watchlist arrives on your services.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 When a title arrives on your services, we'll let you know."
 });

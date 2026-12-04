@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Kopīgot kā attēlu",
 "📤 Teilen": "📤 Kopīgot",
 "📨 Freunde zu Sofaclub einladen": "📨 Uzaicināt draugus uz Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Saite nokopēta – ielīmē to WhatsApp u. c."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Saite nokopēta – ielīmē to WhatsApp u. c.",
+"{titel} läuft jetzt auf {dienst}": "{titel} tagad ir {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kad nosaukums no tava saraksta parādās tavos abonementos, tu to redzēsi šeit.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Un kad nosaukums no tava saraksta parādās tavos abonementos.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kad nosaukums parādās tavos abonementos, mēs tev paziņosim."
 });

@@ -29,6 +29,7 @@ const STANDARD = {
   like: '{name} mag deine Bewertung von {titel}',
   kommentar: '{name} hat {titel} kommentiert: {text}',
   folgt: '{name} folgt dir jetzt',
+  dienst: '🍿 {titel} läuft jetzt auf {dienst}',
 };
 const fuellen = (vorlage: string, werte: Record<string, string>) =>
   vorlage.replace(/\{(\w+)\}/g, (ganz, n) => (n in werte ? werte[n] : ganz));
@@ -38,28 +39,33 @@ Deno.serve(async (req) => {
   if (!gleich(req.headers.get('x-push-geheimnis') || '', Deno.env.get('PUSH_GEHEIMNIS') || '')) return antwort({ fehler: 'Nicht erlaubt' }, 401);
 
   const { tabelle, zeile } = await req.json();
-  let art: 'like' | 'kommentar' | 'folgt', von: string, an: string;
+  let art: 'like' | 'kommentar' | 'folgt' | 'dienst', von: string, an: string;
   if (tabelle === 'likes') { art = 'like'; von = zeile.user_id; an = zeile.ziel_user; }
   else if (tabelle === 'kommentare') { art = 'kommentar'; von = zeile.user_id; an = zeile.ziel_user; }
   else if (tabelle === 'folgt') { art = 'folgt'; von = zeile.follower; an = zeile.gefolgt; }
+  else if (tabelle === 'dienst_alarm') { art = 'dienst'; von = 'sofaclub'; an = zeile.user_id; }
   else return antwort({ fehler: 'Unbekannt' }, 400);
   if (!von || !an || von === an) return antwort({ gesendet: 0 });
 
   const db = createClient(Deno.env.get('SUPABASE_URL')!, geheimerSchluessel(), { auth: { persistSession: false } });
   const [{ data: abos, error: abosFehler }, { data: wer }] = await Promise.all([
     db.from('push_abos').select('*').eq('user_id', an),
-    db.from('nutzer').select('name').eq('user_id', von),
+    art === 'dienst' ? Promise.resolve({ data: null }) : db.from('nutzer').select('name').eq('user_id', von),
   ]);
   if (abosFehler) return antwort({ fehler: 'Abos nicht lesbar: ' + abosFehler.message }, 500);
   if (!abos || !abos.length) return antwort({ gesendet: 0, abos: 0 });
   let titel = '';
-  if (art !== 'folgt') {
+  if (art === 'dienst') {
+    const { data: m } = await db.from('merkliste').select('titel').match({ user_id: an, typ: zeile.typ, tmdb_id: zeile.tmdb_id });
+    titel = m && m[0] ? m[0].titel : '';
+  } else if (art !== 'folgt') {
     const { data: g } = await db.from('gesehen').select('titel').match({ user_id: an, typ: zeile.typ, tmdb_id: zeile.tmdb_id });
     titel = g && g[0] ? g[0].titel : '';
   }
   const werte = {
     name: '@' + (wer && wer[0] ? wer[0].name : '?'),
     titel,
+    dienst: String(zeile.anbieter_name || ''),
     text: art === 'kommentar' ? '„' + String(zeile.text || '').slice(0, 120) + '“' : '',
   };
 

@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Deila sem mynd",
 "📤 Teilen": "📤 Deila",
 "📨 Freunde zu Sofaclub einladen": "📨 Bjóða vinum á Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Tengill afritaður – límdu hann inn í WhatsApp o.fl."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Tengill afritaður – límdu hann inn í WhatsApp o.fl.",
+"{titel} läuft jetzt auf {dienst}": "{titel} er núna á {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Þegar titill af listanum þínum kemur á áskriftirnar þínar sérðu það hér.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Og þegar titill af listanum þínum kemur á áskriftirnar þínar.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Þegar titill kemur á áskriftirnar þínar látum við þig vita."
 });

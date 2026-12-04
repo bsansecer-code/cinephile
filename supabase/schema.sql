@@ -491,3 +491,68 @@ create trigger push_folgt after insert on public.folgt for each row execute func
 -- Server-Funktion «push» liest Abos und räumt ungültige auf
 grant select, delete on public.push_abos to service_role;
 grant select on public.nutzer, public.gesehen to service_role;
+
+-- ============ 🍿 Dienst-Alarm: Merkliste-Titel neu in meinem Abo ============
+-- Täglich prüft die Server-Funktion «dienstalarm», welche Merkliste-Titel neu bei meinen Diensten laufen.
+alter table public.merkliste add column if not exists alarm_geprueft timestamptz;
+alter table public.profil
+  add column if not exists alarm_dienste integer[],
+  add column if not exists alarm_land text;
+
+create table if not exists public.dienst_alarm (
+  user_id uuid not null,
+  typ text not null,
+  tmdb_id integer not null,
+  anbieter_id integer not null,
+  anbieter_name text not null check (char_length(anbieter_name) <= 100),
+  logo text check (char_length(logo) <= 200),
+  still boolean not null default false,    -- true = war schon verfügbar, als der Titel dazukam → keine Nachricht
+  seit timestamptz not null default now(),
+  primary key (user_id, typ, tmdb_id, anbieter_id),
+  foreign key (user_id, typ, tmdb_id) references public.merkliste (user_id, typ, tmdb_id) on delete cascade
+);
+create index if not exists dienst_alarm_user_idx on public.dienst_alarm (user_id, seit desc);
+alter table public.dienst_alarm enable row level security;
+drop policy if exists "nur eigene lesen" on public.dienst_alarm;
+create policy "nur eigene lesen" on public.dienst_alarm for select to authenticated using ((select auth.uid()) = user_id);
+revoke all on public.dienst_alarm from anon, authenticated;
+grant select on public.dienst_alarm to authenticated;
+grant select, insert, delete on public.dienst_alarm to service_role;
+grant select, update on public.merkliste, public.profil to service_role;
+
+-- Push nur für echte Neuigkeiten
+drop trigger if exists push_dienst on public.dienst_alarm;
+create trigger push_dienst after insert on public.dienst_alarm for each row when (not new.still)
+  execute function privat.push_ausloesen();
+
+-- Täglicher Lauf (pg_cron → pg_net → Server-Funktion)
+create extension if not exists pg_cron;
+create or replace function privat.dienstalarm_starten() returns void
+  language plpgsql security definer set search_path = '' as
+$$ declare geheim text;
+begin
+  select decrypted_secret into geheim from vault.decrypted_secrets where name = 'push_geheimnis' limit 1;
+  if geheim is null then return; end if;
+  perform net.http_post(
+    url := 'https://duhljpuvpaocqpwwtwyf.supabase.co/functions/v1/dienstalarm',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-push-geheimnis', geheim),
+    body := '{}'::jsonb, timeout_milliseconds := 10000);
+end $$;
+revoke execute on function privat.dienstalarm_starten() from public, anon, authenticated;
+select cron.schedule('dienstalarm', '17 16 * * *', 'select privat.dienstalarm_starten()');
+
+-- Test/Handbetrieb: mit warten = true liefert die Funktion ihr Ergebnis zurück (in net._http_response)
+drop function if exists privat.dienstalarm_starten();
+create or replace function privat.dienstalarm_starten(warten boolean default false) returns bigint
+  language plpgsql security definer set search_path = '' as
+$$ declare geheim text;
+begin
+  select decrypted_secret into geheim from vault.decrypted_secrets where name = 'push_geheimnis' limit 1;
+  if geheim is null then return null; end if;
+  return net.http_post(
+    url := 'https://duhljpuvpaocqpwwtwyf.supabase.co/functions/v1/dienstalarm',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-push-geheimnis', geheim),
+    body := jsonb_build_object('warten', warten), timeout_milliseconds := case when warten then 120000 else 10000 end);
+end $$;
+revoke execute on function privat.dienstalarm_starten(boolean) from public, anon, authenticated;
+select cron.schedule('dienstalarm', '17 16 * * *', 'select privat.dienstalarm_starten()');

@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Del som billede",
 "📤 Teilen": "📤 Del",
 "📨 Freunde zu Sofaclub einladen": "📨 Inviter venner til Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link kopieret – indsæt det i WhatsApp & co."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Link kopieret – indsæt det i WhatsApp & co.",
+"{titel} läuft jetzt auf {dienst}": "{titel} er nu på {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Når en titel fra din liste kommer på dine abonnementer, ser du det her.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Og når en titel fra din liste kommer på dine abonnementer.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Når en titel kommer på dine abonnementer, giver vi dig besked."
 });

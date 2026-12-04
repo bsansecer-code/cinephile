@@ -373,5 +373,9 @@ spracheGeladen({
 "📤 Als Bild teilen": "📤 Ndaje si imazh",
 "📤 Teilen": "📤 Ndaj",
 "📨 Freunde zu Sofaclub einladen": "📨 Fto miq në Sofaclub",
-"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Lidhja u kopjua – ngjite në WhatsApp etj."
+"🔗 Link kopiert – füge ihn in WhatsApp & Co. ein": "🔗 Lidhja u kopjua – ngjite në WhatsApp etj.",
+"{titel} läuft jetzt auf {dienst}": "{titel} tani është në {dienst}",
+"🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kur një titull nga lista jote vjen në abonimet e tua, do ta shohësh këtu.",
+"🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Dhe kur një titull nga lista jote vjen në abonimet e tua.",
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kur një titull vjen në abonimet e tua, të njoftojmë."
 });
