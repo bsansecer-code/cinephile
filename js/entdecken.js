@@ -11,6 +11,26 @@ let ausgeblendet = new Set();   // "Nicht für mich" – kommt nie wieder (in de
 localStorage.removeItem('uebersprungen');
 
 const schluessel = (f) => f.typ + ':' + f.id;
+
+// Satzende-Muster (ältere iPhones kennen «(?<=» nicht → einfachere Variante)
+let SATZENDE;
+try { SATZENDE = new RegExp('(?<=[^\\d\\s][.!?…]["“”»«)]?)\\s+(?=[„"«(\\p{Lu}])', 'u'); }
+catch (e) { SATZENDE = /\s+(?=[A-ZÄÖÜ„"«(])/; }
+// Kurzfassung für die Karte: ganze Sätze bis ca. 150 Zeichen, sonst am Wortende kürzen
+function kurzfassung(text, max = 160) {
+  text = (text || '').replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  // Satzende: . ! ? … (nicht nach Ziffern wie «50. Hungerspiele»), danach Leerzeichen + Grossbuchstabe
+  const saetze = text.split(SATZENDE);
+  let kurz = '';
+  for (const satz of saetze) { const neu = kurz ? kurz + ' ' + satz : satz; if (neu.length > max) break; kurz = neu; }
+  if (kurz.length >= 60) return /[.!?…"“”»)]$/.test(kurz) ? kurz : kurz + ' …';
+  const schnitt = text.slice(0, max);
+  let ende = schnitt.slice(0, Math.max(schnitt.lastIndexOf(' '), 60));
+  // nicht mit «die», «am», «50.» o. ä. aufhören
+  for (let i = 0; i < 3 && /\s(\S{1,3}|\d+\.?)$/.test(ende); i++) ende = ende.replace(/\s(\S{1,3}|\d+\.?)$/, '');
+  return ende.replace(/[,;:\s–-]+$/, '') + ' …';
+}
 function bekannt(f) {
   return uebersprungen.has(schluessel(f)) || ausgeblendet.has(schluessel(f)) ||
     gesehen.some((g) => g.id === f.id && g.typ === f.typ) ||
@@ -111,8 +131,8 @@ function swipeKarte(film, dahinter) {
     karte.append(w);
   }
   if (film.meineDienste && film.meineDienste.length) karte.append(dienstLogos(film.meineDienste));
+  if (film.beschreibung) info.append(element('div', 'kartenText', kurzfassung(film.beschreibung)));
   if (film.grund) info.append(element('div', 'grund', '💡 ' + (film.grundTitel ? t('Weil du „{titel}“ {sterne} gegeben hast', { titel: film.grundTitel, sterne: film.grundSterne }) : film.grund)));
-  else if (film.beschreibung) info.append(element('div', 'kartenText', film.beschreibung));
   karte.append(info);
   if (!dahinter) wischenEinrichten(karte, film);
   return karte;

@@ -7,6 +7,11 @@ const { chromium, seite, pruefe, fertig, text } = require('./hilfe');
     await p.waitForSelector('.swipeKarte:not(.dahinter):not(.skelett) .kartenTitel', { timeout: 20000 });
     const titel = () => text(p, '.swipeKarte:not(.dahinter) .kartenTitel');
 
+    // Kurzfassung: vorhanden, ganze Sätze oder sauber mit « …» gekürzt, höchstens ~160 Zeichen
+    const kurz = await text(p, '.swipeKarte:not(.dahinter) .kartenText');
+    pruefe(kurz.length > 20 && kurz.length <= 170 && (/[.!?…"“”»)]$/.test(kurz)), 'Kurzfassung auf der Karte', kurz);
+    pruefe(await p.evaluate(() => { const e = document.querySelector('.swipeKarte:not(.dahinter) .kartenText'); return e.scrollHeight <= e.clientHeight + 2; }), 'Kurzfassung ist vollständig sichtbar');
+
     // → rechts wischen öffnet das Sterne-Blatt
     const t1 = await titel();
     const box = await p.locator('.swipeKarte:not(.dahinter)').boundingBox();

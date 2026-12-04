@@ -224,7 +224,20 @@ async function entdecken(kategorie: string, seite: number, land: string, dienste
     id: r.id, typ: k.art === 'tv' ? 'serie' : 'film', titel: r.title || r.name, jahr: jahrVon(r),
     poster: r.poster_path || '', tmdb: r.vote_average || 0, beschreibung: r.overview || '',
   }));
+  await beschreibungErgaenzen(titel);
   return dienste.length ? await mitMeinenDiensten(titel, land, dienste) : titel;
+}
+
+// Fehlt die Beschreibung in meiner Sprache, die englische nehmen (für die Kurzfassung auf der Karte)
+async function beschreibungErgaenzen(liste: any[]) {
+  if (sprache().startsWith('en')) return;
+  const fehlend = liste.filter((t) => !t.beschreibung).slice(0, 20);
+  await Promise.all(fehlend.map(async (t) => {
+    try {
+      const d = await tmdb('/' + (t.typ === 'serie' ? 'tv' : 'movie') + '/' + t.id + '?language=en-US');
+      t.beschreibung = d.overview || '';
+    } catch (_) { /* egal */ }
+  }));
 }
 
 // ---------- Meine Dienste ----------
@@ -321,6 +334,7 @@ async function empfehlungen(db: any, land: string, dienste: number[]) {
     })
     .sort((a: any, b: any) => b.wertung - a.wertung)
     .slice(0, 30);
+  await beschreibungErgaenzen(liste);
   if (!dienste.length) return liste;
   // Was in deinen Abos läuft, kommt zuerst
   const mit = await mitMeinenDiensten(liste, land, dienste);
