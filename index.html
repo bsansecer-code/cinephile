@@ -113,6 +113,11 @@
         <button class="segment" data-teil="EigeneListen">📚 Meine Listen</button>
       </div>
       <div id="teilMerkliste">
+        <div class="chips" id="filterMerkliste">
+          <button class="chip aktiv" data-filter="alle">Alle</button>
+          <button class="chip" data-filter="abend">🌙 Heute Abend</button>
+          <button class="chip" data-filter="kurz">⚡ Unter 90 Min.</button>
+        </div>
         <div id="meldungMerkliste" class="meldung"></div>
         <div id="listeMerkliste"></div>
       </div>
@@ -246,5 +251,6 @@
   <script src="js/schutz.js"></script>
   <script src="js/push.js"></script>
   <script src="js/teilen.js"></script>
+  <script src="js/favoriten.js"></script>
 </body>
 </html>

@@ -188,6 +188,8 @@ async function profilLaden() {
 
 // Welche Titel der Merkliste laufen in meinen Abos?  { "film:123": [{id,name,logo}] }
 let verfuegbar = {};
+let laufzeiten = {};          // { "film:123": 148 } – für den Filter „Heute Abend“
+let merkFilter = 'alle';      // Merkliste: alle | abend | kurz
 async function verfuegbarkeitLaden() {
   if (!profil.dienste.length || !merkliste.length) return;
   const offen = merkliste.filter((f) => !(schluessel(f) in verfuegbar));
@@ -195,6 +197,7 @@ async function verfuegbarkeitLaden() {
   try {
     const antwort = await server({ aktion: 'verfuegbarkeit', titel: offen.map((f) => ({ id: f.id, typ: f.typ })) });
     Object.assign(verfuegbar, antwort.verfuegbar);
+    Object.assign(laufzeiten, antwort.laufzeiten || {});
     if (!$('bereichListen').classList.contains('versteckt')) merklisteAnzeigen();
   } catch (e) { /* nur ein Extra */ }
 }
@@ -273,7 +276,7 @@ async function alteDatenUebernehmen() {
 // Deine Listen liegen in deiner eigenen Datenbank – jeder Nutzer sieht nur seine eigenen Daten.
 const ausDb = (z) => ({ id: z.tmdb_id, typ: z.typ, titel: z.titel, jahr: z.jahr, poster: z.poster,
                         sterne: z.sterne == null ? null : Number(z.sterne), notiz: z.notiz, datum: z.datum, gesehenAm: z.gesehen_am,
-                        spoiler: z.spoiler, laufzeit: z.laufzeit, genres: z.genres });
+                        spoiler: z.spoiler, laufzeit: z.laufzeit, genres: z.genres, nochmal: z.nochmal || [] });
 const NETZFEHLER = /Failed to fetch|NetworkError|Load failed|Failed to send/i;
 async function pruefen(auftrag) {
   const { data, error } = await auftrag;

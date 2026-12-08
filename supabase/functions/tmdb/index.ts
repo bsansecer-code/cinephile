@@ -59,7 +59,7 @@ async function aktionAusfuehren(p: any, db: any) {
     if (p.aktion === 'start') return json({ titel: await startTitel() });
     if (p.aktion === 'anbieter') return json({ anbieter: await anbieterListe(land) });
     if (p.aktion === 'abgleich') return json({ treffer: await abgleich(p.liste) });
-    if (p.aktion === 'verfuegbarkeit') return json({ verfuegbar: await verfuegbarkeit(p.titel, land, dienste) });
+    if (p.aktion === 'verfuegbarkeit') return json(await verfuegbarkeit(p.titel, land, dienste));
     return json({ fehler: 'Unbekannte Aktion' }, 400);
   } catch (err) {
     return json({ fehler: String(err) }, 500);
@@ -291,12 +291,25 @@ async function mitMeinenDiensten(titel: any[], land: string, dienste: number[]) 
   return titel.map((t, i) => ({ ...t, meineDienste: listen[i] }));
 }
 async function verfuegbarkeit(titel: any, land: string, dienste: number[]) {
-  if (!Array.isArray(titel) || !dienste.length) return {};
+  if (!Array.isArray(titel) || !dienste.length) return { verfuegbar: {}, laufzeiten: {} };
   const liste = titel.slice(0, 60).map((t: any) => ({ id: Number(t.id), typ: t.typ === 'serie' ? 'serie' : 'film' }))
     .filter((t: any) => Number.isInteger(t.id) && t.id > 0);
-  const ergebnis: Record<string, any[]> = {};
-  (await mitMeinenDiensten(liste, land, dienste)).forEach((t) => { ergebnis[t.typ + ':' + t.id] = t.meineDienste; });
-  return ergebnis;
+  const verfuegbar: Record<string, any[]> = {}, laufzeiten: Record<string, number> = {};
+  // Ein Aufruf pro Titel: Anbieter + Laufzeit (für den Filter „Heute Abend“)
+  await Promise.all(liste.map(async (t: any) => {
+    const k = t.typ + ':' + t.id;
+    try {
+      const d = await tmdb('/' + (t.typ === 'serie' ? 'tv' : 'movie') + '/' + t.id + '?append_to_response=watch/providers');
+      const s = ((d['watch/providers'] && d['watch/providers'].results) || {})[land] || {};
+      const schon = new Set<number>();
+      verfuegbar[k] = [...(s.flatrate || []), ...(s.free || []), ...(s.ads || [])]
+        .filter((a: any) => dienste.includes(a.provider_id) && !schon.has(a.provider_id) && schon.add(a.provider_id))
+        .map((a: any) => ({ id: a.provider_id, name: a.provider_name, logo: a.logo_path }));
+      const min = t.typ === 'serie' ? ((d.episode_run_time || [])[0] || (d.last_episode_to_air || {}).runtime || 0) : (d.runtime || 0);
+      if (min) laufzeiten[k] = min;
+    } catch (_e) { verfuegbar[k] = []; }
+  }));
+  return { verfuegbar, laufzeiten };
 }
 
 // ---------- Empfehlungen ("Für dich") – ohne KI ----------

@@ -78,6 +78,14 @@ function merklisteAnzeigen() {
     ? t('Noch nichts gemerkt. Wische im 🃏 Entdecken-Tab eine Karte nach oben oder tippe auf „📌 Merken“.')
     : t('Schon gesehen? Einfach mit ⭐ bewerten – dann wandert der Titel zu „Gesehen“.'));
   const imAbo = (f) => (verfuegbar[schluessel(f)] || []).length > 0;
+  const gefiltert = merkFilterAnwenden(merkliste);
+  if (gefiltert) {
+    if (!profil.dienste.length) meldung('meldungMerkliste', t('Wähle zuerst deine Abos (⚙️), dann zeigen wir dir, was du heute Abend schauen kannst.'));
+    else if (!gefiltert.length) meldung('meldungMerkliste', merkFilter === 'kurz' ? t('Nichts unter 90 Minuten in deinen Abos.') : t('Gerade läuft nichts aus deiner Merkliste in deinen Abos.'));
+    else meldung('meldungMerkliste', t('{n} Titel aus deiner Merkliste laufen in deinen Abos – die kürzesten zuerst.', { n: gefiltert.length }));
+    gefiltert.forEach((film) => $('listeMerkliste').append(filmKarte(film, false)));
+    return;
+  }
   const sortiert = [...merkliste].sort((a, b) => (imAbo(b) - imAbo(a)) || (new Date(b.datum) - new Date(a.datum)));
   const anzahl = sortiert.filter(imAbo).length;
   if (merkliste.length && profil.dienste.length) $('listeMerkliste').append(element('div', 'klein alarmHinweis', t('🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.')));
@@ -222,6 +230,8 @@ function filmKarte(film, mitEntfernen) {
     element('div', 'jahr', film.jahr)
   );
   if (film.tmdb) infos.append(element('div', 'tmdb', 'TMDB ' + film.tmdb.toFixed(1) + ' / 10'));
+  const dauer = dauerText(film);
+  if (dauer) infos.append(element('div', 'dauer', dauer));
   const meine = film.meineDienste || verfuegbar[schluessel(film)];
   if (meine && meine.length) {
     const zeile = dienstLogos(meine);

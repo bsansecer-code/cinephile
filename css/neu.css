@@ -94,3 +94,24 @@ button.link { background: none; border: none; padding: 0; font: inherit; cursor:
 .personZeile .foto { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; background: #333; flex-shrink: 0; }
 .personZeile .text { min-width: 0; }
 .personZeile .klein { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* ⭐ Top 4 */
+.top4 { margin-top: 14px; }
+.top4Kopf { display: flex; justify-content: space-between; align-items: center; }
+.top4Kopf .textKnopf { margin: 0; padding: 0; width: auto; }
+.top4Reihe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.top4Reihe .rasterKachel { aspect-ratio: 2 / 3; }
+.top4Leer { aspect-ratio: 2 / 3; border: 2px dashed var(--rand); border-radius: 10px; background: transparent; color: #888; font-size: 26px; cursor: pointer; }
+.top4Platz { position: relative; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: var(--flaeche); display: flex; align-items: center; justify-content: center; color: #666; font-size: 22px; font-weight: 700; }
+.top4Platz.leer { border: 2px dashed var(--rand); background: transparent; }
+.top4Platz img, .top4Platz .leer { width: 100%; height: 100%; object-fit: cover; }
+.top4Weg { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0,0,0,0.75); color: #fff; font-size: 13px; cursor: pointer; }
+.top4Bearbeiten { margin-top: 14px; }
+/* 🔁 Nochmal geschaut */
+.nochmal { margin-top: 10px; }
+.nochmal .nebenKnopf { width: 100%; }
+.nochmal .klein { margin-top: 6px; }
+.nochmal .textKnopf { display: inline; margin: 0; padding: 0; width: auto; }
+/* 🌙 Heute Abend */
+.karte .dauer { font-size: 13px; color: #A1A1AA; margin-top: 2px; }
+button.rasterKachel { padding: 0; border: 0; color: inherit; font: inherit; }

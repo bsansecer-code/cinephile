@@ -211,6 +211,7 @@ function profilKopfZeichnen() {
   rechts.append(zahlen);
   kopf.append(rechts);
   ziel.append(kopf);
+  eigeneFavoritenZeichnen();
 }
 
 function rasterKachel(film, sterne) {

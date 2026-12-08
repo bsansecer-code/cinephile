@@ -79,7 +79,8 @@ function feedEintrag(z, name, info) {
   const was = element('div', 'was');
   was.append(element('b', '', '@' + (name || '?')), document.createTextNode(' ' + t('hat') + ' '), element('b', '', z.titel),
     document.createTextNode(' ' + t('bewertet:') + ' ' + sterneAnzeige(z.sterne, true)));
-  was.append(element('div', 'klein', new Date(z.datum).toLocaleDateString(LOCALE)));
+  was.append(element('div', 'klein', new Date(z.datum).toLocaleDateString(LOCALE) +
+    (z.nochmal && z.nochmal.length ? ' · ' + t('🔁 {n}× gesehen', { n: z.nochmal.length + 1 }) : '')));
   if (z.notiz) {
     const r = element('div', z.spoiler ? 'review spoiler' : 'review', z.notiz);
     if (z.spoiler) r.addEventListener('click', (e) => { e.stopPropagation(); r.classList.remove('spoiler'); });
@@ -111,13 +112,14 @@ async function personOeffnen(userId) {
       inhalt.append(element('div', 'profilName', '@' + (n ? n.name : '?')));
       return blockiertAnzeigen(inhalt, userId, n ? n.name : '?');
     }
-    const [[p], ihre, folgerAnzahl, ichFolge, ihreListen, folgtMir] = await Promise.all([
+    const [[p], ihre, folgerAnzahl, ichFolge, ihreListen, folgtMir, favoriten] = await Promise.all([
       pruefen(sb.from('nutzer').select('*').eq('user_id', userId)),
       pruefen(sb.from('gesehen').select('*').eq('user_id', userId).order('datum', { ascending: false })),
       sb.from('folgt').select('*', { count: 'exact', head: true }).eq('gefolgt', userId).then((r) => r.count || 0),
       pruefen(sb.from('folgt').select('gefolgt').eq('follower', ichId).eq('gefolgt', userId)),
       pruefen(sb.from('listen').select('*, listen_eintraege(poster, hinzugefuegt)').eq('user_id', userId).order('erstellt', { ascending: false })),
       pruefen(sb.from('folgt').select('follower').eq('follower', userId).eq('gefolgt', ichId)),
+      favoritenLaden(userId).catch(() => []),
     ]);
     if (!p) throw new Error(t('Profil nicht gefunden'));
     inhalt.innerHTML = '';
@@ -151,6 +153,7 @@ async function personOeffnen(userId) {
       inhalt.append(box); return;
     }
 
+    if (favoriten.length) inhalt.append(favoritenReihe(favoriten, userId === ichId));
     const m = geschmacksMatch(ihre);
     const matchBox = element('div', 'grossKarte');
     matchBox.style.marginTop = '14px';

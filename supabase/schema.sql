@@ -556,3 +556,27 @@ begin
 end $$;
 revoke execute on function privat.dienstalarm_starten(boolean) from public, anon, authenticated;
 select cron.schedule('dienstalarm', '17 16 * * *', 'select privat.dienstalarm_starten()');
+
+-- ============ ⭐ Top 4 & 🔁 Nochmal geschaut ============
+create table if not exists public.favoriten (
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  platz smallint not null check (platz between 1 and 4),
+  typ text not null check (typ in ('film','serie')),
+  tmdb_id integer not null,
+  titel text not null check (char_length(titel) <= 300),
+  jahr text check (char_length(jahr) <= 10),
+  poster text check (char_length(poster) <= 200),
+  primary key (user_id, platz),
+  unique (user_id, typ, tmdb_id)
+);
+alter table public.favoriten enable row level security;
+drop policy if exists "lesen wie Bewertungen" on public.favoriten;
+create policy "lesen wie Bewertungen" on public.favoriten for select to authenticated using (privat.ist_oeffentlich(user_id));
+drop policy if exists "nur eigene ändern" on public.favoriten;
+create policy "nur eigene ändern" on public.favoriten for all to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+revoke all on public.favoriten from anon;
+grant select, insert, update, delete on public.favoriten to authenticated;
+
+-- Daten, an denen ein Titel nochmal geschaut wurde (das erste Mal steht in gesehen_am)
+alter table public.gesehen add column if not exists nochmal date[] not null default '{}' check (cardinality(nochmal) <= 500);

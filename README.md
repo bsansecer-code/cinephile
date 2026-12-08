@@ -24,6 +24,7 @@ Filme & Serien entdecken, bewerten und mit Freunden teilen.
 | `js/glocke.js` | 🔔 Benachrichtigungen (neue Follower, Likes, Kommentare) |
 | `js/schutz.js` | 🛡️ Blockieren & Melden (Meldungen im Supabase-Dashboard: Table Editor → `meldungen`) |
 | `supabase/functions/dienstalarm` | 🍿 Täglich 16:17 UTC (pg_cron): Merkliste-Titel neu im Abo → Tabelle `dienst_alarm` → Glocke + Push. Von Hand: `select privat.dienstalarm_starten(true)` |
+| `js/favoriten.js` | ⭐ Top 4 im Profil (Tabelle `favoriten`, sichtbar wie Bewertungen), 🔁 Nochmal geschaut (`gesehen.nochmal`), 🌙 Filter „Heute Abend“ in der Merkliste |
 | `js/teilen.js` | 📤 Einladungslink (`?einladung=name` → automatisch folgen), Bewertung & Jahresrückblick als Story-Bild (1080×1920) |
 | `js/push.js` | 📲 Push-Nachrichten (Abo im Gerät + Tabelle `push_abos`); Versand: `supabase/functions/push` |
 | `js/import.js` | Import von Letterboxd (ZIP oder CSV): Bewertungen, Reviews, Merkliste |

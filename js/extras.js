@@ -128,7 +128,7 @@ function tagebuchBox(eintrag) {
   });
   const teilen = knopf(t('📤 Als Bild teilen'), 'nebenKnopf', () => bewertungTeilen({ ...eintrag, notiz: text.value.trim(), spoiler: spoiler.checked }));
   teilen.style.cssText = 'width:100%;margin-top:10px';
-  box.append(zeile, text, spoilerZeile, sichern, teilen, eigeneReaktionen(eintrag));
+  box.append(zeile, text, spoilerZeile, sichern, teilen, nochmalBereich(eintrag), eigeneReaktionen(eintrag));
   if (!ich) box.append(element('div', 'klein', t('🔒 Nur du siehst das.')));
   else if (ich.privat) box.append(element('div', 'klein', t('🔒 Nur Leute, denen du folgst, sehen das.')));
   else box.append(element('div', 'klein', t('🌍 Deine Follower sehen Bewertung und Review.')));
