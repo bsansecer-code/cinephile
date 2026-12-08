@@ -789,3 +789,58 @@ create policy "gruenden" on public.clubs for insert to authenticated with check 
 drop policy if exists "mitglieder fuegen hinzu" on public.club_titel;
 create policy "mitglieder fuegen hinzu" on public.club_titel for insert to authenticated with check (privat.ist_club_mitglied(club_id) and von = (select auth.uid())
   and privat.club_titel_anzahl(club_id) < 300);
+
+-- ============ 🎉 Gemeinsam wischen 2.0: Wartezimmer, fester Stapel (max. 30), Heute-Abend-Wahl ============
+alter table public.runden add column if not exists stapel jsonb;
+alter table public.runden add column if not exists gestartet timestamptz;
+alter table public.runden add column if not exists gewaehlt jsonb;
+alter table public.runden drop constraint if exists runden_stapel_check;
+alter table public.runden add constraint runden_stapel_check
+  check (stapel is null or (jsonb_typeof(stapel) = 'array' and jsonb_array_length(stapel) <= 30 and pg_column_size(stapel) < 60000));
+alter table public.runden drop constraint if exists runden_gewaehlt_check;
+alter table public.runden add constraint runden_gewaehlt_check
+  check (gewaehlt is null or (jsonb_typeof(gewaehlt) = 'object' and pg_column_size(gewaehlt) < 2000));
+
+-- Für den Stapel: Merklisten aller Mitglieder (ohne Namen), was schon jemand gesehen hat, Dienste aller Mitglieder
+create or replace function public.runde_vorbereiten(p_runde uuid)
+  returns jsonb language plpgsql stable security definer set search_path = '' as
+$$
+declare r public.runden;
+begin
+  select * into r from public.runden where id = p_runde;
+  if r.id is null or r.erstellt_von <> auth.uid() then raise exception 'Nur wer die Runde startet'; end if;
+  return jsonb_build_object(
+    'merkliste', coalesce((select jsonb_agg(x order by x.anzahl desc, x.tmdb_id) from (
+        select m.tmdb_id, m.typ, max(m.titel) as titel, max(m.jahr) as jahr, max(m.poster) as poster, count(distinct m.user_id) as anzahl
+        from public.merkliste m join public.runden_mitglieder rm on rm.user_id = m.user_id and rm.runde_id = p_runde
+        group by m.tmdb_id, m.typ limit 200) x), '[]'::jsonb),
+    'gesehen', coalesce((select jsonb_agg(distinct g.typ || ':' || g.tmdb_id) from public.gesehen g
+        join public.runden_mitglieder rm on rm.user_id = g.user_id and rm.runde_id = p_runde), '[]'::jsonb),
+    'dienste', coalesce((select jsonb_agg(distinct d) from public.profil p
+        join public.runden_mitglieder rm on rm.user_id = p.user_id and rm.runde_id = p_runde, unnest(p.dienste) d), '[]'::jsonb),
+    'mitglieder', (select count(*) from public.runden_mitglieder where runde_id = p_runde));
+end $$;
+
+create or replace function public.runde_starten(p_runde uuid, p_stapel jsonb)
+  returns public.runden language plpgsql security definer set search_path = '' as
+$$
+declare r public.runden;
+begin
+  update public.runden set stapel = p_stapel, gestartet = now()
+    where id = p_runde and erstellt_von = auth.uid() and stapel is null returning * into r;
+  if r.id is null then raise exception 'Runde läuft schon'; end if;
+  return r;
+end $$;
+
+create or replace function public.runde_waehlen(p_runde uuid, p_film jsonb)
+  returns public.runden language plpgsql security definer set search_path = '' as
+$$
+declare r public.runden;
+begin
+  if not privat.ist_mitglied(p_runde) then raise exception 'Nicht in der Runde'; end if;
+  update public.runden set gewaehlt = p_film where id = p_runde returning * into r;
+  return r;
+end $$;
+
+revoke all on function public.runde_vorbereiten(uuid), public.runde_starten(uuid, jsonb), public.runde_waehlen(uuid, jsonb) from public, anon;
+grant execute on function public.runde_vorbereiten(uuid), public.runde_starten(uuid, jsonb), public.runde_waehlen(uuid, jsonb) to authenticated;

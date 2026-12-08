@@ -50,6 +50,7 @@ async function aktionAusfuehren(p: any, db: any) {
       ? p.dienste.map(Number).filter((n: number) => Number.isInteger(n) && n > 0).slice(0, 50) : [];
     if (p.aktion === 'suche') return json(await suche(String(p.text || '')));
     if (p.aktion === 'details') return json(await details(Number(p.id), p.typ, land));
+    if (p.aktion === 'rundenstapel') return json({ titel: await rundenStapel(p.typ === 'serie' ? 'serie' : 'film', p.stimmung, Number(p.seite) || 1, land, dienste) });
     if (p.aktion === 'entdecken') return json({ titel: await entdecken(p.kategorie, Number(p.seite) || 1, land, dienste) });
     if (p.aktion === 'empfehlungen') return json({ empfehlungen: await empfehlungen(db, land, dienste) });
     if (p.aktion === 'metadaten') return json({ metadaten: await metadaten(p.titel) });
@@ -240,6 +241,34 @@ async function entdecken(kategorie: string, seite: number, land: string, dienste
   }));
   await beschreibungErgaenzen(titel);
   return dienste.length ? await mitMeinenDiensten(titel, land, dienste) : titel;
+}
+
+// ---------- 🎉 Gemeinsam wischen: Titel nach Stimmung ----------
+const STIMMUNGEN: Record<string, { film: string; serie: string }> = {
+  lustig: { film: '35', serie: '35' },
+  spannend: { film: '53|28|80', serie: '10759|80|9648' },
+  romantisch: { film: '10749', serie: '18' },
+  mindblow: { film: '878|9648', serie: '10765|9648' },
+  gruselig: { film: '27', serie: '9648|10765' },
+  familie: { film: '10751|16', serie: '10751|16|10762' },
+  drama: { film: '18', serie: '18' },
+};
+async function rundenStapel(typ: string, stimmung: unknown, seite: number, land: string, dienste: number[]) {
+  const art = typ === 'serie' ? 'tv' : 'movie';
+  const genres = (Array.isArray(stimmung) ? stimmung : []).slice(0, 2)
+    .map((s) => STIMMUNGEN[String(s)]?.[typ as 'film' | 'serie']).filter(Boolean).join('|');
+  seite = Math.min(Math.max(seite, 1), 10);
+  let pfad = '/discover/' + art + '?sort_by=popularity.desc&include_adult=false&language=de-DE&page=' + seite +
+    '&vote_count.gte=' + (dienste.length ? 100 : 250);
+  if (genres) pfad += '&with_genres=' + genres;
+  if (dienste.length) pfad += '&watch_region=' + land + '&with_watch_providers=' + dienste.join('|') + '&with_watch_monetization_types=flatrate|free|ads';
+  const d = await tmdb(pfad);
+  const titel = (d.results || []).map((r: any) => ({
+    id: r.id, typ, titel: r.title || r.name, jahr: jahrVon(r),
+    poster: r.poster_path || '', tmdb: r.vote_average || 0, beschreibung: r.overview || '',
+  }));
+  await beschreibungErgaenzen(titel);
+  return titel;
 }
 
 // Fehlt die Beschreibung in meiner Sprache, die englische nehmen (für die Kurzfassung auf der Karte)

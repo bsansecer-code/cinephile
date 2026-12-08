@@ -155,3 +155,12 @@ button.rasterKachel { padding: 0; border: 0; color: inherit; font: inherit; }
 .proListe { margin: 12px 0; }
 .proPunkt { background: var(--flaeche); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; }
 .proWahl { flex-wrap: wrap; }
+
+/* 🎉 Gemeinsam wischen 2.0 */
+.rundenFortschritt { text-align: center; margin: 6px 0; }
+.matchBanner .knopfReihe { margin-top: 10px; }
+.matchBanner .nebenKnopf { background: rgba(0,0,0,.15); color: #062A1C; }
+.heuteAbend { text-align: center; margin: 12px 0; }
+.heuteAbend img { width: 60%; max-width: 240px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.heuteAbend h2 { margin: 6px 0 0; }
+#rundenBereich .chips { flex-wrap: wrap; overflow: visible; }
