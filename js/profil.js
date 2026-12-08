@@ -87,7 +87,7 @@ function listenKarte(l, eigene) {
 }
 
 async function listeErstellen() {
-  const name = (prompt(t('Name der neuen Liste:')) || '').trim().slice(0, 80);
+  const name = ((await eingabe({ titel: t('Name der neuen Liste:'), platzhalter: t('z. B. Lieblingsfilme'), max: 80 })) || '').slice(0, 80);
   if (!name) return null;
   try {
     const [l] = await pruefen(sb.from('listen').insert({ name }).select());
@@ -117,7 +117,7 @@ async function listeOeffnen(id) {
           listeOeffnen(id);
         }),
         knopf(t('✏️ Umbenennen'), 'nebenKnopf', async () => {
-          const neu = (prompt(t('Neuer Name:'), l.name) || '').trim().slice(0, 80);
+          const neu = ((await eingabe({ titel: t('Neuer Name:'), wert: l.name, max: 80 })) || '').slice(0, 80);
           if (!neu) return;
           await pruefen(sb.from('listen').update({ name: neu }).eq('id', id));
           listeOeffnen(id);
@@ -317,6 +317,8 @@ function statistikZeichnen(ziel) {
     st.top.forEach((f) => raster.append(rasterKachel(f, 5)));
     ziel.append(raster);
   }
+  const pro = knopf(t('⭐ Gefällt dir Sofaclub? Pro kommt bald'), 'textKnopf', proOeffnen);
+  ziel.append(pro);
 }
 
 // ---------- 📺 Serien-Fortschritt ----------
@@ -383,23 +385,26 @@ async function serienAnzeigen() {
 
 // ================= Benutzername & Privatsphäre =================
 async function benutzernameWaehlen() {
-  let vorschlag = ich ? ich.name : '';
-  while (true) {
-    const name = (prompt(t('Wähle deinen Benutzernamen (3–20 Zeichen: a–z, 0–9, _):'), vorschlag) || '').trim().toLowerCase();
-    if (!name) return false;
-    if (!/^[a-z0-9_]{3,20}$/.test(name)) { alert(t('Nur a–z, 0–9 und _ erlaubt, 3 bis 20 Zeichen.')); vorschlag = name; continue; }
-    const { error } = await sb.from('nutzer').upsert({ name, privat: ich ? ich.privat : true });
-    if (error) {
-      if (/duplicate|unique/i.test(error.message)) { alert(t('„{name}“ ist leider schon vergeben.', { name })); vorschlag = name; continue; }
-      toast('❌ ' + error.message); return false;
-    }
-    await ichLaden();
-    toast(t('👋 Hallo @{name}!', { name }));
-    profilKopfZeichnen();
-    einstellungenProfilZeichnen();
-    if (!$('bereichFreunde').classList.contains('versteckt')) freundeAnzeigen();
-    return true;
-  }
+  const name = await eingabe({
+    titel: t('👤 Dein Benutzername'),
+    text: t('So finden dich deine Freunde. 3–20 Zeichen: a–z, 0–9, _'),
+    wert: ich ? ich.name : '', platzhalter: 'z.B. filmfan_92', max: 20, ok: t('Speichern'),
+    pruefen: async (roh) => {
+      const n = roh.toLowerCase();
+      if (!/^[a-z0-9_]{3,20}$/.test(n)) return t('Nur a–z, 0–9 und _ erlaubt, 3 bis 20 Zeichen.');
+      const { error } = await sb.from('nutzer').upsert({ name: n, privat: ich ? ich.privat : true });
+      if (!error) return '';
+      if (/duplicate|unique/i.test(error.message)) return t('„{name}“ ist leider schon vergeben.', { name: n });
+      return '❌ ' + error.message;
+    },
+  });
+  if (!name) return false;
+  await ichLaden();
+  toast(t('👋 Hallo @{name}!', { name: name.toLowerCase() }));
+  profilKopfZeichnen();
+  einstellungenProfilZeichnen();
+  if (!$('bereichFreunde').classList.contains('versteckt')) freundeAnzeigen();
+  return true;
 }
 
 function einstellungenProfilZeichnen() {

@@ -34,6 +34,22 @@ async function seite(browser, wer, { startFertig = true, dienste = true } = {}) 
   p.fehler = [];
   p.on('pageerror', (e) => { if (!/localStorage.*Access is denied/.test(e.message)) { p.fehler.push(e.message); console.log('  ⚠️ ' + wer + ' JS-Fehler: ' + e.message); } });
   p.on('dialog', (d) => d.accept(p.antworten.shift()));
+  // Eigener Eingabe-Dialog der App (#dialog): mit derselben Antwort-Liste ausfüllen
+  let beschaeftigt = false;
+  const wache = setInterval(async () => {
+    if (beschaeftigt || p.isClosed()) return;
+    beschaeftigt = true;
+    try {
+      if (await p.locator('#dialog').count() && p.antworten.length && !(await p.locator('#dialog button[type=submit]:disabled').count())) {
+        const a = p.antworten.shift();
+        if (a === undefined) await p.click('#dialog .nebenKnopf');
+        else { await p.fill('#dialog input, #dialog textarea', String(a)); await p.click('#dialog button[type=submit]'); }
+        await p.waitForTimeout(400);
+      }
+    } catch (e) { /* Seite wechselt gerade */ }
+    beschaeftigt = false;
+  }, 250);
+  p.on('close', () => clearInterval(wache));
   const sbJs = supabaseJs();
   await p.route('https://cdn.jsdelivr.net/**', (r) => r.fulfill({ contentType: 'text/javascript', body: sbJs }));
   await p.route(/youtube|ytimg|spotify/, (r) => r.abort());

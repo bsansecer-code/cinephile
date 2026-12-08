@@ -52,7 +52,7 @@ const { chromium, seite, pruefe, fertig, text } = require('./hilfe');
 
     // Einstellungen: Liste + aufheben
     await A.tap('#ebeneZurueck'); await A.waitForTimeout(400);
-    await A.tap('#kontoKnopf'); await A.waitForTimeout(1500);
+    await A.tap('#kontoKnopf'); await A.waitForFunction(() => (document.querySelector('#einstellungenProfil') || {}).textContent?.includes('@claudetestb'), null, { timeout: 10000 }).catch(() => {});
     pruefe((await text(A, '#einstellungenProfil')).includes('@claudetestb'), 'Blockierte stehen in den Einstellungen');
     await A.locator('#einstellungenProfil button', { hasText: 'Aufheben' }).tap(); await A.waitForTimeout(1500);
     pruefe(await B.evaluate(async (idA) => (await sb.from('gesehen').select('*').eq('user_id', idA)).data.length, idA) === 1, 'Nach dem Aufheben ist A wieder sichtbar');

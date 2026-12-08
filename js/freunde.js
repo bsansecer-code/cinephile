@@ -12,6 +12,7 @@ async function freundeAnzeigen() {
   reihe.append(knopf(t('Runde starten'), 'grosserKnopf', rundeStarten), knopf(t('Mit Code beitreten'), 'nebenKnopf', rundeBeitreten));
   gross.append(reihe);
   ziel.append(gross);
+  ziel.append(clubsBereich());
 
   if (!ich) {
     ziel.append(element('div', 'meldung', t('Wähle einen Benutzernamen, damit Freunde dich finden können.')));
@@ -207,7 +208,7 @@ async function rundeStarten() {
 }
 
 async function rundeBeitreten() {
-  const code = (prompt(t('Code der Runde (6 Zeichen):')) || '').trim().toUpperCase();
+  const code = ((await eingabe({ titel: t('Mit Code beitreten'), text: t('Code der Runde (6 Zeichen):'), platzhalter: 'ABC123', max: 10 })) || '').toUpperCase();
   if (!code) return;
   const { data, error } = await sb.rpc('runde_beitreten', { p_code: code });
   if (error) return toast('❌ ' + (/nicht gefunden/i.test(error.message) ? t('Code nicht gefunden') : error.message));

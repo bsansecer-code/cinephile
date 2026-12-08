@@ -26,6 +26,10 @@ Filme & Serien entdecken, bewerten und mit Freunden teilen.
 | `supabase/functions/dienstalarm` | 🍿 Täglich 16:17 UTC (pg_cron): Merkliste-Titel neu im Abo → Tabelle `dienst_alarm` → Glocke + Push. Von Hand: `select privat.dienstalarm_starten(true)` |
 | `js/favoriten.js` | ⭐ Top 4 im Profil (Tabelle `favoriten`, sichtbar wie Bewertungen), 🔁 Nochmal geschaut (`gesehen.nochmal`), 🌙 Filter „Heute Abend“ in der Merkliste |
 | `js/teilen.js` | 📤 Einladungslink (`?einladung=name` → automatisch folgen), Bewertung & Jahresrückblick als Story-Bild (1080×1920) |
+| `js/dialog.js` | 💬 Eigene Eingabe-Dialoge statt `prompt()` (`eingabe({...})` → Promise) |
+| `js/sozial.js` | 👥 Freunde zum Titel auf der Detailseite, Sofaclub-Schnitt (RPC `titel_schnitt`, ab 3 Bewertungen), 🔗 Titel-Links `?titel=film-ID` |
+| `js/clubs.js` | 🎬 Clubs: gemeinsame Liste, Abstimmen, Zusammen geschaut, Club-Feed, Beitritt per `?club=CODE` (Tabellen `clubs`, `club_mitglieder`, `club_titel`, `club_stimmen`) |
+| `js/pro.js` | 💛 Aktive Tage (`aktivitaet`), Feedback (`feedback`), Pro-Interessenliste (`pro_interesse`). Kennzahlen: im SQL-Editor `select * from privat.kennzahlen` |
 | `js/push.js` | 📲 Push-Nachrichten (Abo im Gerät + Tabelle `push_abos`); Versand: `supabase/functions/push` |
 | `js/import.js` | Import von Letterboxd (ZIP oder CSV): Bewertungen, Reviews, Merkliste |
 | `js/bibliothek/` | Eigene Kopien von supabase-js 2.45.4 und fflate 0.8.2 (ZIP lesen), beide MIT, damit die App keinem fremden Server (CDN) vertrauen muss |

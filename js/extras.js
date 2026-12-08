@@ -66,6 +66,7 @@ function detailsErweitern(inhalt, d, kurz, stelle, extra) {
     inhalt.append(reihe);
     const eintrag = gesehen.find((g) => g.id === d.id && g.typ === d.typ);
     if (eintrag) inhalt.append(tagebuchBox(eintrag));
+    detailsSozial(inhalt, d, kurz, reihe);
   }
   if (stelle === 'mitte') {
     if (d.typ === 'serie' && d.staffelListe && d.staffelListe.length) inhalt.append(...staffelBereich(d, kurz));
@@ -198,6 +199,6 @@ $('loeschenKnopf').addEventListener('click', async () => {
 // Beim Start: meinen Benutzernamen laden
 sb.auth.getSession().then(({ data }) => { if (data.session) ichLaden().then(() => {
   if (!$('bereichProfil').classList.contains('versteckt')) profilKopfZeichnen();
-  einladungAnnehmen();
+  einladungAnnehmen().then(clubEinladungAnnehmen);
 }).catch(() => {}); });
-sb.auth.onAuthStateChange((ereignis) => { if (ereignis === 'SIGNED_IN') setTimeout(() => ichLaden().then(einladungAnnehmen).catch(() => {}), 0); });
+sb.auth.onAuthStateChange((ereignis) => { if (ereignis === 'SIGNED_IN') setTimeout(() => ichLaden().then(einladungAnnehmen).then(clubEinladungAnnehmen).catch(() => {}), 0); });

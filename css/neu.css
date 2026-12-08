@@ -115,3 +115,43 @@ button.link { background: none; border: none; padding: 0; font: inherit; cursor:
 /* 🌙 Heute Abend */
 .karte .dauer { font-size: 13px; color: #A1A1AA; margin-top: 2px; }
 button.rasterKachel { padding: 0; border: 0; color: inherit; font: inherit; }
+/* 💬 Eigener Dialog */
+.dialogHuelle { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; animation: einblenden 0.15s ease; }
+.dialogBox { width: 100%; max-width: 400px; background: #1C1C22; border: 1px solid var(--rand); border-radius: 18px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.dialogBox h3 { margin: 0 0 6px; }
+.dialogBox input, .dialogBox textarea { width: 100%; margin: 12px 0 4px; box-sizing: border-box; }
+.dialogBox textarea { min-height: 90px; }
+.dialogFehler { color: #FF6B6B; font-size: 14px; min-height: 18px; margin-bottom: 8px; }
+.dialogBox .knopfReihe { display: flex; gap: 10px; }
+.dialogBox .knopfReihe button { flex: 1; margin: 0; }
+@keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }
+/* 🎬 Clubs */
+.clubsBereich { margin: 6px 0 10px; }
+.clubZeile { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--flaeche); border: 0; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; color: inherit; font: inherit; cursor: pointer; }
+.clubZeile .was { flex: 1; min-width: 0; }
+.clubEmoji { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, rgba(229,9,20,0.35), rgba(255,122,69,0.25)); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+.clubEmoji.gross { width: 72px; height: 72px; font-size: 40px; border-radius: 20px; margin: 0 auto 8px; }
+.clubKopf { text-align: center; margin-bottom: 14px; }
+.clubKopf h2 { margin: 0 0 4px; }
+.klein.mitte { text-align: center; margin-top: 8px; }
+.clubTitel { display: flex; gap: 10px; align-items: center; background: var(--flaeche); border-radius: 14px; padding: 8px; margin-bottom: 8px; }
+.clubTitel.fuehrt { box-shadow: 0 0 0 2px #FFC83D inset; }
+.clubTitel img, .clubTitel .leer { width: 52px; height: 78px; border-radius: 8px; object-fit: cover; flex-shrink: 0; cursor: pointer; background: #333; }
+.clubTitel .was { flex: 1; min-width: 0; }
+.clubTitel .was b { cursor: pointer; }
+.clubTitel .knoepfe { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.clubTitel .knoepfe .textKnopf { margin: 0; padding: 2px 4px; font-size: 13px; width: auto; }
+.stimme { background: var(--flaeche2); border: 0; color: #DDD; border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+.stimme.an { background: #1E3A2A; color: #7CDB9C; }
+.rasterKachel.gewaehlt { outline: 3px solid #4CD964; }
+/* 👥 Freunde auf der Detailseite */
+.freundBewertung { background: var(--flaeche); border-radius: 14px; padding: 10px 12px; margin-top: 8px; }
+.freundBewertung .oben { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.freundBewertung .link { padding: 0; font-weight: 700; }
+.freundBewertung .sterne { color: #FFC83D; }
+.sofaclubSchnitt { background: rgba(255,200,61,0.15); color: #FFC83D; }
+/* 💛 Sofaclub / Pro */
+#sofaclubBereich button { width: 100%; margin-top: 8px; }
+.proListe { margin: 12px 0; }
+.proPunkt { background: var(--flaeche); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; }
+.proWahl { flex-wrap: wrap; }

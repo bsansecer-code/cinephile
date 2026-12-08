@@ -25,9 +25,12 @@ async function entsperren(userId, name) {
 
 // kommentar: { id, text } – optional, sonst wird das Profil gemeldet
 async function melden(userId, name, kommentar) {
-  const grund = (prompt(kommentar
-    ? t('Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)')
-    : t('Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)', { name })) || '').trim();
+  const grund = (await eingabe({
+    titel: t('⚑ Melden'),
+    text: kommentar ? t('Warum meldest du diesen Kommentar? (z. B. Beleidigung, Spam, Spoiler)')
+      : t('Warum meldest du @{name}? (z. B. Beleidigung, Spam, unpassender Name)', { name }),
+    ok: t('⚑ Melden'), max: 500, mehrzeilig: true,
+  })) || '';
   if (!grund) return;
   try {
     await pruefen(sb.from('meldungen').insert({

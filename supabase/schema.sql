@@ -580,3 +580,212 @@ grant select, insert, update, delete on public.favoriten to authenticated;
 
 -- Daten, an denen ein Titel nochmal geschaut wurde (das erste Mal steht in gesehen_am)
 alter table public.gesehen add column if not exists nochmal date[] not null default '{}' check (cardinality(nochmal) <= 500);
+
+-- ============ ⭐ Sofaclub-Schnitt (anonym, ab 3 Bewertungen) ============
+create or replace function public.titel_schnitt(p_typ text, p_id integer)
+  returns table (schnitt numeric, anzahl integer)
+  language sql stable security definer set search_path = '' as
+$$ select round(avg(g.sterne)::numeric, 1), count(*)::int
+   from public.gesehen g where g.typ = p_typ and g.tmdb_id = p_id and g.sterne is not null
+   having count(*) >= 3 $$;
+revoke execute on function public.titel_schnitt(text, integer) from public, anon;
+grant execute on function public.titel_schnitt(text, integer) to authenticated;
+
+-- ============ 🎬 Clubs ============
+create table if not exists public.clubs (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(trim(name)) between 1 and 40),
+  emoji text not null default '🍿' check (char_length(emoji) <= 8),
+  code text not null unique default upper(substr(md5(gen_random_uuid()::text), 1, 8)),
+  erstellt_von uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  erstellt timestamptz not null default now()
+);
+create table if not exists public.club_mitglieder (
+  club_id uuid not null references public.clubs(id) on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  beigetreten timestamptz not null default now(),
+  primary key (club_id, user_id)
+);
+create index if not exists club_mitglieder_user_idx on public.club_mitglieder (user_id);
+create table if not exists public.club_titel (
+  club_id uuid not null references public.clubs(id) on delete cascade,
+  typ text not null check (typ in ('film','serie')),
+  tmdb_id integer not null,
+  titel text not null check (char_length(titel) <= 300),
+  jahr text check (char_length(jahr) <= 10),
+  poster text check (char_length(poster) <= 200),
+  von uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  hinzugefuegt timestamptz not null default now(),
+  geschaut timestamptz,
+  primary key (club_id, typ, tmdb_id)
+);
+create table if not exists public.club_stimmen (
+  club_id uuid not null,
+  typ text not null,
+  tmdb_id integer not null,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  primary key (club_id, typ, tmdb_id, user_id),
+  foreign key (club_id, typ, tmdb_id) references public.club_titel (club_id, typ, tmdb_id) on delete cascade
+);
+
+create or replace function privat.ist_club_mitglied(c uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.club_mitglieder m where m.club_id = c and m.user_id = auth.uid()) $$;
+revoke execute on function privat.ist_club_mitglied(uuid) from public, anon;
+grant execute on function privat.ist_club_mitglied(uuid) to authenticated;
+
+alter table public.clubs enable row level security;
+alter table public.club_mitglieder enable row level security;
+alter table public.club_titel enable row level security;
+alter table public.club_stimmen enable row level security;
+
+drop policy if exists "mitglieder lesen" on public.clubs;
+create policy "mitglieder lesen" on public.clubs for select to authenticated using (privat.ist_club_mitglied(id) or erstellt_von = (select auth.uid()));
+drop policy if exists "gruenden" on public.clubs;
+create policy "gruenden" on public.clubs for insert to authenticated with check (erstellt_von = (select auth.uid())
+  and (select count(*) from public.clubs c where c.erstellt_von = (select auth.uid())) < 20);
+drop policy if exists "gruender aendert" on public.clubs;
+create policy "gruender aendert" on public.clubs for update to authenticated using (erstellt_von = (select auth.uid())) with check (erstellt_von = (select auth.uid()));
+drop policy if exists "gruender loescht" on public.clubs;
+create policy "gruender loescht" on public.clubs for delete to authenticated using (erstellt_von = (select auth.uid()));
+
+drop policy if exists "mitglieder sehen sich" on public.club_mitglieder;
+create policy "mitglieder sehen sich" on public.club_mitglieder for select to authenticated using (privat.ist_club_mitglied(club_id));
+drop policy if exists "austreten oder rauswerfen" on public.club_mitglieder;
+create policy "austreten oder rauswerfen" on public.club_mitglieder for delete to authenticated using (user_id = (select auth.uid())
+  or exists (select 1 from public.clubs c where c.id = club_id and c.erstellt_von = (select auth.uid())));
+
+drop policy if exists "mitglieder lesen" on public.club_titel;
+create policy "mitglieder lesen" on public.club_titel for select to authenticated using (privat.ist_club_mitglied(club_id));
+drop policy if exists "mitglieder fuegen hinzu" on public.club_titel;
+create policy "mitglieder fuegen hinzu" on public.club_titel for insert to authenticated with check (privat.ist_club_mitglied(club_id) and von = (select auth.uid())
+  and (select count(*) from public.club_titel t where t.club_id = club_titel.club_id) < 300);
+drop policy if exists "mitglieder markieren" on public.club_titel;
+create policy "mitglieder markieren" on public.club_titel for update to authenticated using (privat.ist_club_mitglied(club_id)) with check (privat.ist_club_mitglied(club_id));
+drop policy if exists "eigene oder gruender loeschen" on public.club_titel;
+create policy "eigene oder gruender loeschen" on public.club_titel for delete to authenticated using (privat.ist_club_mitglied(club_id) and (von = (select auth.uid())
+  or exists (select 1 from public.clubs c where c.id = club_id and c.erstellt_von = (select auth.uid()))));
+
+drop policy if exists "mitglieder lesen" on public.club_stimmen;
+create policy "mitglieder lesen" on public.club_stimmen for select to authenticated using (privat.ist_club_mitglied(club_id));
+drop policy if exists "eigene stimme" on public.club_stimmen;
+create policy "eigene stimme" on public.club_stimmen for insert to authenticated with check (user_id = (select auth.uid()) and privat.ist_club_mitglied(club_id));
+drop policy if exists "eigene stimme weg" on public.club_stimmen;
+create policy "eigene stimme weg" on public.club_stimmen for delete to authenticated using (user_id = (select auth.uid()));
+
+revoke all on public.clubs, public.club_mitglieder, public.club_titel, public.club_stimmen from anon;
+grant select, insert, update, delete on public.clubs to authenticated;
+grant select, delete on public.club_mitglieder to authenticated;
+grant select, insert, delete on public.club_titel to authenticated;
+grant update (geschaut) on public.club_titel to authenticated;
+grant select, insert, delete on public.club_stimmen to authenticated;
+
+-- Gründer wird automatisch Mitglied
+create or replace function privat.club_gruender_eintragen() returns trigger
+  language plpgsql security definer set search_path = '' as
+$$ begin insert into public.club_mitglieder (club_id, user_id) values (new.id, new.erstellt_von) on conflict do nothing; return new; end $$;
+revoke execute on function privat.club_gruender_eintragen() from public, anon, authenticated;
+drop trigger if exists club_gruender on public.clubs;
+create trigger club_gruender after insert on public.clubs for each row execute function privat.club_gruender_eintragen();
+
+-- Beitreten per Code (der Club ist vorher unsichtbar)
+create or replace function public.club_beitreten(p_code text) returns uuid
+  language plpgsql security definer set search_path = '' as
+$$ declare c uuid;
+begin
+  if auth.uid() is null then raise exception 'Nicht angemeldet'; end if;
+  select id into c from public.clubs where code = upper(trim(p_code));
+  if c is null then raise exception 'Club nicht gefunden'; end if;
+  if (select count(*) from public.club_mitglieder where club_id = c) >= 50 then raise exception 'Club ist voll (50)'; end if;
+  if (select count(*) from public.club_mitglieder where user_id = auth.uid()) >= 30 then raise exception 'Zu viele Clubs'; end if;
+  insert into public.club_mitglieder (club_id, user_id) values (c, auth.uid()) on conflict do nothing;
+  return c;
+end $$;
+revoke execute on function public.club_beitreten(text) from public, anon;
+grant execute on function public.club_beitreten(text) to authenticated;
+
+-- Bewertungen der Mitglieder zu den Club-Titeln (nur für Mitglieder, ohne Blockierte)
+create or replace function public.club_bewertungen(p_club uuid)
+  returns table (user_id uuid, typ text, tmdb_id integer, sterne numeric, notiz text, spoiler boolean, datum timestamptz)
+  language sql stable security definer set search_path = '' as
+$$ select g.user_id, g.typ, g.tmdb_id, g.sterne, g.notiz, g.spoiler, g.datum
+   from public.gesehen g
+   join public.club_mitglieder m on m.user_id = g.user_id and m.club_id = p_club
+   join public.club_titel t on t.club_id = p_club and t.typ = g.typ and t.tmdb_id = g.tmdb_id
+   where privat.ist_club_mitglied(p_club) and not privat.blockiert_zwischen(g.user_id, auth.uid())
+   order by g.datum desc limit 300 $$;
+revoke execute on function public.club_bewertungen(uuid) from public, anon;
+grant execute on function public.club_bewertungen(uuid) to authenticated;
+
+-- ============ 📈 Geld-Vorbereitung ============
+-- Aktive Nutzer zählen: pro Person nur ein Eintrag pro Tag (kein Tracking von Klicks)
+create table if not exists public.aktivitaet (
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  tag date not null default current_date,
+  primary key (user_id, tag)
+);
+alter table public.aktivitaet enable row level security;
+drop policy if exists "eigenen tag eintragen" on public.aktivitaet;
+create policy "eigenen tag eintragen" on public.aktivitaet for insert to authenticated with check (user_id = (select auth.uid()) and tag = current_date);
+revoke all on public.aktivitaet from anon, authenticated;
+grant insert on public.aktivitaet to authenticated;
+
+-- Feedback an den Betreiber (Supabase → Table Editor → feedback)
+create table if not exists public.feedback (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  art text not null default 'idee' check (art in ('idee','fehler','lob','sonstiges')),
+  text text not null check (char_length(trim(text)) between 3 and 2000),
+  erstellt timestamptz not null default now()
+);
+create or replace function privat.feedback_heute() returns integer
+  language sql stable security definer set search_path = '' as
+$$ select count(*)::int from public.feedback where user_id = auth.uid() and erstellt > now() - interval '1 day' $$;
+revoke execute on function privat.feedback_heute() from public, anon;
+grant execute on function privat.feedback_heute() to authenticated;
+alter table public.feedback enable row level security;
+drop policy if exists "feedback senden" on public.feedback;
+create policy "feedback senden" on public.feedback for insert to authenticated with check (user_id = (select auth.uid()) and privat.feedback_heute() < 10);
+revoke all on public.feedback from anon, authenticated;
+grant insert on public.feedback to authenticated;
+
+-- Interesse an Sofaclub Pro (vor dem Start messen, was Leute zahlen würden)
+create table if not exists public.pro_interesse (
+  user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  preis text check (preis in ('2','3','5','jahr25','nein')),
+  wunsch text check (char_length(wunsch) <= 500),
+  erstellt timestamptz not null default now()
+);
+alter table public.pro_interesse enable row level security;
+drop policy if exists "nur eigene" on public.pro_interesse;
+create policy "nur eigene" on public.pro_interesse for all to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+revoke all on public.pro_interesse from anon;
+grant select, insert, update, delete on public.pro_interesse to authenticated;
+
+-- Übersicht für den Betreiber (nur im Supabase-Dashboard sichtbar)
+create or replace view privat.kennzahlen as
+select
+  (select count(*) from auth.users) as konten,
+  (select count(distinct user_id) from public.aktivitaet where tag = current_date) as aktiv_heute,
+  (select count(distinct user_id) from public.aktivitaet where tag > current_date - 7) as aktiv_7_tage,
+  (select count(distinct user_id) from public.aktivitaet where tag > current_date - 30) as aktiv_30_tage,
+  (select count(*) from public.gesehen) as bewertungen,
+  (select count(*) from public.clubs) as clubs,
+  (select count(*) from public.pro_interesse where preis is not null and preis <> 'nein') as pro_interessiert,
+  (select count(*) from public.feedback where erstellt > now() - interval '7 days') as feedback_7_tage;
+revoke all on privat.kennzahlen from public, anon, authenticated;
+
+-- Zähl-Grenzen ohne Rekursion in den Regeln
+create or replace function privat.clubs_gegruendet() returns integer
+  language sql stable security definer set search_path = '' as
+$$ select count(*)::int from public.clubs where erstellt_von = auth.uid() $$;
+create or replace function privat.club_titel_anzahl(c uuid) returns integer
+  language sql stable security definer set search_path = '' as
+$$ select count(*)::int from public.club_titel where club_id = c $$;
+revoke execute on function privat.clubs_gegruendet(), privat.club_titel_anzahl(uuid) from public, anon;
+grant execute on function privat.clubs_gegruendet(), privat.club_titel_anzahl(uuid) to authenticated;
+drop policy if exists "gruenden" on public.clubs;
+create policy "gruenden" on public.clubs for insert to authenticated with check (erstellt_von = (select auth.uid()) and privat.clubs_gegruendet() < 20);
+drop policy if exists "mitglieder fuegen hinzu" on public.club_titel;
+create policy "mitglieder fuegen hinzu" on public.club_titel for insert to authenticated with check (privat.ist_club_mitglied(club_id) and von = (select auth.uid())
+  and privat.club_titel_anzahl(club_id) < 300);
