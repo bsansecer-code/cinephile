@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Dramë",
 "😱 Spannend": "😱 Emocionues",
 "🤯 Mindblow": "🤯 Mahnitës",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Tani po regjistrohen shumë njerëz. Provo sërish pas një ore."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Tani po regjistrohen shumë njerëz. Provo sërish pas një ore.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Version i ri – prek për ta përditësuar",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Kushdo mund ta nisë – kush prek i pari „Fillojmë“, e nis për të gjithë.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Je ftuar të rrëshqitni bashkë! Hyr për të marrë pjesë."
 });

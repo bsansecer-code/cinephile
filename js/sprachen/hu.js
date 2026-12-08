@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Dráma",
 "😱 Spannend": "😱 Izgalmas",
 "🤯 Mindblow": "🤯 Elképesztő",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Most sokan regisztrálnak. Próbáld újra egy óra múlva."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Most sokan regisztrálnak. Próbáld újra egy óra múlva.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Új verzió – koppints a frissítéshez",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Bárki indíthat – aki elsőként koppint a „Kezdjük” gombra, mindenkinek elindítja.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Meghívtak közös húzogatásra! Jelentkezz be a csatlakozáshoz."
 });

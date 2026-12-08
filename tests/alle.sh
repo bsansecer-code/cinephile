@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Führt alle Tests aus. Jeder Test bekommt frische Testkonten, die danach wieder gelöscht werden.
 cd "$(dirname "$0")"
+bash version.sh
 gesamt=0
 for t in test-*.js; do
   echo; echo "━━━ $t ━━━"

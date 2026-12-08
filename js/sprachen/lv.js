@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Drāma",
 "😱 Spannend": "😱 Aizraujoša",
 "🤯 Mindblow": "🤯 Prātu satricinoša",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Pašlaik reģistrējas daudz cilvēku. Mēģini vēlreiz pēc stundas."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Pašlaik reģistrējas daudz cilvēku. Mēģini vēlreiz pēc stundas.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Jauna versija – pieskaries, lai atjauninātu",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Sākt var jebkurš – kas pirmais pieskaras “Aiziet”, sāk visiem.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Tu esi uzaicināts kopīgi vilkt kārtis! Piesakies, lai piedalītos."
 });

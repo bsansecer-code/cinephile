@@ -111,7 +111,7 @@ const TITEL = [[27205, 'Inception', 5], [155, 'The Dark Knight', 4], [603, 'Matr
     await A.tap('[data-tab="Freunde"]'); await A.waitForTimeout(800);
     await A.locator('button', { hasText: 'Runde starten' }).tap(); await A.waitForSelector('#ebeneInhalt .code', { timeout: 15000 });
     const code = await text(A, '#ebeneInhalt .code');
-    B.antworten = [code]; await B.locator('button', { hasText: 'Mit Code beitreten' }).first().tap(); await B.waitForSelector('#rundenBereich .meldung', { timeout: 20000 });
+    B.antworten = [code]; await B.locator('button', { hasText: 'Mit Code beitreten' }).first().tap(); await B.waitForSelector('#rundenBereich .chip', { timeout: 20000 });
     await A.locator('#rundenBereich button', { hasText: 'Los geht' }).tap();
     await A.waitForSelector('#rundenStapel .swipeKarte', { timeout: 30000 }); await B.waitForSelector('#rundenStapel .swipeKarte', { timeout: 20000 });
     await A.locator('#ebeneInhalt .swipeKnoepfe button').last().tap(); await B.locator('#ebeneInhalt .swipeKnoepfe button').last().tap();

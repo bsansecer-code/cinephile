@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Spannend",
 "🤯 Mindblow": "🤯 Verbluffend",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Er melden zich nu veel mensen aan. Probeer het over een uur opnieuw."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Er melden zich nu veel mensen aan. Probeer het over een uur opnieuw.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Nieuwe versie – tik om bij te werken",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Iedereen in de ronde kan starten – wie het eerst op „Daar gaan we” tikt, start voor iedereen.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Je bent uitgenodigd om samen te swipen! Log in om mee te doen."
 });

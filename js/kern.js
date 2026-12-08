@@ -92,6 +92,27 @@ $('abmeldenKnopf').addEventListener('click', () => {
 
 // 📴 Offline & schneller Start: Service Worker (siehe sw.js)
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ✨ Immer die neuste Version: Beim Zurückkommen in die App (und alle 5 Min.) nachschauen, ob es ein Update gibt.
+// Kommt man zurück → sofort neu laden. Ist man gerade drin → Hinweis zum Antippen.
+async function neueVersion() {
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    const { v } = await r.json();
+    return v && typeof APP_VERSION !== 'undefined' && v !== APP_VERSION;
+  } catch (e) { return false; }
+}
+function neuLaden() { location.reload(); }
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'visible' && await neueVersion() && !document.querySelector('#dialog')) neuLaden();
+});
+setInterval(async () => {
+  if (document.visibilityState !== 'visible' || !(await neueVersion()) || $('updateHinweis')) return;
+  const h = element('button', 'updateHinweis', t('✨ Neue Version – tippen zum Aktualisieren'));
+  h.id = 'updateHinweis';
+  h.addEventListener('click', neuLaden);
+  document.body.append(h);
+}, 5 * 60 * 1000);
 $('einstellungenFertig').addEventListener('click', einstellungenSchliessen);
 $('sprache').value = localStorage.getItem('sprache') || 'auto';
 $('sprache').addEventListener('change', async () => {

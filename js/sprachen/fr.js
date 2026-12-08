@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Drame",
 "😱 Spannend": "😱 Palpitant",
 "🤯 Mindblow": "🤯 Retournant",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Beaucoup d'inscriptions en ce moment. Réessaie dans une heure."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Beaucoup d'inscriptions en ce moment. Réessaie dans une heure.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Nouvelle version – touche pour mettre à jour",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Tout le monde peut lancer – le premier qui touche « C'est parti » lance pour tous.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Tu es invité·e à swiper ensemble ! Connecte-toi pour participer."
 });

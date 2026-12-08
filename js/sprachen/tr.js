@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Dram",
 "😱 Spannend": "😱 Heyecanlı",
 "🤯 Mindblow": "🤯 Akıl almaz",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Şu an çok kişi kayıt oluyor. Lütfen bir saat sonra tekrar dene."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Şu an çok kişi kayıt oluyor. Lütfen bir saat sonra tekrar dene.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Yeni sürüm – güncellemek için dokun",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Turdaki herkes başlatabilir – „Başlayalım”a ilk dokunan herkes için başlatır.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Birlikte kaydırmaya davet edildin! Katılmak için giriş yap."
 });

@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Napeto",
 "🤯 Mindblow": "🤯 Zapanjujuće",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Trenutno se prijavljuje puno ljudi. Pokušaj ponovno za sat vremena."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Trenutno se prijavljuje puno ljudi. Pokušaj ponovno za sat vremena.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Nova verzija – dodirni za ažuriranje",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Svatko može pokrenuti – tko prvi dodirne „Idemo”, pokreće za sve.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Pozvan/a si na zajedničko listanje! Prijavi se da se pridružiš."
 });

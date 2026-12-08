@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Δράμα",
 "😱 Spannend": "😱 Συναρπαστικό",
 "🤯 Mindblow": "🤯 Εντυπωσιακό",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Πολλές εγγραφές αυτή τη στιγμή. Δοκίμασε ξανά σε μία ώρα."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Πολλές εγγραφές αυτή τη στιγμή. Δοκίμασε ξανά σε μία ώρα.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Νέα έκδοση – πάτα για ενημέρωση",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Οποιοσδήποτε μπορεί να ξεκινήσει – όποιος πατήσει πρώτος «Πάμε» ξεκινά για όλους.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Σε προσκάλεσαν να κάνετε swipe μαζί! Συνδέσου για να συμμετάσχεις."
 });

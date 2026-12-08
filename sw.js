@@ -1,7 +1,7 @@
 // 📴 Sofaclub – Service Worker: schneller Start & offline nutzbar
 // App-Dateien: zuerst Internet (immer neuste Version), ohne Internet aus dem Speicher.
 // Bilder: zuerst aus dem Speicher (ändern sich nie).
-const APP = 'sofaclub-app-v1';
+const APP = 'sofaclub-app-v2';
 const BILDER = 'sofaclub-bilder-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -23,7 +23,8 @@ self.addEventListener('fetch', (e) => {
 async function zuerstInternet(req) {
   const speicher = await caches.open(APP);
   try {
-    const antwort = await fetch(req);
+    // „no-cache“: immer beim Server nachfragen (kein veraltetes JS aus dem Browser-Cache)
+    const antwort = await fetch(req.mode === 'navigate' ? req.url : req, { cache: 'no-cache' });
     if (antwort.ok) speicher.put(req, antwort.clone());
     return antwort;
   } catch (fehler) {

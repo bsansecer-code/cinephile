@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Dramma",
 "😱 Spannend": "😱 Avvincente",
 "🤯 Mindblow": "🤯 Sorprendente",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Tante iscrizioni in questo momento. Riprova tra un'ora."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Tante iscrizioni in questo momento. Riprova tra un'ora.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Nuova versione – tocca per aggiornare",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Chiunque nel round può iniziare – chi tocca per primo «Si parte» avvia per tutti.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Sei invitato/a a scorrere insieme! Accedi per partecipare."
 });

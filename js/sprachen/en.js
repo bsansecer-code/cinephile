@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Thrilling",
 "🤯 Mindblow": "🤯 Mind-blowing",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Lots of sign-ups right now. Please try again in an hour."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Lots of sign-ups right now. Please try again in an hour.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ New version – tap to update",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Anyone in the round can start – whoever taps “Let's go” first starts it for everyone.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 You've been invited to swipe together! Log in to join."
 });

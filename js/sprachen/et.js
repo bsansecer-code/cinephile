@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Draama",
 "😱 Spannend": "😱 Põnev",
 "🤯 Mindblow": "🤯 Pööraselt hea",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Praegu registreerub palju inimesi. Proovi tunni aja pärast uuesti."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Praegu registreerub palju inimesi. Proovi tunni aja pärast uuesti.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Uus versioon – puuduta uuendamiseks",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Alustada võib igaüks – kes esimesena puudutab „Läheb lahti“, alustab kõigile.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Sind kutsuti koos pühkima! Logi sisse, et liituda."
 });

@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Draama",
 "😱 Spannend": "😱 Jännittävä",
 "🤯 Mindblow": "🤯 Päätä räjäyttävä",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Juuri nyt rekisteröityy moni. Yritä uudelleen tunnin päästä."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Juuri nyt rekisteröityy moni. Yritä uudelleen tunnin päästä.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Uusi versio – päivitä napauttamalla",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Kuka tahansa voi aloittaa – ensimmäinen ”Aloitetaan”-napautus aloittaa kaikille.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Sinut on kutsuttu pyyhkäisemään yhdessä! Kirjaudu sisään liittyäksesi."
 });

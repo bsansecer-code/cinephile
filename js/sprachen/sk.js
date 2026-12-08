@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Dráma",
 "😱 Spannend": "😱 Napínavé",
 "🤯 Mindblow": "🤯 Ohromujúce",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Práve sa registruje veľa ľudí. Skús to znova o hodinu."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Práve sa registruje veľa ľudí. Skús to znova o hodinu.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Nová verzia – ťukni pre aktualizáciu",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Začať môže ktokoľvek – kto prvý ťukne na „Ideme na to“, spustí to všetkým.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Si pozvaný(á) na spoločné swipovanie! Prihlás sa a pridaj sa."
 });

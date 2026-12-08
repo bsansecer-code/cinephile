@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Драма",
 "😱 Spannend": "😱 Напряжённо",
 "🤯 Mindblow": "🤯 Взрыв мозга",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Сейчас регистрируется много людей. Попробуй снова через час."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Сейчас регистрируется много людей. Попробуй снова через час.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Новая версия – нажми, чтобы обновить",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Начать может любой – кто первым нажмёт «Поехали», запустит для всех.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Тебя пригласили свайпать вместе! Войди, чтобы присоединиться."
 });

@@ -199,6 +199,6 @@ $('loeschenKnopf').addEventListener('click', async () => {
 // Beim Start: meinen Benutzernamen laden
 sb.auth.getSession().then(({ data }) => { if (data.session) ichLaden().then(() => {
   if (!$('bereichProfil').classList.contains('versteckt')) profilKopfZeichnen();
-  einladungAnnehmen().then(clubEinladungAnnehmen);
+  einladungAnnehmen().then(clubEinladungAnnehmen).then(rundeLinkAnnehmen);
 }).catch(() => {}); });
-sb.auth.onAuthStateChange((ereignis) => { if (ereignis === 'SIGNED_IN') setTimeout(() => ichLaden().then(einladungAnnehmen).then(clubEinladungAnnehmen).catch(() => {}), 0); });
+sb.auth.onAuthStateChange((ereignis) => { if (ereignis === 'SIGNED_IN') setTimeout(() => ichLaden().then(einladungAnnehmen).then(clubEinladungAnnehmen).then(rundeLinkAnnehmen).catch(() => {}), 0); });

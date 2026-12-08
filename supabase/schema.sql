@@ -844,3 +844,44 @@ end $$;
 
 revoke all on function public.runde_vorbereiten(uuid), public.runde_starten(uuid, jsonb), public.runde_waehlen(uuid, jsonb) from public, anon;
 grant execute on function public.runde_vorbereiten(uuid), public.runde_starten(uuid, jsonb), public.runde_waehlen(uuid, jsonb) to authenticated;
+
+-- ============ 🎉 Gemeinsam wischen 2.1: jedes Mitglied kann starten, Stimmen erst nach dem Start ============
+-- Für den Stapel: Merklisten aller Mitglieder (ohne Namen), was schon jemand gesehen hat, Dienste aller Mitglieder
+create or replace function public.runde_vorbereiten(p_runde uuid)
+  returns jsonb language plpgsql stable security definer set search_path = '' as
+$$
+declare r public.runden;
+begin
+  select * into r from public.runden where id = p_runde;
+  if r.id is null or not privat.ist_mitglied(p_runde) then raise exception 'Nicht in der Runde'; end if;
+  return jsonb_build_object(
+    'merkliste', coalesce((select jsonb_agg(x order by x.anzahl desc, x.tmdb_id) from (
+        select m.tmdb_id, m.typ, max(m.titel) as titel, max(m.jahr) as jahr, max(m.poster) as poster, count(distinct m.user_id) as anzahl
+        from public.merkliste m join public.runden_mitglieder rm on rm.user_id = m.user_id and rm.runde_id = p_runde
+        group by m.tmdb_id, m.typ limit 200) x), '[]'::jsonb),
+    'gesehen', coalesce((select jsonb_agg(distinct g.typ || ':' || g.tmdb_id) from public.gesehen g
+        join public.runden_mitglieder rm on rm.user_id = g.user_id and rm.runde_id = p_runde), '[]'::jsonb),
+    'dienste', coalesce((select jsonb_agg(distinct d) from public.profil p
+        join public.runden_mitglieder rm on rm.user_id = p.user_id and rm.runde_id = p_runde, unnest(p.dienste) d), '[]'::jsonb),
+    'mitglieder', (select count(*) from public.runden_mitglieder where runde_id = p_runde));
+end $$;
+
+create or replace function public.runde_starten(p_runde uuid, p_stapel jsonb)
+  returns public.runden language plpgsql security definer set search_path = '' as
+$$
+declare r public.runden;
+begin
+  update public.runden set stapel = p_stapel, gestartet = now()
+    where id = p_runde and privat.ist_mitglied(p_runde) and stapel is null returning * into r;
+  if r.id is null then select * into r from public.runden where id = p_runde and privat.ist_mitglied(p_runde); end if;
+  if r.id is null then raise exception 'Nicht in der Runde'; end if;
+  return r;
+end $$;
+
+create or replace function privat.runde_gestartet(p_runde uuid) returns boolean
+  language sql stable security definer set search_path = '' as
+$$ select exists (select 1 from public.runden where id = p_runde and stapel is not null) $$;
+grant execute on function privat.runde_gestartet(uuid) to authenticated;
+drop policy if exists "selbst abstimmen" on public.runden_stimmen;
+create policy "selbst abstimmen" on public.runden_stimmen for insert to authenticated
+  with check ((select auth.uid()) = user_id and privat.ist_mitglied(runde_id) and privat.runde_gestartet(runde_id));

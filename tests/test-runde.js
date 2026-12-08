@@ -18,11 +18,13 @@ const { chromium, seite, pruefe, fertig, text } = require('./hilfe');
     await A.locator('button', { hasText: 'Runde starten' }).tap();
     await A.waitForSelector('#rundenBereich .chip', { timeout: 15000 });
     const code = await text(A, '#ebeneInhalt .code');
-    B.antworten = [code];
-    await B.tap('[data-tab="Freunde"]'); await B.waitForTimeout(800);
-    await B.locator('button', { hasText: 'Mit Code beitreten' }).first().tap();
-    await B.waitForSelector('#rundenBereich .meldung', { timeout: 15000 });
-    pruefe((await text(B, '#rundenBereich')).includes('Gleich geht'), 'Wartezimmer für Gäste');
+    pruefe(await A.evaluate(() => neueVersion()) === false, 'Version aktuell: kein Neuladen');
+    // B kommt über den geteilten Link ?runde=CODE direkt in die Runde
+    await B.goto('http://t/?runde=' + code);
+    await B.waitForSelector('#rundenBereich .chip', { timeout: 20000 });
+    pruefe(await B.locator('#rundenBereich button', { hasText: 'Los geht' }).count() === 1, 'Auch Gäste sehen die Auswahl und können starten');
+    pruefe((await text(B, '#ebeneInhalt .code')) === code, 'Beitritt per Runden-Link');
+    pruefe(await B.evaluate(async () => !!(await sb.from('runden_stimmen').insert({ runde_id: runde.id, tmdb_id: 1, typ: 'film', titel: 'x', ja: true })).error), 'Vor dem Start zählen keine Stimmen (alte App-Versionen)');
     pruefe(await A.locator('#rundenBereich .chip', { hasText: 'Serie' }).count() === 1, 'Wahl Film/Serie + Stimmung im Wartezimmer');
 
     // Stimmung: Spannend + Mindblow, dann Lustig → nur 2 bleiben
@@ -61,6 +63,9 @@ const { chromium, seite, pruefe, fertig, text } = require('./hilfe');
     await B.waitForSelector('#rundenBereich .heuteAbend', { timeout: 15000 });
     await A.waitForSelector('#rundenBereich .heuteAbend', { timeout: 15000 });
     pruefe((await text(A, '#rundenBereich .heuteAbend')).includes('Matrix'), 'Alle sehen „Heute Abend: Matrix“');
+    // Neue Version veröffentlicht → App merkt es
+    await A.route('**/version.json*', (r) => r.fulfill({ contentType: 'application/json', body: '{"v":"neu"}' }));
+    pruefe(await A.evaluate(() => neueVersion()) === true, 'Neue Version wird erkannt');
     pruefe(A.fehler.length === 0 && B.fehler.length === 0, 'Keine JS-Fehler', [...A.fehler, ...B.fehler]);
   } catch (e) { pruefe(false, 'Unerwarteter Fehler', e.message); }
   await b.close();

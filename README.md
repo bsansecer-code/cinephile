@@ -26,7 +26,8 @@ Filme & Serien entdecken, bewerten und mit Freunden teilen.
 | `supabase/functions/dienstalarm` | 🍿 Täglich 16:17 UTC (pg_cron): Merkliste-Titel neu im Abo → Tabelle `dienst_alarm` → Glocke + Push. Von Hand: `select privat.dienstalarm_starten(true)` |
 | `js/favoriten.js` | ⭐ Top 4 im Profil (Tabelle `favoriten`, sichtbar wie Bewertungen), 🔁 Nochmal geschaut (`gesehen.nochmal`), 🌙 Filter „Heute Abend“ in der Merkliste |
 | `js/teilen.js` | 📤 Einladungslink (`?einladung=name` → automatisch folgen), Bewertung & Jahresrückblick als Story-Bild (1080×1920) |
-| `js/runde.js` | 🎉 Gemeinsam wischen: Wartezimmer (Film/Serie, Stimmung, Dienste), ein Stapel für alle (max. 30: Merklisten zuerst, ohne Gesehenes; RPCs `runde_vorbereiten`, `runde_starten`, `runde_waehlen`), Match, Top 3, Heute Abend |
+| `js/runde.js` | 🎉 Gemeinsam wischen: Wartezimmer (Film/Serie, Stimmung, Dienste; jedes Mitglied kann starten), Beitritt per Link `?runde=CODE`, ein Stapel für alle (max. 30: Merklisten zuerst, ohne Gesehenes; RPCs `runde_vorbereiten`, `runde_starten`, `runde_waehlen`), Match, Top 3, Heute Abend |
+| `js/version.js`, `version.json` | ✨ App-Version. Vor jedem Veröffentlichen `bash tests/version.sh` (läuft automatisch in `tests/alle.sh`); offene Apps laden dann beim Zurückkommen neu |
 | `js/dialog.js` | 💬 Eigene Eingabe-Dialoge statt `prompt()` (`eingabe({...})` → Promise) |
 | `js/sozial.js` | 👥 Freunde zum Titel auf der Detailseite, Sofaclub-Schnitt (RPC `titel_schnitt`, ab 3 Bewertungen), 🔗 Titel-Links `?titel=film-ID` |
 | `js/clubs.js` | 🎬 Clubs: gemeinsame Liste, Abstimmen, Zusammen geschaut, Club-Feed, Beitritt per `?club=CODE` (Tabellen `clubs`, `club_mitglieder`, `club_titel`, `club_stimmen`) |

@@ -22,8 +22,25 @@ async function rundeStarten() {
   } catch (f) { toast('❌ ' + f.message); }
 }
 
-async function rundeBeitreten() {
-  const code = ((await eingabe({ titel: t('Mit Code beitreten'), text: t('Code der Runde (6 Zeichen):'), platzhalter: 'ABC123', max: 10 })) || '').toUpperCase();
+// Link ?runde=CODE merken, nach der Anmeldung direkt beitreten
+(function rundeLinkMerken() {
+  const code = (new URLSearchParams(location.search).get('runde') || '').toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(code)) return;
+  try { localStorage.setItem('rundeLink', code); } catch (e) { /* privat */ }
+  const rest = new URLSearchParams(location.search);
+  rest.delete('runde');
+  history.replaceState(null, '', location.pathname + (rest.toString() ? '?' + rest : ''));
+  const box = $('anmelden');
+  if (box) box.prepend(element('div', 'grossKarte einladungHinweis', t('🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.')));
+})();
+async function rundeLinkAnnehmen() {
+  let code = null;
+  try { code = localStorage.getItem('rundeLink'); localStorage.removeItem('rundeLink'); } catch (e) { return; }
+  if (code) rundeBeitreten(code);
+}
+
+async function rundeBeitreten(mitCode) {
+  const code = (typeof mitCode === 'string' ? mitCode : ((await eingabe({ titel: t('Mit Code beitreten'), text: t('Code der Runde (6 Zeichen):'), platzhalter: 'ABC123', max: 10 })) || '')).toUpperCase().trim();
   if (!code) return;
   const { data, error } = await sb.rpc('runde_beitreten', { p_code: code });
   if (error) return toast('❌ ' + (/nicht gefunden/i.test(error.message) ? t('Code nicht gefunden') : error.message));
@@ -40,7 +57,7 @@ async function rundeOeffnen(r) {
   inhalt.append(element('div', 'klein', t('Teile diesen Code mit deinen Freunden:')));
   inhalt.append(element('div', 'code', r.code));
   const teilen = knopf(t('📤 Code teilen'), 'nebenKnopf', () => teilenOderKopieren({
-    text: t('🎬 Gemeinsam Film aussuchen in Sofaclub! Code: {code}', { code: r.code }), url: APP_ADRESSE }));
+    text: t('🎬 Gemeinsam Film aussuchen in Sofaclub! Code: {code}', { code: r.code }), url: APP_ADRESSE + '?runde=' + r.code }));
   teilen.style.width = '100%';
   inhalt.append(teilen);
   inhalt.append(Object.assign(element('div', 'klein'), { id: 'rundenMitglieder' }));
@@ -72,10 +89,6 @@ function rundeZeichnen() {
 
 // ================= Wartezimmer =================
 function wartezimmer(ziel) {
-  if (runde.erstellt_von !== ichId) {
-    ziel.append(element('div', 'meldung', t('⏳ Gleich geht\'s los – die Karten werden gerade ausgewählt …')));
-    return;
-  }
   const chipReihe = (optionen, aktiv, beiKlick) => {
     const reihe = element('div', 'chips');
     optionen.forEach(([wert, name]) => {
@@ -101,10 +114,13 @@ function wartezimmer(ziel) {
   });
   los.style.width = '100%';
   ziel.append(los);
+  ziel.append(element('div', 'hinweis', t('Jeder in der Runde kann starten – wer zuerst auf „Los geht\'s“ tippt, startet für alle.')));
   ziel.append(element('div', 'hinweis', t('Zuerst kommen Titel von euren Merklisten. Was jemand schon gesehen hat, kommt nicht. Wer später dazukommt, bekommt dieselben Karten.')));
 }
 
 async function stapelBauen() {
+  await rundeAktualisieren();          // hat schon jemand anderes gestartet?
+  if (!runde || runde.stapel) return;
   const { data: prep, error } = await sb.rpc('runde_vorbereiten', { p_runde: runde.id });
   if (error) throw new Error(error.message);
   const typ = rundenWahl.typ;

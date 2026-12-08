@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Spännande",
 "🤯 Mindblow": "🤯 Häpnadsväckande",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Många registrerar sig just nu. Försök igen om en timme."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Många registrerar sig just nu. Försök igen om en timme.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Ny version – tryck för att uppdatera",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Alla i rundan kan starta – den som först trycker ”Nu kör vi” startar för alla.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Du har bjudits in att swipa tillsammans! Logga in för att vara med."
 });

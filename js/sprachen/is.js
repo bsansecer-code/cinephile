@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Spennandi",
 "🤯 Mindblow": "🤯 Hugarflug",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Margir að skrá sig núna. Reyndu aftur eftir klukkutíma."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Margir að skrá sig núna. Reyndu aftur eftir klukkutíma.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Ný útgáfa – ýttu til að uppfæra",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Allir í umferðinni geta byrjað – sá sem ýtir fyrstur á „Af stað“ byrjar fyrir alla.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Þér er boðið að strjúka saman! Skráðu þig inn til að vera með."
 });

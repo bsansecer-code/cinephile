@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Įtempta",
 "🤯 Mindblow": "🤯 Pritrenkianti",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Šiuo metu registruojasi daug žmonių. Pabandyk po valandos."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Šiuo metu registruojasi daug žmonių. Pabandyk po valandos.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Nauja versija – bakstelėk, kad atnaujintum",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Pradėti gali bet kas – kas pirmas bakstels „Pirmyn“, pradės visiems.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Tave pakvietė braukti kartu! Prisijunk, kad dalyvautum."
 });

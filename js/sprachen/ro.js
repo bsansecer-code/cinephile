@@ -499,5 +499,8 @@ spracheGeladen({
 "😢 Drama": "😢 Dramă",
 "😱 Spannend": "😱 Captivant",
 "🤯 Mindblow": "🤯 Uluitor",
-"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Acum se înscriu mulți oameni. Încearcă din nou peste o oră."
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Acum se înscriu mulți oameni. Încearcă din nou peste o oră.",
+"✨ Neue Version – tippen zum Aktualisieren": "✨ Versiune nouă – atinge pentru actualizare",
+"Jeder in der Runde kann starten – wer zuerst auf „Los geht's“ tippt, startet für alle.": "Oricine poate începe – cine atinge primul „Să începem” pornește pentru toți.",
+"🎉 Du wurdest zum gemeinsamen Wischen eingeladen! Melde dich an, um mitzumachen.": "🎉 Ai fost invitat(ă) să glisați împreună! Conectează-te ca să participi."
 });
