@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} tani është në {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kur një titull nga lista jote vjen në abonimet e tua, do ta shohësh këtu.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Dhe kur një titull nga lista jote vjen në abonimet e tua.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kur një titull vjen në abonimet e tua, të njoftojmë."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kur një titull vjen në abonimet e tua, të njoftojmë.",
+"bekannt aus {titel}": "i/e njohur nga {titel}",
+"🎭 Personen": "🎭 Persona",
+"Alle Personen anzeigen ({n})": "Shfaq të gjithë personat ({n})",
+"🎬 Filme & Serien": "🎬 Filma & seriale",
+"Film, Serie oder Person suchen …": "Kërko film, serial ose person …"
 });

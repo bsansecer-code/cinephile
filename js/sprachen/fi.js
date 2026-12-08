@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} on nyt palvelussa {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kun listasi nimike tulee palveluihisi, näet sen täällä.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Ja kun listasi nimike tulee palveluihisi.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kun nimike tulee palveluihisi, kerromme sinulle."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kun nimike tulee palveluihisi, kerromme sinulle.",
+"bekannt aus {titel}": "tunnettu teoksesta {titel}",
+"🎭 Personen": "🎭 Henkilöt",
+"Alle Personen anzeigen ({n})": "Näytä kaikki henkilöt ({n})",
+"🎬 Filme & Serien": "🎬 Elokuvat & sarjat",
+"Film, Serie oder Person suchen …": "Hae elokuvaa, sarjaa tai henkilöä …"
 });

@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} tagad ir {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kad nosaukums no tava saraksta parādās tavos abonementos, tu to redzēsi šeit.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Un kad nosaukums no tava saraksta parādās tavos abonementos.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kad nosaukums parādās tavos abonementos, mēs tev paziņosim."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kad nosaukums parādās tavos abonementos, mēs tev paziņosim.",
+"bekannt aus {titel}": "pazīstams(-a) no {titel}",
+"🎭 Personen": "🎭 Personas",
+"Alle Personen anzeigen ({n})": "Rādīt visas personas ({n})",
+"🎬 Filme & Serien": "🎬 Filmas un seriāli",
+"Film, Serie oder Person suchen …": "Meklēt filmu, seriālu vai personu …"
 });

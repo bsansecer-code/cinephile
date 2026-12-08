@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} dabar yra {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Kai pavadinimas iš tavo sąrašo atsiras tavo prenumeratose, pamatysi tai čia.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Ir kai pavadinimas iš tavo sąrašo atsiras tavo prenumeratose.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kai pavadinimas atsiras tavo prenumeratose, pranešime."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Kai pavadinimas atsiras tavo prenumeratose, pranešime.",
+"bekannt aus {titel}": "žinomas(-a) iš {titel}",
+"🎭 Personen": "🎭 Asmenys",
+"Alle Personen anzeigen ({n})": "Rodyti visus asmenis ({n})",
+"🎬 Filme & Serien": "🎬 Filmai ir serialai",
+"Film, Serie oder Person suchen …": "Ieškoti filmo, serialo ar asmens …"
 });

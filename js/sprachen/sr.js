@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} је сада на {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Кад наслов са твоје листе стигне на твоје сервисе, видећеш то овде.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 И кад наслов са твоје листе стигне на твоје сервисе.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Кад наслов стигне на твоје сервисе, јавићемо ти."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Кад наслов стигне на твоје сервисе, јавићемо ти.",
+"bekannt aus {titel}": "познат/а по {titel}",
+"🎭 Personen": "🎭 Особе",
+"Alle Personen anzeigen ({n})": "Прикажи све особе ({n})",
+"🎬 Filme & Serien": "🎬 Филмови и серије",
+"Film, Serie oder Person suchen …": "Тражи филм, серију или особу …"
 });

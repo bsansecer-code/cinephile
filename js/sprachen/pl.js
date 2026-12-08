@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} jest teraz w {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Gdy tytuł z twojej listy pojawi się w twoich serwisach, zobaczysz to tutaj.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 I gdy tytuł z twojej listy pojawi się w twoich serwisach.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Gdy tytuł pojawi się w twoich serwisach, damy ci znać."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Gdy tytuł pojawi się w twoich serwisach, damy ci znać.",
+"bekannt aus {titel}": "znany/a z {titel}",
+"🎭 Personen": "🎭 Osoby",
+"Alle Personen anzeigen ({n})": "Pokaż wszystkie osoby ({n})",
+"🎬 Filme & Serien": "🎬 Filmy i seriale",
+"Film, Serie oder Person suchen …": "Szukaj filmu, serialu lub osoby …"
 });

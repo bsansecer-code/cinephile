@@ -68,9 +68,23 @@ async function aktionAusfuehren(p: any, db: any) {
 
 // ---------- Suche (Filme UND Serien) ----------
 async function suche(text: string) {
-  if (text.length < 2 || text.length > 100) return { titel: [] };
-  const d = await tmdb('/search/multi?language=de-DE&include_adult=false&query=' + encodeURIComponent(text));
+  if (text.length < 2 || text.length > 100) return { titel: [], personen: [] };
+  const q = encodeURIComponent(text);
+  const [d, p] = await Promise.all([
+    tmdb('/search/multi?language=de-DE&include_adult=false&query=' + q),
+    tmdb('/search/person?language=de-DE&include_adult=false&query=' + q),
+  ]);
   return {
+    personen: (p.results || [])
+      .filter((r: any) => r.popularity > 0.5 || r.profile_path)
+      .sort((a: any, b: any) => b.popularity - a.popularity)
+      .slice(0, 20)
+      .map((r: any) => ({
+        id: r.id, name: r.name, bild: r.profile_path || '', bereich: r.known_for_department || '',
+        bekannt: (r.known_for || []).filter((k: any) => k.media_type === 'movie' || k.media_type === 'tv')
+          .slice(0, 3).map((k: any) => k.title || k.name),
+        beliebt: r.popularity || 0,
+      })),
     titel: (d.results || [])
       .filter((r: any) => r.media_type === 'movie' || r.media_type === 'tv')
       .sort((a: any, b: any) => b.popularity - a.popularity)

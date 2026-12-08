@@ -19,7 +19,7 @@ async function suchen() {
     const daten = await server({ aktion: 'suche', text: text });
     if (text !== $('suchfeld').value.trim()) return;   // inzwischen weitergetippt
     suchErgebnisse = daten.titel;
-    meldung('meldungSuche', suchErgebnisse.length === 0 ? t('Nichts gefunden 🤷') : '');
+    suchPersonen = daten.personen || [];
     sucheAnzeigen();
   } catch (fehler) {
     letzteSuche = '';
@@ -27,9 +27,48 @@ async function suchen() {
   }
 }
 
+let suchFilter = 'alle';
+let suchPersonen = [];
+document.querySelectorAll('#filterSuche .chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    suchFilter = chip.dataset.filter;
+    document.querySelectorAll('#filterSuche .chip').forEach((k) => k.classList.toggle('aktiv', k === chip));
+    if (letzteSuche) sucheAnzeigen();
+  });
+});
+
+const BEREICHE = { Acting: 'Schauspiel', Directing: 'Regie', Writing: 'Drehbuch' };
+function personSuchZeile(p) {
+  const zeile = element('button', 'personZeile');
+  const foto = element(p.bild ? 'img' : 'div', 'foto');
+  if (p.bild) { foto.src = 'https://image.tmdb.org/t/p/w185' + p.bild; foto.alt = ''; foto.loading = 'lazy'; }
+  const text = element('div', 'text');
+  text.append(element('b', '', p.name));
+  const bereich = BEREICHE[p.bereich] ? t(BEREICHE[p.bereich]) : '';
+  const info = [bereich, p.bekannt.length ? t('bekannt aus {titel}', { titel: p.bekannt.join(', ') }) : ''].filter(Boolean).join(' · ');
+  if (info) text.append(element('div', 'klein', info));
+  zeile.append(foto, text);
+  zeile.addEventListener('click', () => personOeffnenTmdb(p.id, p.name));
+  return zeile;
+}
+
 function sucheAnzeigen() {
-  $('listeSuche').innerHTML = '';
-  suchErgebnisse.forEach((film) => $('listeSuche').append(filmKarte(film, false)));
+  const ziel = $('listeSuche');
+  ziel.innerHTML = '';
+  const titel = suchFilter === 'person' ? [] : suchErgebnisse.filter((f) => suchFilter === 'alle' || f.typ === suchFilter);
+  // Bei "Alle": passende Personen oben (höchstens 3), wenn sie wirklich gemeint sein könnten
+  const personen = suchFilter === 'person' ? suchPersonen
+    : suchFilter === 'alle' ? suchPersonen.filter((p, i) => i < 3 && (p.beliebt >= 3 || i === 0 && !titel.length)) : [];
+  meldung('meldungSuche', !titel.length && !personen.length ? t('Nichts gefunden 🤷') : '');
+  if (personen.length) {
+    if (suchFilter === 'alle') ziel.append(element('div', 'abschnitt', t('🎭 Personen')));
+    personen.forEach((p) => ziel.append(personSuchZeile(p)));
+    if (suchFilter === 'alle' && suchPersonen.length > personen.length) {
+      ziel.append(knopf(t('Alle Personen anzeigen ({n})', { n: suchPersonen.length }), 'textKnopf', () => $('filterSuche').querySelector('[data-filter="person"]').click()));
+    }
+  }
+  if (titel.length && personen.length && suchFilter === 'alle') ziel.append(element('div', 'abschnitt', t('🎬 Filme & Serien')));
+  titel.forEach((film) => ziel.append(filmKarte(film, false)));
 }
 
 // ================= 📌 Merkliste =================

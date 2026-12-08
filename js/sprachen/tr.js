@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} artık {dienst} üzerinde",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Listendeki bir yapım aboneliklerine geldiğinde burada görürsün.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Ve listendeki bir yapım aboneliklerine geldiğinde.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Bir yapım aboneliklerine geldiğinde sana haber veririz."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Bir yapım aboneliklerine geldiğinde sana haber veririz.",
+"bekannt aus {titel}": "bilinen yapımları: {titel}",
+"🎭 Personen": "🎭 Kişiler",
+"Alle Personen anzeigen ({n})": "Tüm kişileri göster ({n})",
+"🎬 Filme & Serien": "🎬 Filmler ve diziler",
+"Film, Serie oder Person suchen …": "Film, dizi veya kişi ara …"
 });

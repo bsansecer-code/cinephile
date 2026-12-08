@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} már elérhető itt: {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Ha a listád egyik címe megjelenik az előfizetéseidben, itt látod.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 És ha a listád egyik címe megjelenik az előfizetéseidben.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Ha egy cím megjelenik az előfizetéseidben, szólunk."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Ha egy cím megjelenik az előfizetéseidben, szólunk.",
+"bekannt aus {titel}": "ismert innen: {titel}",
+"🎭 Personen": "🎭 Személyek",
+"Alle Personen anzeigen ({n})": "Összes személy mutatása ({n})",
+"🎬 Filme & Serien": "🎬 Filmek és sorozatok",
+"Film, Serie oder Person suchen …": "Film, sorozat vagy személy keresése …"
 });

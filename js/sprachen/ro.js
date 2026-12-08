@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} e acum pe {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Când un titlu din lista ta apare pe abonamentele tale, îl vezi aici.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Și când un titlu din lista ta apare pe abonamentele tale.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Când un titlu apare pe abonamentele tale, te anunțăm."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Când un titlu apare pe abonamentele tale, te anunțăm.",
+"bekannt aus {titel}": "cunoscut/ă din {titel}",
+"🎭 Personen": "🎭 Persoane",
+"Alle Personen anzeigen ({n})": "Arată toate persoanele ({n})",
+"🎬 Filme & Serien": "🎬 Filme și seriale",
+"Film, Serie oder Person suchen …": "Caută film, serial sau persoană …"
 });

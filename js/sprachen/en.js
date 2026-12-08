@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} is now on {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 When a title from your watchlist arrives on your services, you'll see it here.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 And when a title from your watchlist arrives on your services.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 When a title arrives on your services, we'll let you know."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 When a title arrives on your services, we'll let you know.",
+"bekannt aus {titel}": "known for {titel}",
+"🎭 Personen": "🎭 People",
+"Alle Personen anzeigen ({n})": "Show all people ({n})",
+"🎬 Filme & Serien": "🎬 Movies & series",
+"Film, Serie oder Person suchen …": "Search movie, series or person …"
 });

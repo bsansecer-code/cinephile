@@ -95,7 +95,13 @@
 
     <!-- 🔍 Suche -->
     <div id="bereichSuche" class="versteckt">
-      <input id="suchfeld" type="search" placeholder="Film oder Serie suchen …" enterkeyhint="search" autocomplete="off">
+      <input id="suchfeld" type="search" placeholder="Film, Serie oder Person suchen …" enterkeyhint="search" autocomplete="off">
+      <div class="chips" id="filterSuche">
+        <button class="chip aktiv" data-filter="alle">Alle</button>
+        <button class="chip" data-filter="film">🎬 Filme</button>
+        <button class="chip" data-filter="serie">📺 Serien</button>
+        <button class="chip" data-filter="person">🎭 Personen</button>
+      </div>
       <div id="meldungSuche" class="meldung">Einfach lostippen – Ergebnisse erscheinen automatisch.</div>
       <div id="listeSuche"></div>
     </div>

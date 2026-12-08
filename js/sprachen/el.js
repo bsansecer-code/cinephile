@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "Το {titel} είναι τώρα στο {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Όταν ένας τίτλος της λίστας σου έρθει στις συνδρομές σου, θα το δεις εδώ.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Και όταν ένας τίτλος της λίστας σου έρθει στις συνδρομές σου.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Όταν ένας τίτλος έρθει στις συνδρομές σου, θα σε ενημερώσουμε."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Όταν ένας τίτλος έρθει στις συνδρομές σου, θα σε ενημερώσουμε.",
+"bekannt aus {titel}": "γνωστός/ή από {titel}",
+"🎭 Personen": "🎭 Πρόσωπα",
+"Alle Personen anzeigen ({n})": "Εμφάνιση όλων των προσώπων ({n})",
+"🎬 Filme & Serien": "🎬 Ταινίες & σειρές",
+"Film, Serie oder Person suchen …": "Αναζήτηση ταινίας, σειράς ή προσώπου …"
 });

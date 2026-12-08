@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} er nå på {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Når en tittel fra listen din kommer på abonnementene dine, ser du det her.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 Og når en tittel fra listen din kommer på abonnementene dine.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Når en tittel kommer på abonnementene dine, sier vi fra."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Når en tittel kommer på abonnementene dine, sier vi fra.",
+"bekannt aus {titel}": "kjent fra {titel}",
+"🎭 Personen": "🎭 Personer",
+"Alle Personen anzeigen ({n})": "Vis alle personer ({n})",
+"🎬 Filme & Serien": "🎬 Filmer & serier",
+"Film, Serie oder Person suchen …": "Søk etter film, serie eller person …"
 });

@@ -377,5 +377,10 @@ spracheGeladen({
 "{titel} läuft jetzt auf {dienst}": "{titel} je teraz na {dienst}",
 "🍿 Läuft ein Titel deiner Merkliste neu bei deinen Abos, erfährst du es hier.": "🍿 Keď sa titul z tvojho zoznamu objaví v tvojich službách, uvidíš to tu.",
 "🍿 Und wenn ein Titel deiner Merkliste neu bei deinen Abos läuft.": "🍿 A keď sa titul z tvojho zoznamu objaví v tvojich službách.",
-"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Keď sa titul objaví v tvojich službách, dáme ti vedieť."
+"🔔 Läuft ein Titel neu bei deinen Abos, sagen wir dir Bescheid.": "🔔 Keď sa titul objaví v tvojich službách, dáme ti vedieť.",
+"bekannt aus {titel}": "známy/a z {titel}",
+"🎭 Personen": "🎭 Ľudia",
+"Alle Personen anzeigen ({n})": "Zobraziť všetkých ľudí ({n})",
+"🎬 Filme & Serien": "🎬 Filmy a seriály",
+"Film, Serie oder Person suchen …": "Hľadať film, seriál alebo osobu …"
 });
