@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Smieklīga",
 "😢 Drama": "😢 Drāma",
 "😱 Spannend": "😱 Aizraujoša",
-"🤯 Mindblow": "🤯 Prātu satricinoša"
+"🤯 Mindblow": "🤯 Prātu satricinoša",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Pašlaik reģistrējas daudz cilvēku. Mēģini vēlreiz pēc stundas."
 });

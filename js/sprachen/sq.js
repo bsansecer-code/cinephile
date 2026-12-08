@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Qesharak",
 "😢 Drama": "😢 Dramë",
 "😱 Spannend": "😱 Emocionues",
-"🤯 Mindblow": "🤯 Mahnitës"
+"🤯 Mindblow": "🤯 Mahnitës",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Tani po regjistrohen shumë njerëz. Provo sërish pas një ore."
 });

@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Hauska",
 "😢 Drama": "😢 Draama",
 "😱 Spannend": "😱 Jännittävä",
-"🤯 Mindblow": "🤯 Päätä räjäyttävä"
+"🤯 Mindblow": "🤯 Päätä räjäyttävä",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Juuri nyt rekisteröityy moni. Yritä uudelleen tunnin päästä."
 });

@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Naljakas",
 "😢 Drama": "😢 Draama",
 "😱 Spannend": "😱 Põnev",
-"🤯 Mindblow": "🤯 Pööraselt hea"
+"🤯 Mindblow": "🤯 Pööraselt hea",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Praegu registreerub palju inimesi. Proovi tunni aja pärast uuesti."
 });

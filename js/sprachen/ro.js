@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Amuzant",
 "😢 Drama": "😢 Dramă",
 "😱 Spannend": "😱 Captivant",
-"🤯 Mindblow": "🤯 Uluitor"
+"🤯 Mindblow": "🤯 Uluitor",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Acum se înscriu mulți oameni. Încearcă din nou peste o oră."
 });

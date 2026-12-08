@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Смешно",
 "😢 Drama": "😢 Драма",
 "😱 Spannend": "😱 Напнато",
-"🤯 Mindblow": "🤯 Неверојатно"
+"🤯 Mindblow": "🤯 Неверојатно",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Моментално се пријавуваат многу луѓе. Обиди се повторно за еден час."
 });

@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Engraçado",
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Emocionante",
-"🤯 Mindblow": "🤯 Surpreendente"
+"🤯 Mindblow": "🤯 Surpreendente",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Muitos registos neste momento. Tenta novamente daqui a uma hora."
 });

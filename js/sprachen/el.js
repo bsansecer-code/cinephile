@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Αστείο",
 "😢 Drama": "😢 Δράμα",
 "😱 Spannend": "😱 Συναρπαστικό",
-"🤯 Mindblow": "🤯 Εντυπωσιακό"
+"🤯 Mindblow": "🤯 Εντυπωσιακό",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Πολλές εγγραφές αυτή τη στιγμή. Δοκίμασε ξανά σε μία ώρα."
 });

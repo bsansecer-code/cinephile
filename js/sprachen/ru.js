@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Смешно",
 "😢 Drama": "😢 Драма",
 "😱 Spannend": "😱 Напряжённо",
-"🤯 Mindblow": "🤯 Взрыв мозга"
+"🤯 Mindblow": "🤯 Взрыв мозга",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Сейчас регистрируется много людей. Попробуй снова через час."
 });

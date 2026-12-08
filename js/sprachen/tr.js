@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Komik",
 "😢 Drama": "😢 Dram",
 "😱 Spannend": "😱 Heyecanlı",
-"🤯 Mindblow": "🤯 Akıl almaz"
+"🤯 Mindblow": "🤯 Akıl almaz",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Şu an çok kişi kayıt oluyor. Lütfen bir saat sonra tekrar dene."
 });

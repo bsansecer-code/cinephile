@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Vicces",
 "😢 Drama": "😢 Dráma",
 "😱 Spannend": "😱 Izgalmas",
-"🤯 Mindblow": "🤯 Elképesztő"
+"🤯 Mindblow": "🤯 Elképesztő",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Most sokan regisztrálnak. Próbáld újra egy óra múlva."
 });

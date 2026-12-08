@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Zabawny",
 "😢 Drama": "😢 Dramat",
 "😱 Spannend": "😱 Trzymający w napięciu",
-"🤯 Mindblow": "🤯 Zaskakujący"
+"🤯 Mindblow": "🤯 Zaskakujący",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Teraz rejestruje się wiele osób. Spróbuj ponownie za godzinę."
 });

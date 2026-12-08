@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Juokinga",
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Įtempta",
-"🤯 Mindblow": "🤯 Pritrenkianti"
+"🤯 Mindblow": "🤯 Pritrenkianti",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Šiuo metu registruojasi daug žmonių. Pabandyk po valandos."
 });

@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Morsom",
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Spennende",
-"🤯 Mindblow": "🤯 Hjernevrider"
+"🤯 Mindblow": "🤯 Hjernevrider",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Mange registrerer seg akkurat nå. Prøv igjen om en time."
 });

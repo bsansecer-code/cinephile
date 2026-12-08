@@ -58,7 +58,7 @@ $('registrierenKnopf').addEventListener('click', async () => {
   const d = zugangsdaten(); if (!d) return;
   meldung('meldungAnmelden', t('⏳ Erstelle Konto …'));
   const { data, error } = await sb.auth.signUp({ ...d, options: { emailRedirectTo: location.origin + location.pathname } });
-  if (error) return meldung('meldungAnmelden', '❌ ' + error.message, true);
+  if (error) return meldung('meldungAnmelden', /rate limit/i.test(error.message) ? t('⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.') : '❌ ' + error.message, true);
   if (!data.session) meldung('meldungAnmelden', t('📧 Fast geschafft! Öffne den Bestätigungs-Link in deiner E-Mail (evtl. im Spam). Danach hier anmelden.'));
 });
 

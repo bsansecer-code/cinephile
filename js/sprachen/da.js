@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Sjov",
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Spændende",
-"🤯 Mindblow": "🤯 Tankevækkende"
+"🤯 Mindblow": "🤯 Tankevækkende",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Mange tilmelder sig lige nu. Prøv igen om en time."
 });

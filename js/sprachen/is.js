@@ -498,5 +498,6 @@ spracheGeladen({
 "😂 Lustig": "😂 Fyndið",
 "😢 Drama": "😢 Drama",
 "😱 Spannend": "😱 Spennandi",
-"🤯 Mindblow": "🤯 Hugarflug"
+"🤯 Mindblow": "🤯 Hugarflug",
+"⏳ Gerade melden sich viele an. Bitte versuch es in einer Stunde nochmal.": "⏳ Margir að skrá sig núna. Reyndu aftur eftir klukkutíma."
 });
